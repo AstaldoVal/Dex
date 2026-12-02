@@ -72,7 +72,7 @@ FACES = {}
 # ── Card A · Night ───────────────────────────────────────────────────────
 FACES["card-a-front"] = ("card", f'''
 <div class="face card ca-f"><div class="safe">
-  <div class="wm">LA Fit Studio</div><div class="rule"></div><div class="wm-sub">Cascais · Portugal</div>
+  <div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div>
 </div></div>''')
 FACES["card-a-back"] = ("card", f'''
 <div class="face card ca-b"><div class="safe">
@@ -85,10 +85,10 @@ FACES["card-a-back"] = ("card", f'''
   <div class="qrcol"><div class="qr">{qr(URL_SITE)}</div><span>{WEB}</span></div>
 </div></div>''')
 
-# ── Card B · Monogram ────────────────────────────────────────────────────
+# ── Card B · Light ────────────────────────────────────────────────────
 FACES["card-b-front"] = ("card", '''
 <div class="face card cb-f"><div class="safe">
-  <div class="mono">LA</div><div class="wm-sub">Fit Studio · Cascais</div>
+  <div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div>
 </div></div>''')
 FACES["card-b-back"] = ("card", f'''
 <div class="face card cb-b"><div class="safe">
@@ -118,7 +118,7 @@ FACES["card-c-back"] = ("card", f'''
 # ── Flyer 1 · A5 timetable (EN) ──────────────────────────────────────────
 FACES["flyer-1-front"] = ("a5", f'''
 <div class="face a5 f1-f"><div class="photo"><img class="bg" src="img/hero-bg.jpg" alt=""></div><div class="safe">
-  <div class="top"><div class="wm">LA Fit Studio</div><div class="wm-sub">Cascais · Portugal</div></div>
+  <div class="top"><div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div></div>
   <div class="body">
     <h1>Yoga, aerial yoga<br><i>&amp; fitness</i> in Cascais</h1>
     <p class="lead">Small groups for every level. Classes in English, Russian and Ukrainian. Aerial yoga, vinyasa, body sculpt, stretching and kids cheerleading.</p>
@@ -145,7 +145,7 @@ FACES["flyer-1-back"] = ("a5", f'''
       <div class="q"><div class="qr">{qr(URL_WA)}</div><b>Kids &amp; Cliffside</b>via WhatsApp</div>
     </div></div>
   </div>
-  <div class="foot"><div class="wm">LA Fit Studio</div>
+  <div class="foot"><div class="logo foot"><span class="m">LA Fit Studio</span></div>
     <div class="c">{ADDR1}, {ADDR2}<br>WhatsApp {PHONE} · {IG} · {WEB}</div></div>
 </div></div>''')
 
@@ -154,7 +154,7 @@ FACES["flyer-2-front"] = ("a5", f'''
 <div class="face a5 f2-f"><div class="photo"><img class="bg" src="img/kids-cheer-hero.jpg" alt=""></div>
 <div class="badge"><div>Пробное<b>€15</b>занятие</div></div>
 <div class="safe">
-  <div class="top"><div class="wm">LA Fit Studio</div></div>
+  <div class="top"><div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div></div>
   <div class="body">
     <div class="eyebrow">Кашкайш · 3–13 лет</div>
     <h1>Детский черлидинг</h1>
@@ -209,7 +209,7 @@ FACES["flyer-3-back"] = ("dl", f'''
 
 PRODUCTS = [
     ("lafit-card-A-night", "card-a", "91mm 61mm"),
-    ("lafit-card-B-monogram", "card-b", "91mm 61mm"),
+    ("lafit-card-B-light", "card-b", "91mm 61mm"),
     ("lafit-card-C-silk", "card-c", "91mm 61mm"),
     ("lafit-flyer-1-A5-timetable-EN", "flyer-1", "154mm 216mm"),
     ("lafit-flyer-2-A5-kids-RU", "flyer-2", "154mm 216mm"),
