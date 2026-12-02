@@ -6,7 +6,7 @@ F = json.loads((ROOT / "preview/faces.json").read_text())
 CSS = (ROOT / "faces.css").read_text()
 
 def mock(key, kind):
-    return f'<figure class="mock m-{kind}"><div class="frame">{F[key]}<div class="g trim"></div><div class="g safez"></div></div><figcaption>{"Лицо" if key.endswith("front") else "Оборот"}</figcaption></figure>'
+    return f'<figure class="mock m-{kind}"><div class="frame">{F[key]}<div class="guide trim"></div><div class="guide safez"></div></div><figcaption>{"Лицо" if key.endswith("front") else "Оборот"}</figcaption></figure>'
 
 V = [
  ("cards", "card-a", "card", "A. Ночь", True,
@@ -92,14 +92,14 @@ h2.sec small {{ font-family: 'Inter', sans-serif; font-size: 13px; color: var(--
 .m-a5 .frame {{ zoom: .82; width: 148mm; height: 210mm; }}
 .m-dl .frame {{ zoom: .82; width: 99mm; height: 210mm; }}
 .frame > .face {{ margin: -3mm; }}
-.g {{ display: none; position: absolute; pointer-events: none; border: .3mm dashed var(--cut); }}
-.g.trim {{ inset: 3mm; }} .g.safez {{ inset: 7mm; border-color: var(--safec); }}
-.m-a5 .g.safez, .m-dl .g.safez {{ inset: 8mm; }}
+.guide {{ display: none; position: absolute; pointer-events: none; border: .3mm dashed var(--cut); }}
+.guide.trim {{ inset: 3mm; }} .guide.safez {{ inset: 7mm; border-color: var(--safec); }}
+.m-a5 .guide.safez, .m-dl .guide.safez {{ inset: 8mm; }}
 body.bleed .m-card .frame {{ width: 91mm; height: 61mm; }}
 body.bleed .m-a5 .frame {{ width: 154mm; height: 216mm; }}
 body.bleed .m-dl .frame {{ width: 105mm; height: 216mm; }}
 body.bleed .frame > .face {{ margin: 0; }}
-body.bleed .g {{ display: block; }}
+body.bleed .guide {{ display: block; }}
 body.noph .ph {{ outline: none; }}
 .notes {{ display: grid; gap: 10px; max-width: 80ch; min-width: 0; }}
 .notes .what {{ font-size: 15px; }}

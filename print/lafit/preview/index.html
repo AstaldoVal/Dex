@@ -236,14 +236,14 @@ h2.sec small { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--s
 .m-a5 .frame { zoom: .82; width: 148mm; height: 210mm; }
 .m-dl .frame { zoom: .82; width: 99mm; height: 210mm; }
 .frame > .face { margin: -3mm; }
-.g { display: none; position: absolute; pointer-events: none; border: .3mm dashed var(--cut); }
-.g.trim { inset: 3mm; } .g.safez { inset: 7mm; border-color: var(--safec); }
-.m-a5 .g.safez, .m-dl .g.safez { inset: 8mm; }
+.guide { display: none; position: absolute; pointer-events: none; border: .3mm dashed var(--cut); }
+.guide.trim { inset: 3mm; } .guide.safez { inset: 7mm; border-color: var(--safec); }
+.m-a5 .guide.safez, .m-dl .guide.safez { inset: 8mm; }
 body.bleed .m-card .frame { width: 91mm; height: 61mm; }
 body.bleed .m-a5 .frame { width: 154mm; height: 216mm; }
 body.bleed .m-dl .frame { width: 105mm; height: 216mm; }
 body.bleed .frame > .face { margin: 0; }
-body.bleed .g { display: block; }
+body.bleed .guide { display: block; }
 body.noph .ph { outline: none; }
 .notes { display: grid; gap: 10px; max-width: 80ch; min-width: 0; }
 .notes .what { font-size: 15px; }
@@ -270,7 +270,7 @@ body.noph .ph { outline: none; }
   <div class="pair"><figure class="mock m-card"><div class="frame">
 <div class="face card ca-f"><div class="safe">
   <div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
 <div class="face card ca-b"><div class="safe">
   <div class="kind">Yoga · Aerial yoga · Body sculpt · Stretching · Kids</div>
   <div class="lines">
@@ -279,7 +279,7 @@ body.noph .ph { outline: none; }
     <div><b>Studio</b>Praça João Martinho de Freitas 292b<br>2750-388 Cascais, Portugal</div>
   </div>
   <div class="qrcol"><div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div><span>lafit.studio</span></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Тёмное лицо с тем же шрифтовым логотипом, что на сайте, светлый оборот со всеми контактами и QR на lafit.studio.</p>
   <dl><div><dt>Почему</dt><dd>Совпадает с сайтом один в один: визитка, QR и сайт выглядят как одно целое. В пачке белых визиток тёмная заметна сразу. Фотографий нет, поэтому печать дешёвая и предсказуемая.</dd></div><div><dt>Риски</dt><dd>Тёмная заливка требует нормальной типографии: на дешёвом цифровом станке возможны полосы. Попросите пробный оттиск.</dd></div><div><dt>Печать</dt><dd>400 г/м², матовая ламинация с двух сторон. Опция: белое или серебряное тиснение логотипа на лице.</dd></div></dl></div>
 </article>
@@ -288,7 +288,7 @@ body.noph .ph { outline: none; }
   <div class="pair"><figure class="mock m-card"><div class="frame">
 <div class="face card cb-f"><div class="safe">
   <div class="logo"><span class="m">LA Fit Studio</span><span class="s">Cascais · Portugal</span></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
 <div class="face card cb-b"><div class="safe">
   <div class="who"><span class="n ph">[Имя тренера]</span><br><span class="r ph">[Aerial yoga · Body sculpt]</span></div>
   <div class="lines">
@@ -298,7 +298,7 @@ body.noph .ph { outline: none; }
     <div><span class="k">Addr</span>Praça João Martinho de Freitas 292b, Cascais</div>
   </div>
   <div class="qr"><svg viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m3 0h2m2 0h2m4 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h10m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m-25 1h2m9 0h1m2 0h6m3 0h2m-27 1h1m1 0h3m2 0h2m2 0h7m2 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h2m-23 1h3m1 0h1m2 0h2m2 0h3m4 0h1m1 0h2m4 0h1m-27 1h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m-22 1h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-25 1h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h7m1 0h1m-20 1h2m1 0h2m2 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m6 0h1m1 0h4m-26 1h7m1 0h2m2 0h2m2 0h1m2 0h4m1 0h2m2 0h1"/></svg></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Тот же логотип сайта, но в светлой версии: тёмно-фиолетовый на лиловом. Оборот тёмный, с местом под имя тренера и QR на онлайн-запись.</p>
   <dl><div><dt>Почему</dt><dd>Подходит, если нужны персональные визитки тренеров: один шаблон, меняется только строка с именем. Светлое лицо легче печатать ровно, чем сплошную тёмную заливку.</dd></div><div><dt>Риски</dt><dd>Розовые поля в квадратных скобках это заглушки, их нужно заполнить или убрать. Лиловый фон бледный, на некоторых станках может уйти в серый, нужен пробный оттиск.</dd></div><div><dt>Печать</dt><dd>350–400 г/м², soft-touch ламинация.</dd></div></dl></div>
 </article>
@@ -307,13 +307,13 @@ body.noph .ph { outline: none; }
   <div class="pair"><figure class="mock m-card"><div class="frame">
 <div class="face card cc-f"><img class="bg" src="img/hero-bg.jpg" alt=""><div class="shade"></div><div class="safe">
   <span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span><div class="wm-sub">Studio · Cascais</div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
 <div class="face card cc-b"><div class="bar"></div><div class="safe">
   <div class="head"><span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span><span class="t">Yoga · Aerial · Sculpt · Kids</span></div>
   <div class="col"><div><b>WhatsApp</b>+351 964 193 789</div><div><b>Email</b>support@lafit.studio</div></div>
   <div class="col"><div><b>Instagram</b>@la_fit_studio</div><div><b>Studio</b>Praça João Martinho de Freitas 292b, Cascais</div></div>
   <div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Фото зала с гамаками на всё лицо и надпись LA·FIT в стиле настенного логотипа студии.</p>
   <dl><div><dt>Почему</dt><dd>Самая эмоциональная: сразу видно, чем студия отличается от обычного фитнеса. Связывает визитку с тем, что человек увидит на стене в зале.</dd></div><div><dt>Риски</dt><dd>На 85 мм фото читается скорее как фактура. Настенный LA·FIT отличается от шрифтового логотипа сайта, это два разных фирменных стиля.</dd></div><div><dt>Печать</dt><dd>400 г/м², глянцевая или soft-touch ламинация, чтобы фото было насыщенным.</dd></div></dl></div>
 </article>
@@ -330,7 +330,7 @@ body.noph .ph { outline: none; }
     <div class="cta"><div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
       <div><div class="k">Live timetable &amp; booking</div><div class="v">lafit.studio</div><div class="s">Praça João Martinho de Freitas 292b, Cascais</div></div></div>
   </div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
 <div class="face a5 f1-b"><div class="safe">
   <div class="hd"><h2>Weekly timetable</h2><span class="valid ph">[valid from DD.MM.2026]</span></div>
   <div class="tt"><div class="day"><div class="d">Mon</div><div class="slots"><span class=""><em>09:30</em>Body Sculpt</span><span class=""><em>10:30</em>Stretching</span><span class="kid"><em>17:00</em>Kids Junior 5–6</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Tue</div><div class="slots"><span class="kid"><em>17:00</em>Kids Tiny 3–4</span></div></div><div class="day"><div class="d">Wed</div><div class="slots"><span class=""><em>10:00</em>Aerial Yoga</span><span class=""><em>11:15</em>Vinyasa Yoga</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Thu</div><div class="slots"><span class="kid"><em>17:00</em>Kids Tiny 3–4</span></div></div><div class="day"><div class="d">Fri</div><div class="slots"><span class=""><em>09:30</em>Body Sculpt</span><span class=""><em>10:30</em>Stretching</span><span class="kid"><em>17:00</em>Kids Junior 5–6</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Sat</div><div class="slots"><span class=""><em>08:00</em>Cliffside Sculpt · outdoors</span><span class=""><em>10:00</em>Vinyasa Yoga</span><span class=""><em>11:30</em>Aerial Yoga</span></div></div></div>
@@ -350,7 +350,7 @@ body.noph .ph { outline: none; }
   </div>
   <div class="foot"><div class="logo foot"><span class="m">LA Fit Studio</span></div>
     <div class="c">Praça João Martinho de Freitas 292b, 2750-388 Cascais, Portugal<br>WhatsApp +351 964 193 789 · @la_fit_studio · lafit.studio</div></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Лицо: фото зала, предложение и цены. Оборот: недельное расписание, все цены, два QR (онлайн-запись и WhatsApp) и контакты.</p>
   <dl><div><dt>Почему</dt><dd>Отвечает на все вопросы нового клиента на одном листе: что, когда, сколько стоит и как записаться. Такую листовку оставляют на холодильнике, а не выбрасывают.</dd></div><div><dt>Риски</dt><dd>Расписание меняется, поэтому печатайте малыми тиражами (100–200) и обязательно заполните дату «valid from». QR на лицевой стороне ведёт на актуальное расписание.</dd></div><div><dt>Печать</dt><dd>A5 148×210 мм, 170 г/м² матовая мелованная, двусторонняя 4+4.</dd></div></dl></div>
 </article>
@@ -367,7 +367,7 @@ body.noph .ph { outline: none; }
     <p class="lead">Акробатика, прыжки, командный дух и радость. Спорт, который дарит уверенность. Занятия на русском и украинском.</p>
     <div class="tags"><span>Малыши 3–4</span><span>Младшие 5–6</span><span>Старшие 7–13</span></div>
   </div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
 <div class="face a5 f2-b"><div class="safe">
   <h2>Расписание групп</h2>
   <div class="sub">Тренер Лариса · студия LA Fit, Praça João Martinho de Freitas 292b</div>
@@ -383,7 +383,7 @@ body.noph .ph { outline: none; }
   <div class="wa"><div class="qr"><svg viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m3 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h7m-33 1h1m5 0h1m8 0h2m1 0h1m1 0h3m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h6m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m3 0h1m3 0h5m-25 1h1m1 0h5m2 0h1m1 0h1m1 0h2m2 0h4m3 0h1m1 0h5m-27 1h1m3 0h2m2 0h3m1 0h2m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m-32 1h1m3 0h5m2 0h4m1 0h1m10 0h1m1 0h2m-30 1h1m1 0h1m3 0h2m3 0h1m1 0h4m1 0h2m6 0h5m-33 1h1m4 0h4m2 0h1m2 0h3m6 0h1m1 0h1m2 0h2m2 0h1m-31 1h4m1 0h1m4 0h1m2 0h1m2 0h6m2 0h2m3 0h2m-32 1h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h5m1 0h1m4 0h7m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m5 0h2m2 0h3m1 0h2m-31 1h2m2 0h5m1 0h1m3 0h5m1 0h1m3 0h2m1 0h2m3 0h1m-25 1h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h2m-30 1h2m1 0h1m1 0h3m1 0h7m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m-32 1h2m1 0h3m1 0h2m3 0h3m1 0h1m2 0h3m1 0h1m1 0h7m-29 1h1m2 0h1m3 0h1m1 0h1m1 0h1m3 0h1m3 0h4m2 0h2m1 0h2m-33 1h1m2 0h3m2 0h2m1 0h2m2 0h2m2 0h5m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h1m2 0h3m2 0h1m4 0h2m-32 1h1m1 0h2m6 0h4m2 0h1m4 0h2m2 0h2m2 0h2m-31 1h1m3 0h6m3 0h2m1 0h5m3 0h6m1 0h1m-24 1h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h3m3 0h3m2 0h5m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m4 0h2m1 0h2m2 0h1m2 0h1m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h5m3 0h1m2 0h1m2 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h9m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m6 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h5m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-31 1h7m1 0h2m3 0h1m1 0h4m1 0h1m2 0h2m2 0h1m3 0h1"/></svg></div>
     <div><div class="k">Запись в WhatsApp</div><div class="v">+351 964 193 789</div>
     <div class="s">Наведите камеру на код, откроется чат для записи на пробное. Instagram @la_fit_studio</div></div></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Отдельная листовка для родителей: группы по возрасту, дни, цена пробного занятия и QR сразу в WhatsApp.</p>
   <dl><div><dt>Почему</dt><dd>Детские абонементы самые длинные по сроку, а решают родители. Текст на русском, потому что занятия ведутся на русском и украинском. Подходит для школ, детских садов и русско-украинских сообществ.</dd></div><div><dt>Риски</dt><dd>Узкая аудитория. Если нужна украинская версия, это замена текста, макет тот же.</dd></div><div><dt>Печать</dt><dd>A5, 170 г/м² матовая, 4+4. Можно печатать односторонней, если оборот перенести на сайт.</dd></div></dl></div>
 </article>
@@ -397,7 +397,7 @@ body.noph .ph { outline: none; }
     <p class="lead">Silk hammocks take your weight from the first class. All levels, age 12+, small groups.</p>
     <div class="ft"><span>Studio classes</span><span>lafit.studio</span></div>
   </div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-dl"><div class="frame">
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-dl"><div class="frame">
 <div class="face dl f3-b"><div class="safe">
   <span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span>
   <h2>Classes</h2>
@@ -412,7 +412,7 @@ body.noph .ph { outline: none; }
   <div class="pr">Single class <b>€20</b> · Multipass <b>from €15</b><br>Online 1:1 training <b>€45</b></div>
   <div class="bot"><div class="qr"><svg viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m3 0h2m2 0h2m4 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h10m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m-25 1h2m9 0h1m2 0h6m3 0h2m-27 1h1m1 0h3m2 0h2m2 0h7m2 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h2m-23 1h3m1 0h1m2 0h2m2 0h3m4 0h1m1 0h2m4 0h1m-27 1h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m-22 1h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-25 1h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h7m1 0h1m-20 1h2m1 0h2m2 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m6 0h1m1 0h4m-26 1h7m1 0h2m2 0h2m2 0h1m2 0h4m1 0h2m2 0h1"/></svg></div>
     <div class="c2"><b>Scan to book a class</b>Praça João Martinho de Freitas 292b<br>2750-388 Cascais<br>WhatsApp +351 964 193 789<br>@la_fit_studio</div></div>
-</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+</div></div><div class="guide trim"></div><div class="guide safez"></div></div><figcaption>Оборот</figcaption></figure></div>
   <div class="notes"><p class="what">Узкая карточка 99×210 мм про воздушную йогу: для стоек в отелях, кафе и у консьержей.</p>
   <dl><div><dt>Почему</dt><dd>DL помещается в стандартные стойки и конверты. Акцент на воздушной йоге, самом заметном направлении студии для туристов и новых жителей.</dd></div><div><dt>Риски</dt><dd>Работает только если есть договорённости с местами размещения. Без них это деньги на ветер.</dd></div><div><dt>Печать</dt><dd>DL 99×210 мм, 250–300 г/м² (жёсткая, чтобы стояла в стойке), 4+4.</dd></div></dl></div>
 </article>
