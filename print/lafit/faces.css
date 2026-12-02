@@ -1,0 +1,194 @@
+/* LA Fit Studio print faces. All sizes in mm / pt, so the same markup
+   renders the print PDF (1:1) and the preview (scaled with `zoom`).
+   Each .face includes 3 mm bleed on every side. Content starts at
+   bleed + safe zone (cards 3+4 = 7 mm, flyers 3+5 = 8 mm). */
+:root {
+  --deep:   #1a0d2e;
+  --dark:   #2d1554;
+  --mid:    #5b2d8e;
+  --bright: #8b4fc8;
+  --light:  #c49de0;
+  --pale:   #f0e8f8;
+  --paper:  #faf9fc;
+  --muted:  #695f77;
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --geo:    'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+.face { position: relative; overflow: hidden; box-sizing: border-box;
+  font-family: var(--sans); color: var(--deep); background: var(--paper);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.face *, .face *::before, .face *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.face.card  { width: 91mm;  height: 61mm; }
+.face.a5    { width: 154mm; height: 216mm; }
+.face.dl    { width: 105mm; height: 216mm; }
+.face .safe { position: absolute; inset: 7mm; }
+.face.a5 .safe, .face.dl .safe { inset: 8mm; }
+.face img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.qr { background: #fff; padding: 1.2mm; line-height: 0; }
+.qr svg { width: 100%; height: auto; display: block; }
+.ph { outline: 0.25mm dashed #e0457b; outline-offset: 0.6mm; color: #e0457b !important; }
+
+/* ── Shared wordmarks ───────────────────────────────────────── */
+.wm { font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .2em; line-height: 1; }
+.wm-sub { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .32em; }
+.geo { font-family: var(--geo); font-weight: 600; letter-spacing: .04em; line-height: 1; display: inline-flex; align-items: baseline; }
+.geo .la { position: relative; }
+.geo .la::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.16em; height: .09em; background: currentColor; }
+.geo .dot { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--light); margin: 0 .09em; transform: translateY(-.3em); }
+
+/* ── Card A · Night ─────────────────────────────────────────── */
+.ca-f { background: radial-gradient(120% 140% at 85% 0%, var(--dark) 0%, var(--deep) 62%); color: var(--paper); }
+.ca-f .safe { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ca-f .wm { font-size: 15.5pt; padding-left: .2em; }
+.ca-f .rule { width: 12mm; height: .25mm; background: var(--bright); margin: 3.2mm 0 2.6mm; }
+.ca-f .wm-sub { font-size: 5.4pt; color: rgba(250,249,252,.6); padding-left: .32em; }
+.ca-b .safe { display: grid; grid-template-columns: 1fr 17mm; column-gap: 5mm; }
+.ca-b .kind { grid-column: 1 / -1; font-family: var(--serif); font-style: italic; font-size: 8.6pt; color: var(--mid); align-self: start; }
+.ca-b .lines { align-self: end; display: grid; gap: 1.05mm; font-size: 6.4pt; line-height: 1.25; }
+.ca-b .lines b { display: block; font-weight: 500; font-size: 4.6pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .2mm; }
+.ca-b .qrcol { align-self: end; text-align: center; }
+.ca-b .qrcol .qr { padding: 0; }
+.ca-b .qrcol span { display: block; margin-top: 1.4mm; font-size: 4.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ca-b .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 5mm; background: var(--deep); }
+
+/* ── Card B · Monogram ──────────────────────────────────────── */
+.cb-f { background: var(--pale); }
+.cb-f .safe { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4mm; }
+.cb-f .mono { width: 25mm; height: 25mm; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 38%, var(--mid) 0%, var(--dark) 70%, var(--deep) 100%);
+  color: #fff; font-family: var(--serif); font-weight: 500; font-size: 25pt; letter-spacing: .02em; padding-top: .6mm; }
+.cb-f .wm-sub { font-size: 5pt; color: var(--mid); padding-left: .32em; letter-spacing: .36em; }
+.cb-b { background: var(--dark); color: var(--paper); }
+.cb-b .safe { display: grid; grid-template-columns: 1fr 16mm; grid-template-rows: auto 1fr; column-gap: 5mm; }
+.cb-b .who { grid-column: 1 / -1; }
+.cb-b .who .n { font-family: var(--serif); font-size: 12.5pt; font-weight: 400; line-height: 1.1; display: inline-block; }
+.cb-b .who .r { font-size: 5.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--light); margin-top: 1.2mm; display: inline-block; }
+.cb-b .lines { align-self: end; display: grid; gap: .9mm; font-size: 6.2pt; line-height: 1.25; }
+.cb-b .lines .k { color: var(--light); display: inline-block; width: 6.5mm; font-size: 5pt; letter-spacing: .1em; text-transform: uppercase; }
+.cb-b .qr { align-self: end; border-radius: 1mm; }
+
+/* ── Card C · Silk (photo + wall lettering) ─────────────────── */
+.cc-f { background: var(--deep); color: #fff; }
+.cc-f .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.10) 0%, rgba(26,13,46,.25) 40%, rgba(26,13,46,.92) 100%); }
+.cc-f .safe { display: flex; flex-direction: column; justify-content: flex-end; }
+.cc-f .geo { font-size: 21pt; }
+.cc-f .wm-sub { font-size: 5pt; margin-top: 3mm; color: rgba(255,255,255,.75); }
+.cc-b { background: #fff; }
+.cc-b .safe { display: grid; grid-template-columns: 1fr 1fr 15mm; grid-template-rows: auto 1fr; column-gap: 4mm; }
+.cc-b .head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.cc-b .head .geo { font-size: 11pt; color: var(--mid); }
+.cc-b .head .t { font-size: 5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.cc-b .col { align-self: end; display: grid; gap: 1.6mm; font-size: 6pt; line-height: 1.3; }
+.cc-b .col b { display: block; font-weight: 500; font-size: 4.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--bright); }
+.cc-b .qr { align-self: end; padding: 0; }
+.cc-b .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4.5mm; background: var(--mid); }
+
+/* ── Flyer 1 · A5 timetable (EN) ────────────────────────────── */
+.f1-f { background: var(--deep); color: var(--paper); }
+.f1-f .photo { position: absolute; left: 0; right: 0; top: 0; height: 128mm; overflow: hidden; }
+.f1-f .photo img { object-position: 50% 45%; }
+.f1-f .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.85) 0%, rgba(26,13,46,.45) 14%, rgba(26,13,46,0) 30%, rgba(26,13,46,0) 62%, var(--deep) 100%); }
+.f1-f .safe { display: flex; flex-direction: column; }
+.f1-f .top .wm { font-size: 13pt; }
+.f1-f .top .wm-sub { font-size: 5.6pt; margin-top: 1.8mm; color: rgba(255,255,255,.8); }
+.f1-f .body { margin-top: auto; }
+.f1-f h1 { font-family: var(--serif); font-weight: 300; font-size: 31pt; line-height: 1.02; letter-spacing: -.005em; }
+.f1-f h1 i { color: var(--light); }
+.f1-f .lead { font-size: 8.6pt; line-height: 1.45; color: rgba(250,249,252,.82); margin-top: 4mm; max-width: 108mm; }
+.f1-f .prices { display: flex; gap: 2mm; margin-top: 5mm; flex-wrap: wrap; }
+.f1-f .prices span { border: .25mm solid rgba(196,157,224,.55); padding: 1.6mm 2.6mm; font-size: 7.4pt; letter-spacing: .02em; }
+.f1-f .prices b { font-weight: 500; }
+.f1-f .cta { display: grid; grid-template-columns: 22mm 1fr; gap: 5mm; align-items: center; margin-top: 7mm; padding-top: 6mm; border-top: .25mm solid rgba(255,255,255,.14); }
+.f1-f .cta .k { font-size: 6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--light); }
+.f1-f .cta .v { font-family: var(--serif); font-size: 15pt; margin-top: 1mm; }
+.f1-f .cta .s { font-size: 7pt; color: rgba(250,249,252,.7); margin-top: 1.2mm; }
+
+.f1-b .safe { display: flex; flex-direction: column; }
+.f1-b .hd { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .3mm solid var(--deep); padding-bottom: 2.4mm; }
+.f1-b .hd h2 { font-family: var(--serif); font-weight: 400; font-size: 21pt; }
+.f1-b .hd .valid { font-size: 6.6pt; color: var(--muted); }
+.f1-b .tt { margin-top: 1mm; }
+.f1-b .day { display: grid; grid-template-columns: 13mm 1fr; padding: 3.3mm 0; border-bottom: .2mm solid #e4dcec; }
+.f1-b .day .d { font-size: 7pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); padding-top: .5mm; }
+.f1-b .slots { display: flex; flex-wrap: wrap; gap: 1.6mm 4.4mm; font-size: 8pt; line-height: 1.3; }
+.f1-b .slots span { white-space: nowrap; }
+.f1-b .slots em { font-style: normal; font-variant-numeric: tabular-nums; font-weight: 500; margin-right: 1mm; }
+.f1-b .slots .kid { color: var(--bright); }
+.f1-b .legend { font-size: 6.2pt; color: var(--muted); margin-top: 2mm; }
+.f1-b .legend .kid { color: var(--bright); }
+.f1-b .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 7mm; }
+.f1-b h3 { font-size: 6pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--mid); margin-bottom: 2mm; }
+.f1-b .pr { display: grid; gap: 2mm; font-size: 8pt; }
+.f1-b .pr div { display: flex; justify-content: space-between; gap: 2mm; border-bottom: .2mm dotted #cfc3da; padding-bottom: 1mm; }
+.f1-b .pr b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.f1-b .book { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.f1-b .book .q { text-align: center; font-size: 6pt; line-height: 1.3; color: var(--muted); }
+.f1-b .book .qr { padding: 0; margin: 0 auto 1.8mm; width: 22mm; }
+.f1-b .book .q b { display: block; color: var(--deep); font-weight: 500; font-size: 6.6pt; }
+.f1-b .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; background: var(--deep); color: var(--paper); margin-left: -8mm; margin-right: -8mm; margin-bottom: -8mm; padding: 5mm 8mm 8mm; }
+.f1-b .foot .wm { font-size: 10pt; }
+.f1-b .foot .c { font-size: 6.6pt; line-height: 1.5; text-align: right; color: rgba(250,249,252,.85); }
+
+/* ── Flyer 2 · A5 kids cheerleading (RU) ────────────────────── */
+.f2-f { background: var(--paper); }
+.f2-f .photo { position: absolute; left: 0; right: 0; top: 0; height: 146mm; overflow: hidden; }
+.f2-f .photo img { object-position: 50% 30%; }
+.f2-f .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.45) 0%, rgba(26,13,46,0) 30%); }
+.f2-f .safe { display: flex; flex-direction: column; }
+.f2-f .top { color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
+.f2-f .top .wm { font-size: 11pt; }
+.f2-f .badge { position: absolute; right: 10mm; top: 128mm; width: 33mm; height: 33mm; border-radius: 50%; background: var(--bright); color: #fff; display: grid; place-items: center; text-align: center; transform: rotate(-8deg); }
+.f2-f .badge div { font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; line-height: 1.3; }
+.f2-f .badge b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22pt; letter-spacing: 0; text-transform: none; line-height: 1; margin: .6mm 0; }
+.f2-f .body { margin-top: auto; }
+.f2-f .eyebrow { font-size: 6.6pt; letter-spacing: .22em; text-transform: uppercase; color: var(--bright); font-weight: 500; }
+.f2-f h1 { font-family: var(--serif); font-weight: 400; font-size: 28pt; line-height: 1.02; margin-top: 2.4mm; color: var(--deep); }
+.f2-f .lead { font-size: 8.6pt; line-height: 1.45; color: var(--muted); margin-top: 3.4mm; max-width: 100mm; }
+.f2-f .tags { display: flex; gap: 2mm; margin-top: 4mm; }
+.f2-f .tags span { background: var(--pale); color: var(--dark); font-size: 7pt; padding: 1.4mm 2.6mm; border-radius: 10mm; }
+
+.f2-b { background: var(--pale); }
+.f2-b .safe { display: flex; flex-direction: column; }
+.f2-b h2 { font-family: var(--serif); font-weight: 400; font-size: 22pt; color: var(--deep); }
+.f2-b .sub { font-size: 7.6pt; color: var(--muted); margin-top: 1.5mm; }
+.f2-b .groups { display: grid; gap: 4mm; margin-top: 8mm; }
+.f2-b .g { background: #fff; display: grid; grid-template-columns: 38mm 1fr; align-items: center; padding: 6.5mm 6mm; border-left: 1.4mm solid var(--bright); }
+.f2-b .g .n { font-family: var(--serif); font-size: 19pt; line-height: 1; color: var(--deep); }
+.f2-b .g .a { font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); margin-top: 1.2mm; font-weight: 500; }
+.f2-b .g .s { font-size: 11pt; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.f2-b .g .s b { font-weight: 500; }
+.f2-b .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 9mm; font-size: 8.4pt; line-height: 1.5; }
+.f2-b h3 { font-size: 6pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--mid); margin-bottom: 1.6mm; }
+.f2-b .meta b { font-weight: 500; }
+.f2-b .wa { margin-top: auto; background: var(--dark); color: var(--paper); margin-left: -8mm; margin-right: -8mm; margin-bottom: -8mm; padding: 7mm 8mm 9mm; display: grid; grid-template-columns: 26mm 1fr; gap: 6mm; align-items: center; }
+.f2-b .wa .qr { border-radius: 1mm; }
+.f2-b .wa .k { font-size: 6.2pt; letter-spacing: .2em; text-transform: uppercase; color: var(--light); }
+.f2-b .wa .v { font-family: var(--serif); font-size: 17pt; margin-top: 1.2mm; }
+.f2-b .wa .s { font-size: 7pt; line-height: 1.5; color: rgba(250,249,252,.78); margin-top: 1.6mm; }
+
+/* ── Flyer 3 · DL rack card (EN) ────────────────────────────── */
+.f3-f { color: #fff; background: var(--deep); }
+.f3-f img.bg { object-position: 58% 50%; }
+.f3-f .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.55) 0%, rgba(26,13,46,0) 22%, rgba(26,13,46,0) 50%, rgba(26,13,46,.95) 86%); }
+.f3-f .safe { display: flex; flex-direction: column; }
+.f3-f .geo { font-size: 17pt; }
+.f3-f .body { margin-top: auto; }
+.f3-f h1 { font-family: var(--serif); font-weight: 300; font-size: 27pt; line-height: 1.02; }
+.f3-f h1 i { color: var(--light); }
+.f3-f .lead { font-size: 7.8pt; line-height: 1.45; color: rgba(255,255,255,.85); margin-top: 3mm; }
+.f3-f .ft { display: flex; justify-content: space-between; margin-top: 5mm; padding-top: 3mm; border-top: .25mm solid rgba(255,255,255,.25); font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; }
+.f3-b .safe { display: flex; flex-direction: column; }
+.f3-b .geo { font-size: 12pt; color: var(--mid); }
+.f3-b h2 { font-family: var(--serif); font-weight: 400; font-size: 17pt; margin-top: 5mm; }
+.f3-b .cls { display: grid; gap: 0; margin-top: 2.5mm; }
+.f3-b .c { padding: 3.6mm 0; border-bottom: .2mm solid #e4dcec; }
+.f3-b .c .n { display: flex; justify-content: space-between; font-size: 8.6pt; font-weight: 500; }
+.f3-b .c .n span { font-weight: 400; color: var(--muted); font-size: 6.6pt; font-variant-numeric: tabular-nums; }
+.f3-b .c .t { font-family: var(--serif); font-style: italic; font-size: 9pt; color: var(--mid); margin-top: .4mm; }
+.f3-b .pr { margin-top: 6mm; font-size: 8pt; line-height: 1.6; }
+.f3-b .pr b { font-weight: 500; }
+.f3-b .bot { margin-top: auto; display: grid; grid-template-columns: 24mm 1fr; gap: 4mm; align-items: end; }
+.f3-b .bot .qr { padding: 0; }
+.f3-b .bot .c2 { font-size: 6.4pt; line-height: 1.5; color: var(--muted); }
+.f3-b .bot .c2 b { color: var(--deep); font-weight: 500; font-size: 7pt; display: block; margin-bottom: .6mm; }

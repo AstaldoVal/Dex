@@ -1,0 +1,425 @@
+<title>LA Fit print kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Jost:wght@500;600&display=swap">
+<style>
+/* LA Fit Studio print faces. All sizes in mm / pt, so the same markup
+   renders the print PDF (1:1) and the preview (scaled with `zoom`).
+   Each .face includes 3 mm bleed on every side. Content starts at
+   bleed + safe zone (cards 3+4 = 7 mm, flyers 3+5 = 8 mm). */
+:root {
+  --deep:   #1a0d2e;
+  --dark:   #2d1554;
+  --mid:    #5b2d8e;
+  --bright: #8b4fc8;
+  --light:  #c49de0;
+  --pale:   #f0e8f8;
+  --paper:  #faf9fc;
+  --muted:  #695f77;
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --geo:    'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+.face { position: relative; overflow: hidden; box-sizing: border-box;
+  font-family: var(--sans); color: var(--deep); background: var(--paper);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.face *, .face *::before, .face *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.face.card  { width: 91mm;  height: 61mm; }
+.face.a5    { width: 154mm; height: 216mm; }
+.face.dl    { width: 105mm; height: 216mm; }
+.face .safe { position: absolute; inset: 7mm; }
+.face.a5 .safe, .face.dl .safe { inset: 8mm; }
+.face img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.qr { background: #fff; padding: 1.2mm; line-height: 0; }
+.qr svg { width: 100%; height: auto; display: block; }
+.ph { outline: 0.25mm dashed #e0457b; outline-offset: 0.6mm; color: #e0457b !important; }
+
+/* ── Shared wordmarks ───────────────────────────────────────── */
+.wm { font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .2em; line-height: 1; }
+.wm-sub { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .32em; }
+.geo { font-family: var(--geo); font-weight: 600; letter-spacing: .04em; line-height: 1; display: inline-flex; align-items: baseline; }
+.geo .la { position: relative; }
+.geo .la::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.16em; height: .09em; background: currentColor; }
+.geo .dot { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--light); margin: 0 .09em; transform: translateY(-.3em); }
+
+/* ── Card A · Night ─────────────────────────────────────────── */
+.ca-f { background: radial-gradient(120% 140% at 85% 0%, var(--dark) 0%, var(--deep) 62%); color: var(--paper); }
+.ca-f .safe { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ca-f .wm { font-size: 15.5pt; padding-left: .2em; }
+.ca-f .rule { width: 12mm; height: .25mm; background: var(--bright); margin: 3.2mm 0 2.6mm; }
+.ca-f .wm-sub { font-size: 5.4pt; color: rgba(250,249,252,.6); padding-left: .32em; }
+.ca-b .safe { display: grid; grid-template-columns: 1fr 17mm; column-gap: 5mm; }
+.ca-b .kind { grid-column: 1 / -1; font-family: var(--serif); font-style: italic; font-size: 8.6pt; color: var(--mid); align-self: start; }
+.ca-b .lines { align-self: end; display: grid; gap: 1.05mm; font-size: 6.4pt; line-height: 1.25; }
+.ca-b .lines b { display: block; font-weight: 500; font-size: 4.6pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .2mm; }
+.ca-b .qrcol { align-self: end; text-align: center; }
+.ca-b .qrcol .qr { padding: 0; }
+.ca-b .qrcol span { display: block; margin-top: 1.4mm; font-size: 4.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ca-b .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 5mm; background: var(--deep); }
+
+/* ── Card B · Monogram ──────────────────────────────────────── */
+.cb-f { background: var(--pale); }
+.cb-f .safe { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4mm; }
+.cb-f .mono { width: 25mm; height: 25mm; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 38%, var(--mid) 0%, var(--dark) 70%, var(--deep) 100%);
+  color: #fff; font-family: var(--serif); font-weight: 500; font-size: 25pt; letter-spacing: .02em; padding-top: .6mm; }
+.cb-f .wm-sub { font-size: 5pt; color: var(--mid); padding-left: .32em; letter-spacing: .36em; }
+.cb-b { background: var(--dark); color: var(--paper); }
+.cb-b .safe { display: grid; grid-template-columns: 1fr 16mm; grid-template-rows: auto 1fr; column-gap: 5mm; }
+.cb-b .who { grid-column: 1 / -1; }
+.cb-b .who .n { font-family: var(--serif); font-size: 12.5pt; font-weight: 400; line-height: 1.1; display: inline-block; }
+.cb-b .who .r { font-size: 5.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--light); margin-top: 1.2mm; display: inline-block; }
+.cb-b .lines { align-self: end; display: grid; gap: .9mm; font-size: 6.2pt; line-height: 1.25; }
+.cb-b .lines .k { color: var(--light); display: inline-block; width: 6.5mm; font-size: 5pt; letter-spacing: .1em; text-transform: uppercase; }
+.cb-b .qr { align-self: end; border-radius: 1mm; }
+
+/* ── Card C · Silk (photo + wall lettering) ─────────────────── */
+.cc-f { background: var(--deep); color: #fff; }
+.cc-f .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.10) 0%, rgba(26,13,46,.25) 40%, rgba(26,13,46,.92) 100%); }
+.cc-f .safe { display: flex; flex-direction: column; justify-content: flex-end; }
+.cc-f .geo { font-size: 21pt; }
+.cc-f .wm-sub { font-size: 5pt; margin-top: 3mm; color: rgba(255,255,255,.75); }
+.cc-b { background: #fff; }
+.cc-b .safe { display: grid; grid-template-columns: 1fr 1fr 15mm; grid-template-rows: auto 1fr; column-gap: 4mm; }
+.cc-b .head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.cc-b .head .geo { font-size: 11pt; color: var(--mid); }
+.cc-b .head .t { font-size: 5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.cc-b .col { align-self: end; display: grid; gap: 1.6mm; font-size: 6pt; line-height: 1.3; }
+.cc-b .col b { display: block; font-weight: 500; font-size: 4.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--bright); }
+.cc-b .qr { align-self: end; padding: 0; }
+.cc-b .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4.5mm; background: var(--mid); }
+
+/* ── Flyer 1 · A5 timetable (EN) ────────────────────────────── */
+.f1-f { background: var(--deep); color: var(--paper); }
+.f1-f .photo { position: absolute; left: 0; right: 0; top: 0; height: 128mm; overflow: hidden; }
+.f1-f .photo img { object-position: 50% 45%; }
+.f1-f .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.85) 0%, rgba(26,13,46,.45) 14%, rgba(26,13,46,0) 30%, rgba(26,13,46,0) 62%, var(--deep) 100%); }
+.f1-f .safe { display: flex; flex-direction: column; }
+.f1-f .top .wm { font-size: 13pt; }
+.f1-f .top .wm-sub { font-size: 5.6pt; margin-top: 1.8mm; color: rgba(255,255,255,.8); }
+.f1-f .body { margin-top: auto; }
+.f1-f h1 { font-family: var(--serif); font-weight: 300; font-size: 31pt; line-height: 1.02; letter-spacing: -.005em; }
+.f1-f h1 i { color: var(--light); }
+.f1-f .lead { font-size: 8.6pt; line-height: 1.45; color: rgba(250,249,252,.82); margin-top: 4mm; max-width: 108mm; }
+.f1-f .prices { display: flex; gap: 2mm; margin-top: 5mm; flex-wrap: wrap; }
+.f1-f .prices span { border: .25mm solid rgba(196,157,224,.55); padding: 1.6mm 2.6mm; font-size: 7.4pt; letter-spacing: .02em; }
+.f1-f .prices b { font-weight: 500; }
+.f1-f .cta { display: grid; grid-template-columns: 22mm 1fr; gap: 5mm; align-items: center; margin-top: 7mm; padding-top: 6mm; border-top: .25mm solid rgba(255,255,255,.14); }
+.f1-f .cta .k { font-size: 6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--light); }
+.f1-f .cta .v { font-family: var(--serif); font-size: 15pt; margin-top: 1mm; }
+.f1-f .cta .s { font-size: 7pt; color: rgba(250,249,252,.7); margin-top: 1.2mm; }
+
+.f1-b .safe { display: flex; flex-direction: column; }
+.f1-b .hd { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .3mm solid var(--deep); padding-bottom: 2.4mm; }
+.f1-b .hd h2 { font-family: var(--serif); font-weight: 400; font-size: 21pt; }
+.f1-b .hd .valid { font-size: 6.6pt; color: var(--muted); }
+.f1-b .tt { margin-top: 1mm; }
+.f1-b .day { display: grid; grid-template-columns: 13mm 1fr; padding: 3.3mm 0; border-bottom: .2mm solid #e4dcec; }
+.f1-b .day .d { font-size: 7pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); padding-top: .5mm; }
+.f1-b .slots { display: flex; flex-wrap: wrap; gap: 1.6mm 4.4mm; font-size: 8pt; line-height: 1.3; }
+.f1-b .slots span { white-space: nowrap; }
+.f1-b .slots em { font-style: normal; font-variant-numeric: tabular-nums; font-weight: 500; margin-right: 1mm; }
+.f1-b .slots .kid { color: var(--bright); }
+.f1-b .legend { font-size: 6.2pt; color: var(--muted); margin-top: 2mm; }
+.f1-b .legend .kid { color: var(--bright); }
+.f1-b .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 7mm; }
+.f1-b h3 { font-size: 6pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--mid); margin-bottom: 2mm; }
+.f1-b .pr { display: grid; gap: 2mm; font-size: 8pt; }
+.f1-b .pr div { display: flex; justify-content: space-between; gap: 2mm; border-bottom: .2mm dotted #cfc3da; padding-bottom: 1mm; }
+.f1-b .pr b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.f1-b .book { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.f1-b .book .q { text-align: center; font-size: 6pt; line-height: 1.3; color: var(--muted); }
+.f1-b .book .qr { padding: 0; margin: 0 auto 1.8mm; width: 22mm; }
+.f1-b .book .q b { display: block; color: var(--deep); font-weight: 500; font-size: 6.6pt; }
+.f1-b .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; background: var(--deep); color: var(--paper); margin-left: -8mm; margin-right: -8mm; margin-bottom: -8mm; padding: 5mm 8mm 8mm; }
+.f1-b .foot .wm { font-size: 10pt; }
+.f1-b .foot .c { font-size: 6.6pt; line-height: 1.5; text-align: right; color: rgba(250,249,252,.85); }
+
+/* ── Flyer 2 · A5 kids cheerleading (RU) ────────────────────── */
+.f2-f { background: var(--paper); }
+.f2-f .photo { position: absolute; left: 0; right: 0; top: 0; height: 146mm; overflow: hidden; }
+.f2-f .photo img { object-position: 50% 30%; }
+.f2-f .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.45) 0%, rgba(26,13,46,0) 30%); }
+.f2-f .safe { display: flex; flex-direction: column; }
+.f2-f .top { color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
+.f2-f .top .wm { font-size: 11pt; }
+.f2-f .badge { position: absolute; right: 10mm; top: 128mm; width: 33mm; height: 33mm; border-radius: 50%; background: var(--bright); color: #fff; display: grid; place-items: center; text-align: center; transform: rotate(-8deg); }
+.f2-f .badge div { font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; line-height: 1.3; }
+.f2-f .badge b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22pt; letter-spacing: 0; text-transform: none; line-height: 1; margin: .6mm 0; }
+.f2-f .body { margin-top: auto; }
+.f2-f .eyebrow { font-size: 6.6pt; letter-spacing: .22em; text-transform: uppercase; color: var(--bright); font-weight: 500; }
+.f2-f h1 { font-family: var(--serif); font-weight: 400; font-size: 28pt; line-height: 1.02; margin-top: 2.4mm; color: var(--deep); }
+.f2-f .lead { font-size: 8.6pt; line-height: 1.45; color: var(--muted); margin-top: 3.4mm; max-width: 100mm; }
+.f2-f .tags { display: flex; gap: 2mm; margin-top: 4mm; }
+.f2-f .tags span { background: var(--pale); color: var(--dark); font-size: 7pt; padding: 1.4mm 2.6mm; border-radius: 10mm; }
+
+.f2-b { background: var(--pale); }
+.f2-b .safe { display: flex; flex-direction: column; }
+.f2-b h2 { font-family: var(--serif); font-weight: 400; font-size: 22pt; color: var(--deep); }
+.f2-b .sub { font-size: 7.6pt; color: var(--muted); margin-top: 1.5mm; }
+.f2-b .groups { display: grid; gap: 4mm; margin-top: 8mm; }
+.f2-b .g { background: #fff; display: grid; grid-template-columns: 38mm 1fr; align-items: center; padding: 6.5mm 6mm; border-left: 1.4mm solid var(--bright); }
+.f2-b .g .n { font-family: var(--serif); font-size: 19pt; line-height: 1; color: var(--deep); }
+.f2-b .g .a { font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); margin-top: 1.2mm; font-weight: 500; }
+.f2-b .g .s { font-size: 11pt; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.f2-b .g .s b { font-weight: 500; }
+.f2-b .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 9mm; font-size: 8.4pt; line-height: 1.5; }
+.f2-b h3 { font-size: 6pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--mid); margin-bottom: 1.6mm; }
+.f2-b .meta b { font-weight: 500; }
+.f2-b .wa { margin-top: auto; background: var(--dark); color: var(--paper); margin-left: -8mm; margin-right: -8mm; margin-bottom: -8mm; padding: 7mm 8mm 9mm; display: grid; grid-template-columns: 26mm 1fr; gap: 6mm; align-items: center; }
+.f2-b .wa .qr { border-radius: 1mm; }
+.f2-b .wa .k { font-size: 6.2pt; letter-spacing: .2em; text-transform: uppercase; color: var(--light); }
+.f2-b .wa .v { font-family: var(--serif); font-size: 17pt; margin-top: 1.2mm; }
+.f2-b .wa .s { font-size: 7pt; line-height: 1.5; color: rgba(250,249,252,.78); margin-top: 1.6mm; }
+
+/* ── Flyer 3 · DL rack card (EN) ────────────────────────────── */
+.f3-f { color: #fff; background: var(--deep); }
+.f3-f img.bg { object-position: 58% 50%; }
+.f3-f .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,13,46,.55) 0%, rgba(26,13,46,0) 22%, rgba(26,13,46,0) 50%, rgba(26,13,46,.95) 86%); }
+.f3-f .safe { display: flex; flex-direction: column; }
+.f3-f .geo { font-size: 17pt; }
+.f3-f .body { margin-top: auto; }
+.f3-f h1 { font-family: var(--serif); font-weight: 300; font-size: 27pt; line-height: 1.02; }
+.f3-f h1 i { color: var(--light); }
+.f3-f .lead { font-size: 7.8pt; line-height: 1.45; color: rgba(255,255,255,.85); margin-top: 3mm; }
+.f3-f .ft { display: flex; justify-content: space-between; margin-top: 5mm; padding-top: 3mm; border-top: .25mm solid rgba(255,255,255,.25); font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; }
+.f3-b .safe { display: flex; flex-direction: column; }
+.f3-b .geo { font-size: 12pt; color: var(--mid); }
+.f3-b h2 { font-family: var(--serif); font-weight: 400; font-size: 17pt; margin-top: 5mm; }
+.f3-b .cls { display: grid; gap: 0; margin-top: 2.5mm; }
+.f3-b .c { padding: 3.6mm 0; border-bottom: .2mm solid #e4dcec; }
+.f3-b .c .n { display: flex; justify-content: space-between; font-size: 8.6pt; font-weight: 500; }
+.f3-b .c .n span { font-weight: 400; color: var(--muted); font-size: 6.6pt; font-variant-numeric: tabular-nums; }
+.f3-b .c .t { font-family: var(--serif); font-style: italic; font-size: 9pt; color: var(--mid); margin-top: .4mm; }
+.f3-b .pr { margin-top: 6mm; font-size: 8pt; line-height: 1.6; }
+.f3-b .pr b { font-weight: 500; }
+.f3-b .bot { margin-top: auto; display: grid; grid-template-columns: 24mm 1fr; gap: 4mm; align-items: end; }
+.f3-b .bot .qr { padding: 0; }
+.f3-b .bot .c2 { font-size: 6.4pt; line-height: 1.5; color: var(--muted); }
+.f3-b .bot .c2 b { color: var(--deep); font-weight: 500; font-size: 7pt; display: block; margin-bottom: .6mm; }
+
+/* Page chrome: a print-shop proofing table. Mockups keep their own print colors. */
+:root { --bg:#efeaf3; --panel:#ffffff; --ink:#1a0d2e; --sub:#5f5670; --line:#ddd3e6; --acc:#5b2d8e; --cut:#e0457b; --safec:#1c9bb8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#140b22; --panel:#1f1433; --ink:#f2edf8; --sub:#b3a8c4; --line:#33264a; --acc:#c49de0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#140b22; --panel:#1f1433; --ink:#f2edf8; --sub:#b3a8c4; --line:#33264a; --acc:#c49de0; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+h1.t { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; text-wrap: balance; }
+.intro { max-width: 68ch; color: var(--sub); margin-top: 12px; }
+.specs { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-size: 13px; color: var(--sub); }
+.specs b { color: var(--ink); font-weight: 500; }
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; margin-top: 18px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 13px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.toolbar label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.toolbar .lg { color: var(--sub); display: inline-flex; gap: 14px; }
+.toolbar .lg i { display: inline-block; width: 18px; border-top: 2px dashed var(--cut); vertical-align: middle; margin-right: 6px; }
+.toolbar .lg i.s { border-color: var(--safec); }
+.toolbar a { color: var(--acc); }
+h2.sec { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 34px; margin-top: 44px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+h2.sec small { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--sub); }
+.variant { background: var(--panel); border: 1px solid var(--line); padding: 22px; margin-top: 18px; display: grid; gap: 18px; }
+.variant.is-rec { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.variant header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.variant h3 { font-size: 18px; font-weight: 500; }
+.rec { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; background: var(--acc); color: var(--panel); padding: 4px 10px; }
+.pair { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.mock { margin: 0; min-width: 0; max-width: 100%; }
+.mock figcaption { font-size: 12px; color: var(--sub); margin-top: 8px; letter-spacing: .06em; }
+.frame { position: relative; overflow: hidden; box-shadow: 0 1px 2px rgba(26,13,46,.18), 0 10px 28px rgba(26,13,46,.16); }
+.m-card .frame { zoom: 1.32; width: 85mm; height: 55mm; }
+.m-a5 .frame { zoom: .82; width: 148mm; height: 210mm; }
+.m-dl .frame { zoom: .82; width: 99mm; height: 210mm; }
+.frame > .face { margin: -3mm; }
+.g { display: none; position: absolute; pointer-events: none; border: .3mm dashed var(--cut); }
+.g.trim { inset: 3mm; } .g.safez { inset: 7mm; border-color: var(--safec); }
+.m-a5 .g.safez, .m-dl .g.safez { inset: 8mm; }
+body.bleed .m-card .frame { width: 91mm; height: 61mm; }
+body.bleed .m-a5 .frame { width: 154mm; height: 216mm; }
+body.bleed .m-dl .frame { width: 105mm; height: 216mm; }
+body.bleed .frame > .face { margin: 0; }
+body.bleed .g { display: block; }
+body.noph .ph { outline: none; }
+.notes { display: grid; gap: 10px; max-width: 80ch; min-width: 0; }
+.notes .what { font-size: 15px; }
+.notes dl { display: grid; gap: 8px; font-size: 14px; }
+.notes dl div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
+.notes dt { color: var(--sub); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding-top: 2px; }
+.open { margin-top: 44px; background: var(--panel); border: 1px solid var(--line); padding: 22px; max-width: 80ch; }
+.open h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 28px; }
+.open ol { margin: 10px 0 0 20px; display: grid; gap: 8px; }
+@media (max-width: 760px) { .m-card .frame { zoom: 1.05; } .m-a5 .frame { zoom: .6; } .m-dl .frame { zoom: .6; } .notes dl div { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 400px) { .m-card .frame { zoom: .95; } body.bleed .m-card .frame { zoom: .88; } .variant { padding: 16px; } }
+</style>
+<div class="wrap">
+  <h1 class="t">Визитки и листовки LA Fit Studio</h1>
+  <p class="intro">Три варианта визиток и три варианта листовок в фирменном стиле сайта lafit.studio: фиолетовая палитра, Cormorant Garamond и Inter. Все контакты взяты с сайта и проверены 2 декабря 2026. Розовым в квадратных скобках отмечены заглушки, которые нужно заполнить перед печатью. Макеты показаны в реальных пропорциях, PDF для типографии лежат рядом.</p>
+  <div class="specs"><span><b>Визитка</b> 85×55 мм, файл 91×61 мм</span><span><b>A5</b> 148×210 мм, файл 154×216 мм</span><span><b>DL</b> 99×210 мм, файл 105×216 мм</span><span><b>Вылеты</b> 3 мм, безопасное поле 4–5 мм</span></div>
+  <div class="toolbar">
+    <label><input type="checkbox" id="bleedToggle"> Показать вылеты и безопасное поле</label>
+    <span class="lg"><span><i></i>линия реза</span><span><i class="s"></i>безопасное поле</span></span>
+  </div>
+  <h2 class="sec">Визитки <small>рекомендую A</small></h2>
+  <article class="variant is-rec">
+  <header><h3>A. Ночь</h3><span class="rec">Рекомендую</span></header>
+  <div class="pair"><figure class="mock m-card"><div class="frame">
+<div class="face card ca-f"><div class="safe">
+  <div class="wm">LA Fit Studio</div><div class="rule"></div><div class="wm-sub">Cascais · Portugal</div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+<div class="face card ca-b"><div class="safe">
+  <div class="kind">Yoga · Aerial yoga · Body sculpt · Stretching · Kids</div>
+  <div class="lines">
+    <div><b>WhatsApp</b>+351 964 193 789</div>
+    <div><b>Email · Instagram</b>support@lafit.studio · @la_fit_studio</div>
+    <div><b>Studio</b>Praça João Martinho de Freitas 292b<br>2750-388 Cascais, Portugal</div>
+  </div>
+  <div class="qrcol"><div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div><span>lafit.studio</span></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Тёмное лицо с тем же шрифтовым логотипом, что на сайте, светлый оборот со всеми контактами и QR на lafit.studio.</p>
+  <dl><div><dt>Почему</dt><dd>Совпадает с сайтом один в один: визитка, QR и сайт выглядят как одно целое. В пачке белых визиток тёмная заметна сразу. Фотографий нет, поэтому печать дешёвая и предсказуемая.</dd></div><div><dt>Риски</dt><dd>Тёмная заливка требует нормальной типографии: на дешёвом цифровом станке возможны полосы. Попросите пробный оттиск.</dd></div><div><dt>Печать</dt><dd>400 г/м², матовая ламинация с двух сторон. Опция: белое или серебряное тиснение логотипа на лице.</dd></div></dl></div>
+</article>
+<article class="variant">
+  <header><h3>B. Монограмма</h3></header>
+  <div class="pair"><figure class="mock m-card"><div class="frame">
+<div class="face card cb-f"><div class="safe">
+  <div class="mono">LA</div><div class="wm-sub">Fit Studio · Cascais</div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+<div class="face card cb-b"><div class="safe">
+  <div class="who"><span class="n ph">[Имя тренера]</span><br><span class="r ph">[Aerial yoga · Body sculpt]</span></div>
+  <div class="lines">
+    <div><span class="k">WA</span>+351 964 193 789</div>
+    <div><span class="k">Mail</span>support@lafit.studio</div>
+    <div><span class="k">IG</span>@la_fit_studio</div>
+    <div><span class="k">Addr</span>Praça João Martinho de Freitas 292b, Cascais</div>
+  </div>
+  <div class="qr"><svg viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m3 0h2m2 0h2m4 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h10m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m-25 1h2m9 0h1m2 0h6m3 0h2m-27 1h1m1 0h3m2 0h2m2 0h7m2 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h2m-23 1h3m1 0h1m2 0h2m2 0h3m4 0h1m1 0h2m4 0h1m-27 1h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m-22 1h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-25 1h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h7m1 0h1m-20 1h2m1 0h2m2 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m6 0h1m1 0h4m-26 1h7m1 0h2m2 0h2m2 0h1m2 0h4m1 0h2m2 0h1"/></svg></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Круглая монограмма LA с иконки сайта на светло-лиловом, оборот тёмный с местом под имя тренера и QR на онлайн-запись.</p>
+  <dl><div><dt>Почему</dt><dd>Подходит, если нужны персональные визитки тренеров: один шаблон, меняется только строка с именем. Монограмму можно использовать отдельно как наклейку или штамп.</dd></div><div><dt>Риски</dt><dd>Розовые поля в квадратных скобках это заглушки, их нужно заполнить или убрать. Без имени оборот выглядит пустовато.</dd></div><div><dt>Печать</dt><dd>350–400 г/м², soft-touch. Опция: монограмма выборочным УФ-лаком.</dd></div></dl></div>
+</article>
+<article class="variant">
+  <header><h3>C. Шёлк</h3></header>
+  <div class="pair"><figure class="mock m-card"><div class="frame">
+<div class="face card cc-f"><img class="bg" src="img/hero-bg.jpg" alt=""><div class="shade"></div><div class="safe">
+  <span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span><div class="wm-sub">Studio · Cascais</div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-card"><div class="frame">
+<div class="face card cc-b"><div class="bar"></div><div class="safe">
+  <div class="head"><span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span><span class="t">Yoga · Aerial · Sculpt · Kids</span></div>
+  <div class="col"><div><b>WhatsApp</b>+351 964 193 789</div><div><b>Email</b>support@lafit.studio</div></div>
+  <div class="col"><div><b>Instagram</b>@la_fit_studio</div><div><b>Studio</b>Praça João Martinho de Freitas 292b, Cascais</div></div>
+  <div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Фото зала с гамаками на всё лицо и надпись LA·FIT в стиле настенного логотипа студии.</p>
+  <dl><div><dt>Почему</dt><dd>Самая эмоциональная: сразу видно, чем студия отличается от обычного фитнеса. Связывает визитку с тем, что человек увидит на стене в зале.</dd></div><div><dt>Риски</dt><dd>На 85 мм фото читается скорее как фактура. Настенный LA·FIT отличается от шрифтового логотипа сайта, это два разных фирменных стиля.</dd></div><div><dt>Печать</dt><dd>400 г/м², глянцевая или soft-touch ламинация, чтобы фото было насыщенным.</dd></div></dl></div>
+</article>
+  <h2 class="sec">Листовки <small>рекомендую 1, вторая очередь 2</small></h2>
+  <article class="variant is-rec">
+  <header><h3>1. A5, расписание (EN)</h3><span class="rec">Рекомендую</span></header>
+  <div class="pair"><figure class="mock m-a5"><div class="frame">
+<div class="face a5 f1-f"><div class="photo"><img class="bg" src="img/hero-bg.jpg" alt=""></div><div class="safe">
+  <div class="top"><div class="wm">LA Fit Studio</div><div class="wm-sub">Cascais · Portugal</div></div>
+  <div class="body">
+    <h1>Yoga, aerial yoga<br><i>&amp; fitness</i> in Cascais</h1>
+    <p class="lead">Small groups for every level. Classes in English, Russian and Ukrainian. Aerial yoga, vinyasa, body sculpt, stretching and kids cheerleading.</p>
+    <div class="prices"><span>Single class <b>€20</b></span><span>Multipass <b>from €15</b></span><span>Online 1:1 <b>€45</b></span></div>
+    <div class="cta"><div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m4 0h4m3 0h7m-25 1h1m5 0h1m3 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h3m5 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m2 0h1m1 0h1m-16 1h2m3 0h1m2 0h1m5 0h1m2 0h2m1 0h1m-22 1h3m1 0h1m2 0h2m1 0h4m1 0h2m1 0h2m1 0h1m1 0h2m-20 1h2m1 0h5m2 0h1m1 0h6m1 0h1m-23 1h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h5m2 0h2m4 0h1m-21 1h1m3 0h4m1 0h1m1 0h2m1 0h2m3 0h2m-25 1h2m3 0h4m1 0h1m3 0h3m1 0h1m2 0h2m1 0h1m-21 1h2m1 0h7m1 0h2m1 0h4m-22 1h3m1 0h1m1 0h5m1 0h2m2 0h5m2 0h1m-16 1h1m2 0h2m3 0h1m3 0h1m3 0h1m-25 1h7m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m2 0h1m3 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h3m2 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h3m-21 1h7m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1"/></svg></div>
+      <div><div class="k">Live timetable &amp; booking</div><div class="v">lafit.studio</div><div class="s">Praça João Martinho de Freitas 292b, Cascais</div></div></div>
+  </div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
+<div class="face a5 f1-b"><div class="safe">
+  <div class="hd"><h2>Weekly timetable</h2><span class="valid ph">[valid from DD.MM.2026]</span></div>
+  <div class="tt"><div class="day"><div class="d">Mon</div><div class="slots"><span class=""><em>09:30</em>Body Sculpt</span><span class=""><em>10:30</em>Stretching</span><span class="kid"><em>17:00</em>Kids Junior 5–6</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Tue</div><div class="slots"><span class="kid"><em>17:00</em>Kids Tiny 3–4</span></div></div><div class="day"><div class="d">Wed</div><div class="slots"><span class=""><em>10:00</em>Aerial Yoga</span><span class=""><em>11:15</em>Vinyasa Yoga</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Thu</div><div class="slots"><span class="kid"><em>17:00</em>Kids Tiny 3–4</span></div></div><div class="day"><div class="d">Fri</div><div class="slots"><span class=""><em>09:30</em>Body Sculpt</span><span class=""><em>10:30</em>Stretching</span><span class="kid"><em>17:00</em>Kids Junior 5–6</span><span class="kid"><em>18:00</em>Kids Senior 7–13</span><span class=""><em>19:15</em>Body Sculpt</span></div></div><div class="day"><div class="d">Sat</div><div class="slots"><span class=""><em>08:00</em>Cliffside Sculpt · outdoors</span><span class=""><em>10:00</em>Vinyasa Yoga</span><span class=""><em>11:30</em>Aerial Yoga</span></div></div></div>
+  <div class="legend"><span class="kid">Purple</span> = kids cheerleading, taught in Russian and Ukrainian. Adult classes in EN · RU · UA.</div>
+  <div class="grid2">
+    <div><h3>Prices</h3><div class="pr">
+      <div><span>Single class</span><b>€20</b></div>
+      <div><span>Multipass, per class</span><b>from €15</b></div>
+      <div><span>Kids, monthly pass</span><b>from €12.50</b></div>
+      <div><span>Kids trial class</span><b>€15</b></div>
+      <div><span>Online 1:1 session</span><b>€45</b></div>
+    </div></div>
+    <div><h3>How to book</h3><div class="book">
+      <div class="q"><div class="qr"><svg viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m3 0h2m2 0h2m4 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h10m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m-25 1h2m9 0h1m2 0h6m3 0h2m-27 1h1m1 0h3m2 0h2m2 0h7m2 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h2m-23 1h3m1 0h1m2 0h2m2 0h3m4 0h1m1 0h2m4 0h1m-27 1h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m-22 1h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-25 1h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h7m1 0h1m-20 1h2m1 0h2m2 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m6 0h1m1 0h4m-26 1h7m1 0h2m2 0h2m2 0h1m2 0h4m1 0h2m2 0h1"/></svg></div><b>Studio classes</b>Book &amp; pay online</div>
+      <div class="q"><div class="qr"><svg viewBox="0 0 25 25" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m6 0h1m2 0h7m-25 1h1m5 0h1m2 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h4m4 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m3 0h1m-16 1h1m3 0h1m1 0h4m2 0h1m1 0h1m1 0h6m2 0h1m-25 1h2m3 0h1m2 0h1m3 0h2m1 0h1m4 0h2m1 0h1m-22 1h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h4m-22 1h1m1 0h2m3 0h1m7 0h1m2 0h1m2 0h2m-23 1h1m4 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m-25 1h4m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h1m-22 1h1m1 0h9m2 0h1m2 0h5m-18 1h1m2 0h1m2 0h1m2 0h1m2 0h4m1 0h2m-24 1h3m1 0h5m2 0h1m2 0h9m-15 1h2m1 0h2m3 0h1m3 0h1m-21 1h7m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m-21 1h1m5 0h1m3 0h2m2 0h3m3 0h5m-25 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h7m-23 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h3m2 0h3m-25 1h1m1 0h3m1 0h1m2 0h5m2 0h3m2 0h1m1 0h1m-24 1h1m5 0h1m3 0h1m1 0h1m1 0h2m2 0h6m-24 1h7m1 0h1m1 0h1m3 0h2m1 0h2m3 0h3"/></svg></div><b>Kids &amp; Cliffside</b>via WhatsApp</div>
+    </div></div>
+  </div>
+  <div class="foot"><div class="wm">LA Fit Studio</div>
+    <div class="c">Praça João Martinho de Freitas 292b, 2750-388 Cascais, Portugal<br>WhatsApp +351 964 193 789 · @la_fit_studio · lafit.studio</div></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Лицо: фото зала, предложение и цены. Оборот: недельное расписание, все цены, два QR (онлайн-запись и WhatsApp) и контакты.</p>
+  <dl><div><dt>Почему</dt><dd>Отвечает на все вопросы нового клиента на одном листе: что, когда, сколько стоит и как записаться. Такую листовку оставляют на холодильнике, а не выбрасывают.</dd></div><div><dt>Риски</dt><dd>Расписание меняется, поэтому печатайте малыми тиражами (100–200) и обязательно заполните дату «valid from». QR на лицевой стороне ведёт на актуальное расписание.</dd></div><div><dt>Печать</dt><dd>A5 148×210 мм, 170 г/м² матовая мелованная, двусторонняя 4+4.</dd></div></dl></div>
+</article>
+<article class="variant">
+  <header><h3>2. A5, детский черлидинг (RU)</h3></header>
+  <div class="pair"><figure class="mock m-a5"><div class="frame">
+<div class="face a5 f2-f"><div class="photo"><img class="bg" src="img/kids-cheer-hero.jpg" alt=""></div>
+<div class="badge"><div>Пробное<b>€15</b>занятие</div></div>
+<div class="safe">
+  <div class="top"><div class="wm">LA Fit Studio</div></div>
+  <div class="body">
+    <div class="eyebrow">Кашкайш · 3–13 лет</div>
+    <h1>Детский черлидинг</h1>
+    <p class="lead">Акробатика, прыжки, командный дух и радость. Спорт, который дарит уверенность. Занятия на русском и украинском.</p>
+    <div class="tags"><span>Малыши 3–4</span><span>Младшие 5–6</span><span>Старшие 7–13</span></div>
+  </div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-a5"><div class="frame">
+<div class="face a5 f2-b"><div class="safe">
+  <h2>Расписание групп</h2>
+  <div class="sub">Тренер Лариса · студия LA Fit, Praça João Martinho de Freitas 292b</div>
+  <div class="groups">
+    <div class="g"><div><div class="n">Малыши</div><div class="a">3–4 года</div></div><div class="s"><b>Вт и Чт</b> · 17:00</div></div>
+    <div class="g"><div><div class="n">Младшие</div><div class="a">5–6 лет</div></div><div class="s"><b>Пн и Пт</b> · 17:00</div></div>
+    <div class="g"><div><div class="n">Старшие</div><div class="a">7–13 лет</div></div><div class="s"><b>Пн, Ср и Пт</b> · 18:00</div></div>
+  </div>
+  <div class="meta">
+    <div><h3>Стоимость</h3>Пробное занятие <b>€15</b><br>Абонемент на месяц <b>от €12,50</b> за занятие</div>
+    <div><h3>Адрес</h3>Praça João Martinho de Freitas 292b<br>2750-388 Cascais, Portugal</div>
+  </div>
+  <div class="wa"><div class="qr"><svg viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m3 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h7m-33 1h1m5 0h1m8 0h2m1 0h1m1 0h3m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h6m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m3 0h1m3 0h5m-25 1h1m1 0h5m2 0h1m1 0h1m1 0h2m2 0h4m3 0h1m1 0h5m-27 1h1m3 0h2m2 0h3m1 0h2m1 0h1m1 0h3m2 0h2m1 0h2m1 0h1m-32 1h1m3 0h5m2 0h4m1 0h1m10 0h1m1 0h2m-30 1h1m1 0h1m3 0h2m3 0h1m1 0h4m1 0h2m6 0h5m-33 1h1m4 0h4m2 0h1m2 0h3m6 0h1m1 0h1m2 0h2m2 0h1m-31 1h4m1 0h1m4 0h1m2 0h1m2 0h6m2 0h2m3 0h2m-32 1h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h5m1 0h1m4 0h7m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m5 0h2m2 0h3m1 0h2m-31 1h2m2 0h5m1 0h1m3 0h5m1 0h1m3 0h2m1 0h2m3 0h1m-25 1h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h2m-30 1h2m1 0h1m1 0h3m1 0h7m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m-32 1h2m1 0h3m1 0h2m3 0h3m1 0h1m2 0h3m1 0h1m1 0h7m-29 1h1m2 0h1m3 0h1m1 0h1m1 0h1m3 0h1m3 0h4m2 0h2m1 0h2m-33 1h1m2 0h3m2 0h2m1 0h2m2 0h2m2 0h5m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h1m2 0h3m2 0h1m4 0h2m-32 1h1m1 0h2m6 0h4m2 0h1m4 0h2m2 0h2m2 0h2m-31 1h1m3 0h6m3 0h2m1 0h5m3 0h6m1 0h1m-24 1h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h3m3 0h3m2 0h5m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m4 0h2m1 0h2m2 0h1m2 0h1m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h5m3 0h1m2 0h1m2 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h9m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m6 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h5m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-31 1h7m1 0h2m3 0h1m1 0h4m1 0h1m2 0h2m2 0h1m3 0h1"/></svg></div>
+    <div><div class="k">Запись в WhatsApp</div><div class="v">+351 964 193 789</div>
+    <div class="s">Наведите камеру на код, откроется чат для записи на пробное. Instagram @la_fit_studio</div></div></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Отдельная листовка для родителей: группы по возрасту, дни, цена пробного занятия и QR сразу в WhatsApp.</p>
+  <dl><div><dt>Почему</dt><dd>Детские абонементы самые длинные по сроку, а решают родители. Текст на русском, потому что занятия ведутся на русском и украинском. Подходит для школ, детских садов и русско-украинских сообществ.</dd></div><div><dt>Риски</dt><dd>Узкая аудитория. Если нужна украинская версия, это замена текста, макет тот же.</dd></div><div><dt>Печать</dt><dd>A5, 170 г/м² матовая, 4+4. Можно печатать односторонней, если оборот перенести на сайт.</dd></div></dl></div>
+</article>
+<article class="variant">
+  <header><h3>3. DL, евробуклет для стоек (EN)</h3></header>
+  <div class="pair"><figure class="mock m-dl"><div class="frame">
+<div class="face dl f3-f"><img class="bg" src="img/aerial-yoga-hero.jpg" alt=""><div class="shade"></div><div class="safe">
+  <span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span>
+  <div class="body">
+    <h1>Aerial yoga<br><i>in Cascais</i></h1>
+    <p class="lead">Silk hammocks take your weight from the first class. All levels, age 12+, small groups.</p>
+    <div class="ft"><span>Studio classes</span><span>lafit.studio</span></div>
+  </div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Лицо</figcaption></figure><figure class="mock m-dl"><div class="frame">
+<div class="face dl f3-b"><div class="safe">
+  <span class="geo "><span class="la">LA</span><span class="dot"></span><span>FIT</span></span>
+  <h2>Classes</h2>
+  <div class="cls">
+    <div class="c"><div class="n">Aerial Yoga<span>Wed 10:00 · Sat 11:30</span></div><div class="t">Float · Flex · Fly</div></div>
+    <div class="c"><div class="n">Vinyasa Yoga<span>Wed 11:15 · Sat 10:00</span></div><div class="t">Breath · Balance · Flow</div></div>
+    <div class="c"><div class="n">Body Sculpt<span>Mon · Wed · Fri</span></div><div class="t">Shape · Strengthen · Endure</div></div>
+    <div class="c"><div class="n">Cliffside Sculpt<span>Sat 08:00</span></div><div class="t">Outdoors, Atlantic views</div></div>
+    <div class="c"><div class="n">Stretching<span>Mon · Fri 10:30</span></div><div class="t">Flexibility · Mobility</div></div>
+    <div class="c"><div class="n">Kids Cheerleading<span>Ages 3–13</span></div><div class="t">Energy · Confidence</div></div>
+  </div>
+  <div class="pr">Single class <b>€20</b> · Multipass <b>from €15</b><br>Online 1:1 training <b>€45</b></div>
+  <div class="bot"><div class="qr"><svg viewBox="0 0 29 29" class="segno"><path class="qrline" stroke="#1a0d2e" d="M0 0.5h7m1 0h1m3 0h2m2 0h2m4 0h7m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h10m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h2m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h3m2 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-26 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1m-25 1h2m9 0h1m2 0h6m3 0h2m-27 1h1m1 0h3m2 0h2m2 0h7m2 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h2m2 0h2m-23 1h3m1 0h1m2 0h2m2 0h3m4 0h1m1 0h2m4 0h1m-27 1h1m4 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m-29 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m-22 1h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-25 1h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h2m2 0h7m1 0h1m-20 1h2m1 0h2m2 0h3m2 0h1m3 0h3m1 0h1m-29 1h7m1 0h1m1 0h2m1 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m1 0h2m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m3 0h1m6 0h1m1 0h4m-26 1h7m1 0h2m2 0h2m2 0h1m2 0h4m1 0h2m2 0h1"/></svg></div>
+    <div class="c2"><b>Scan to book a class</b>Praça João Martinho de Freitas 292b<br>2750-388 Cascais<br>WhatsApp +351 964 193 789<br>@la_fit_studio</div></div>
+</div></div><div class="g trim"></div><div class="g safez"></div></div><figcaption>Оборот</figcaption></figure></div>
+  <div class="notes"><p class="what">Узкая карточка 99×210 мм про воздушную йогу: для стоек в отелях, кафе и у консьержей.</p>
+  <dl><div><dt>Почему</dt><dd>DL помещается в стандартные стойки и конверты. Акцент на воздушной йоге, самом заметном направлении студии для туристов и новых жителей.</dd></div><div><dt>Риски</dt><dd>Работает только если есть договорённости с местами размещения. Без них это деньги на ветер.</dd></div><div><dt>Печать</dt><dd>DL 99×210 мм, 250–300 г/м² (жёсткая, чтобы стояла в стойке), 4+4.</dd></div></dl></div>
+</article>
+  <section class="open"><h2>Перед печатью</h2><ol>
+    <li>Логотип. На сайте шрифтовой логотип «LA FIT STUDIO», а на стене в зале другой: LA·FIT с подчёркиванием. Нужен официальный векторный файл (AI, SVG или PDF). Сейчас логотипы набраны шрифтами, для печати этого достаточно, но лучше подставить оригинал.</li>
+    <li>Цвет. Файлы в RGB. Попросите типографию перевести в CMYK и сделать пробный оттиск: насыщенный фиолетовый в CMYK становится темнее и тусклее.</li>
+    <li>Расписание на листовках 1 и 3 взято с сайта (ноябрь 2026). Перед тиражом сверить и проставить дату.</li>
+    <li>Для учёта отклика можно сделать отдельные QR с UTM-метками для каждой листовки. Тогда в аналитике сайта будет видно, какая листовка приводит людей.</li>
+  </ol></section>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('bleedToggle');
+  t.addEventListener('change',function(){document.body.classList.toggle('bleed',t.checked);});
+})();
+</script>
