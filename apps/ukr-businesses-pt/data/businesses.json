@@ -1,0 +1,44 @@
+{
+  "generated_at": null,
+  "businesses": [
+    {
+      "id": "demo-1",
+      "demo": true,
+      "name": "Демо: Манікюр у Лісабоні",
+      "category": "Краса",
+      "tags": ["манікюр", "педикюр"],
+      "city": "Lisboa",
+      "address": "Praça do Comércio, Lisboa",
+      "coordinates": { "lat": 38.7075, "lng": -9.1364 },
+      "description": "Демонстраційний запис для перевірки інтерфейсу.",
+      "contacts": { "telegram": "@example", "phone": "+351 900 000 000" },
+      "sources": [{ "channel": "Демо-канал", "link": null, "date": null }]
+    },
+    {
+      "id": "demo-2",
+      "demo": true,
+      "name": "Демо: Українська пекарня в Порту",
+      "category": "Їжа",
+      "tags": ["випічка", "доставка"],
+      "city": "Porto",
+      "address": "Avenida dos Aliados, Porto",
+      "coordinates": { "lat": 41.1486, "lng": -8.6110 },
+      "description": "Демонстраційний запис для перевірки інтерфейсу.",
+      "contacts": { "instagram": "@example" },
+      "sources": [{ "channel": "Демо-канал", "link": null, "date": null }]
+    },
+    {
+      "id": "demo-3",
+      "demo": true,
+      "name": "Демо: Бухгалтер, онлайн по всій Португалії",
+      "category": "Бухгалтерія та документи",
+      "tags": ["NIF", "IRS", "онлайн"],
+      "city": "Онлайн",
+      "address": null,
+      "coordinates": null,
+      "description": "Демонстраційний запис без адреси: видно в списку, але не на карті.",
+      "contacts": { "website": "https://example.com" },
+      "sources": [{ "channel": "Демо-канал", "link": null, "date": null }]
+    }
+  ]
+}
