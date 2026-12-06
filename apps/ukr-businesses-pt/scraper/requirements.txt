@@ -1,3 +1,2 @@
 telethon>=1.36
 qrcode>=7.4
-python-dotenv>=1.0

@@ -14,7 +14,8 @@ Static catalog page (list + map, search, filters by category and city) built fro
 
 ## Collect Telegram posts
 
-1. Get `api_id` and `api_hash` at https://my.telegram.org (API development tools).
+0. In a Dex vault with Telegram already set up (`TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, `TELEGRAM_SESSION_PATH` in the vault `.env`), place this folder inside the vault and skip steps 1-2: the script finds the vault `.env` and uses a temporary copy of the existing session.
+1. Otherwise get `api_id` and `api_hash` at https://my.telegram.org (API development tools).
 2. Put both values in `~/.config/ukr-businesses-pt.env` (format as in `scraper/.env.example`), or in `scraper/.env`. `.env`, the session (`.tg/`) and `out/` are gitignored. Never commit them.
 3. `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
 4. `.venv/bin/python tg_fetch.py list` - log in by QR (Telegram on phone: Settings, Devices, Link Desktop Device). Writes `out/dialogs.json` and `out/selected.txt` with chats that match Portugal keywords.

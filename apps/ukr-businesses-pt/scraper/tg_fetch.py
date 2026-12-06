@@ -2,7 +2,8 @@
 """Collect posts from Telegram channels/groups about Ukrainians in Portugal.
 
 Runs locally on your machine with your own Telegram account (read-only).
-Credentials live in ~/.config/ukr-businesses-pt.env (or scraper/.env) and the session in scraper/.tg/ (both gitignored).
+Reuses the Dex vault Telegram setup (.env TELEGRAM_API_ID/HASH + TELEGRAM_SESSION_PATH) when present;
+otherwise credentials live in ~/.config/ukr-businesses-pt.env (or scraper/.env) and the session in scraper/.tg/ (both gitignored).
 
   python tg_fetch.py list                 # log in, list all chats, mark Portugal-related ones
   python tg_fetch.py fetch                # download posts from chats in out/selected.txt
@@ -15,14 +16,16 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import atexit
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
 from telethon import TelegramClient, errors
 from telethon.tl.types import Channel, Chat
 
@@ -40,14 +43,47 @@ KEYWORDS = [
 KW_RE = re.compile("|".join(re.escape(k) for k in KEYWORDS), re.IGNORECASE)
 
 
+def load_env(path: Path) -> None:
+    if not path.is_file():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and "=" in line and not line.startswith("#"):
+            k, _, v = line.partition("=")
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def find_dex_env() -> Path | None:
+    """Walk up from this file to find a Dex vault .env with Telegram keys."""
+    for p in [HERE, *HERE.parents]:
+        f = p / ".env"
+        if f.is_file() and "TELEGRAM_API_ID" in f.read_text():
+            return f
+    return None
+
+
 def client() -> TelegramClient:
-    load_dotenv(HERE / ".env")
-    load_dotenv(Path.home() / ".config" / "ukr-businesses-pt.env")  # keeps keys outside the repo
-    api_id, api_hash = os.getenv("TG_API_ID"), os.getenv("TG_API_HASH")
+    # Order: scraper/.env, ~/.config/ukr-businesses-pt.env, then the Dex vault .env (existing Telegram setup).
+    load_env(HERE / ".env")
+    load_env(Path.home() / ".config" / "ukr-businesses-pt.env")
+    dex_env = find_dex_env()
+    if dex_env:
+        load_env(dex_env)
+    api_id = os.getenv("TG_API_ID") or os.getenv("TELEGRAM_API_ID")
+    api_hash = os.getenv("TG_API_HASH") or os.getenv("TELEGRAM_API_HASH")
     if not api_id or not api_hash:
-        sys.exit("Missing TG_API_ID / TG_API_HASH in scraper/.env (see .env.example).")
+        sys.exit("Missing Telegram API keys (TG_API_ID/TG_API_HASH or Dex TELEGRAM_API_ID/TELEGRAM_API_HASH).")
     SESSION.parent.mkdir(exist_ok=True)
-    return TelegramClient(str(SESSION), int(api_id), api_hash)
+    session = str(SESSION)
+    dex_session = os.getenv("TELEGRAM_SESSION_PATH")
+    if dex_session and Path(dex_session + ".session").is_file():
+        # Work on a private copy of Dex's authorized session so we never lock the one telegram-mcp uses.
+        tmp = Path(tempfile.mkdtemp(prefix="tgcat-"))
+        shutil.copy2(dex_session + ".session", tmp / "s.session")
+        atexit.register(shutil.rmtree, tmp, True)
+        session = str(tmp / "s")
+        print("Using existing Dex Telegram session.")
+    return TelegramClient(session, int(api_id), api_hash)
 
 
 async def login(c: TelegramClient) -> None:
