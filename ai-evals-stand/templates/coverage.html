@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Покрытие FLX-10739 approved-кейсами</h1>
+<div class="card"><ul class="list">
+{% for r in rows %}{% set appr = r.cases|selectattr('status','equalto','approved')|list %}
+<li><b>{{r.ac}}</b> · {{r.title}}<br>
+{% if appr %}{% for c in appr %}<span class="ok">покрыт</span> <a href="/case/{{c.id}}">{{c.id}}</a>
+{% for b in builds %}{% if c.id in latest[b] %} · {{b}}: <b class="{{'ok' if latest[b][c.id] else 'bad'}}">{{'PASS' if latest[b][c.id] else 'FAIL'}}</b>{% endif %}{% endfor %}<br>{% endfor %}
+{% elif r.invariant %}<span class="ok">покрыт</span> <span class="mut">{{ r.invariant }}</span>
+{% elif r.cases %}<span class="warn">есть кейс, не approved ({{ r.cases|map(attribute='status')|join(', ') }})</span>
+{% else %}<span class="bad">не покрыт</span>{% endif %}</li>{% endfor %}</ul></div>
+{% endblock %}

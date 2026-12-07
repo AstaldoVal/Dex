@@ -1,0 +1,5 @@
+<div style="overflow-x:auto"><table class="grid"><tr><th class="n">Сотрудник</th>{% for d in g.days %}<th>{{d.w|capitalize}}<br>{{d.d}}</th>{% endfor %}</tr>
+{% for r in g.rows %}<tr><th class="n">{{r.name}}<br><span class="mut">{{r.note}}</span></th>
+{% for c in r.cells %}<td class="{{'req' if c.req}} {{'off' if c.off}}">{% for it in c['items'] %}<span class="chip {{it.cls}}">{{it.label}}{{' 🔒' if it.lock}}</span>{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+<tr><th class="n open">Открыто (specialty)</th>{% for o in g.open %}<td class="open">{{ o|join(' ') }}</td>{% endfor %}</tr></table></div>
+<div class="legend mut" style="margin-top:6px;font-size:12px"><span>▢ синий фон: required day</span><span>штриховка: time off</span><span>🔒 защищённая</span><span><span class="chip to">→</span> рекомендуемый move</span></div>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1>Прогон approved-кейсов</h1>
+<div class="card"><form method="post" action="/run">Билд:
+{% for b,v in builds.items() %}<label style="margin-right:14px"><input type="radio" name="build" value="{{b}}" {{'checked' if b==build}}> {{ v.label }}</label>{% endfor %}
+<button>Run all approved</button></form>
+<p class="mut" style="margin:8px 0 0">Шаг 9 в стенде это референсная модель по FLX-10739. В пилоте вместо неё вызывается настоящий шаг через harness, оракул тот же.</p></div>
+{% for r in runs %}{% set fails = r.results|rejectattr('passed')|list %}
+<div class="card"><h2>{{ builds[r.build].label }} · {{ r.at }} · {{ r.by }} ·
+<span class="{{'bad' if fails else 'ok'}}">{{ r.results|length - fails|length }} из {{ r.results|length }} PASS</span></h2>
+{% for x in r.results %}<details {{'open' if not x.passed and loop.index0 < 10 and r == runs[0]}}><summary><b class="{{'ok' if x.passed else 'bad'}}">{{ 'PASS' if x.passed else 'FAIL' }}</b> {{x.ac}} · {{x.title}}</summary>
+<div style="padding:8px 0 8px 18px">
+<div class="mut">Шаг рекомендовал: {% for rec in x.recommendations %}{{ rec.text }}{{ '; ' if not loop.last }}{% endfor %}</div>
+{% for ch in x.checks %}<div class="check"><span class="{{'ok' if ch.ok else 'bad'}}">{{ '✓' if ch.ok else '✗' }}</span> {{ ch.check }}{% if ch.detail and not ch.ok %} <b class="bad">· {{ ch.detail }}</b>{% elif ch.detail %} <span class="mut">· {{ch.detail}}</span>{% endif %}</div>{% endfor %}
+{% if not x.passed %}<h3>Что предложил шаг</h3>{% set g = x.grid %}{% include "_grid.html" %}{% endif %}
+</div></details>{% endfor %}</div>{% endfor %}
+{% endblock %}

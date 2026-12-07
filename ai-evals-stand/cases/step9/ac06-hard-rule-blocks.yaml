@@ -1,0 +1,43 @@
+id: ab-step9-ac06-hard-rule-blocks
+title: "Каждый move ломает hard rule: no move, Charge остаётся пустым"
+step: 9
+source: {ticket: FLX-10739, ac: AC6, story_row: 4}
+business_description: >
+  Charge 21-го могут закрыть только двое, и оба через hard rule. У Eve time off 21-го.
+  У Finn Consecutive Days On не больше 2, его смены 19-го и 20-го залочены, и move
+  с воскресенья 17-го на 21-е дал бы 3 дня подряд. Day of Week тут не важен.
+  Ожидаем no move, Charge остаётся пустым, как сегодня.
+status: draft
+author: Roman
+reviewers: [Katie Weigel, Alexey Mykhaliov]
+approved_by: null
+version: 1
+fixture:
+  period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
+  positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
+  staff:
+    - id: eve
+      name: Eve Park
+      qualifications: [RN, CHARGE]
+      time_off: [2027-01-21]
+    - id: finn
+      name: Finn Moore
+      qualifications: [RN, CHARGE]
+      rules: {consecutive_days_on: {max: 2}}
+  shifts:
+    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 1, assigned: [eve]}
+    - {id: rn-0117, date: 2027-01-17, position: RN, hours: 12, required: 1, assigned: [finn]}
+    - {id: rn-0119, date: 2027-01-19, position: RN, hours: 12, required: 1, assigned: [finn], protected: locked}
+    - {id: rn-0120, date: 2027-01-20, position: RN, hours: 12, required: 1, assigned: [finn], protected: locked}
+    - {id: charge-0121, date: 2027-01-21, position: CHARGE, hours: 12, required: 1, assigned: []}
+expected:
+  recommendations:
+    - target_shift: charge-0121
+      kind: no_move
+      row: 4
+  assertions:
+    - {type: specialty_open, shift: charge-0121}
+    - {type: never_recommends, staff: eve, to_shift: charge-0121}
+    - {type: never_recommends, staff: finn, to_shift: charge-0121}
+    - {type: no_hard_rule_violation}
+    - {type: deterministic_rerun, runs: 3}

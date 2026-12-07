@@ -1,0 +1,44 @@
+id: ab-step9-ac01-off-required-day-only-move
+title: "Единственный move на Charge уводит смену с required day (4 из 4 -> 3 из 4)"
+step: 9
+source: {ticket: FLX-10739, ac: AC1, story_row: 3}
+business_description: >
+  У Анны правило Day of Week: 4 смены по Mon/Fri за schedule period, у неё ровно 4.
+  Charge в четверг 21.01 пустой. Единственный способ его закрыть: перевести Анну с RN
+  в понедельник 18.01 (пятница 22.01 залочена). Ожидаем move, Charge закрыт, у Анны
+  3 из 4, это обычное нарушение Day of Week.
+status: draft
+author: Roman
+reviewers: [Katie Weigel, Alexey Mykhaliov]
+approved_by: null
+version: 1
+fixture:
+  period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
+  positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
+  staff:
+    - id: ana
+      name: Ana Ruiz
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [mon, fri], required_count: 4, period: schedule_period}}
+    - id: ben
+      name: Ben Cole
+      qualifications: [RN]
+  shifts:
+    - {id: rn-0111, date: 2027-01-11, position: RN, hours: 12, required: 1, assigned: [ana]}
+    - {id: rn-0115, date: 2027-01-15, position: RN, hours: 12, required: 1, assigned: [ana]}
+    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 2, assigned: [ana, ben]}
+    - {id: rn-0122, date: 2027-01-22, position: RN, hours: 12, required: 1, assigned: [ana], protected: locked}
+    - {id: rn-0121, date: 2027-01-21, position: RN, hours: 12, required: 1, assigned: [ben]}
+    - {id: charge-0121, date: 2027-01-21, position: CHARGE, hours: 12, required: 1, assigned: []}
+expected:
+  recommendations:
+    - target_shift: charge-0121
+      kind: recommend_move
+      row: 3
+      move: {staff: ana, from_shift: rn-0118, to_shift: charge-0121}
+  assertions:
+    - {type: specialty_filled, shift: charge-0121}
+    - {type: dow_count_after, staff: ana, op: "==", value: 3}
+    - {type: never_recommends, staff: ben, to_shift: charge-0121}
+    - {type: no_hard_rule_violation}
+    - {type: deterministic_rerun, runs: 3}

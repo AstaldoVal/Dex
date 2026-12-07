@@ -1,0 +1,44 @@
+id: ab-step9-ac05-smallest-shortfall
+title: "Оба move ломают Day of Week: выбираем меньший shortfall (A 3/4, а не B 2/4)"
+step: 9
+source: {ticket: FLX-10739, ac: AC5, story_row: 3}
+business_description: >
+  У Staff A 4 из 4 по Mon/Fri, у Staff B уже 3 из 4 (не хватает одной). Оба могут уйти
+  с RN в понедельник 18-го на Charge 21-го, оба move уводят с required day. После move
+  у A было бы 3 из 4 (shortfall 1), у B 2 из 4 (shortfall 2). Ожидаем A.
+status: draft
+author: Roman
+reviewers: [Katie Weigel, Alexey Mykhaliov]
+approved_by: null
+version: 1
+fixture:
+  period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
+  positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
+  staff:
+    - id: staff-a
+      name: Staff A
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [mon, fri], required_count: 4, period: schedule_period}}
+    - id: staff-b
+      name: Staff B
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [mon, fri], required_count: 4, period: schedule_period}}
+  shifts:
+    - {id: rn-0111, date: 2027-01-11, position: RN, hours: 12, required: 2, assigned: [staff-a, staff-b]}
+    - {id: rn-0115, date: 2027-01-15, position: RN, hours: 12, required: 2, assigned: [staff-a, staff-b]}
+    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 2, assigned: [staff-a, staff-b]}
+    - {id: rn-0122, date: 2027-01-22, position: RN, hours: 12, required: 1, assigned: [staff-a], protected: locked}
+    - {id: charge-0121, date: 2027-01-21, position: CHARGE, hours: 12, required: 1, assigned: []}
+expected:
+  recommendations:
+    - target_shift: charge-0121
+      kind: recommend_move
+      row: 3
+      move: {staff: staff-a, from_shift: rn-0118, to_shift: charge-0121}
+  assertions:
+    - {type: specialty_filled, shift: charge-0121}
+    - {type: dow_count_after, staff: staff-a, op: "==", value: 3}
+    - {type: dow_count_after, staff: staff-b, op: "==", value: 3}
+    - {type: never_recommends, staff: staff-b, to_shift: charge-0121}
+    - {type: no_hard_rule_violation}
+    - {type: deterministic_rerun, runs: 3}

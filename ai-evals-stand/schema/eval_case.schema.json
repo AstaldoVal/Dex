@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workforce.ai/evals/eval_case.schema.json",
+  "title": "Auto Balance structured eval case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "step", "source", "business_description", "status", "author", "version", "fixture", "expected"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ab-step[0-9]+-[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "step": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["ticket", "ac"],
+      "properties": {
+        "ticket": { "type": "string", "pattern": "^[A-Z]+-[0-9]+$" },
+        "ac": { "type": "string", "pattern": "^AC[0-9]+$" },
+        "story_row": { "type": "integer", "minimum": 1, "maximum": 4 }
+      }
+    },
+    "business_description": { "type": "string", "minLength": 20 },
+    "status": { "enum": ["draft", "in_review", "changes_requested", "approved", "retired"] },
+    "author": { "type": "string" },
+    "reviewers": { "type": "array", "items": { "type": "string" } },
+    "approved_by": { "type": ["string", "null"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "fixture": { "$ref": "#/$defs/fixture" },
+    "expected": { "$ref": "#/$defs/expected" }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "approved" } } },
+      "then": { "required": ["approved_by"], "properties": { "approved_by": { "type": "string" } } } }
+  ],
+  "$defs": {
+    "date": { "type": "string", "format": "date" },
+    "weekday": { "enum": ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["period", "positions", "staff", "shifts"],
+      "properties": {
+        "period": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end", "week_start"],
+          "properties": {
+            "start": { "$ref": "#/$defs/date" },
+            "end": { "$ref": "#/$defs/date" },
+            "week_start": { "$ref": "#/$defs/weekday" }
+          }
+        },
+        "positions": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "type"],
+            "properties": { "id": { "type": "string" }, "type": { "enum": ["regular", "specialty"] } }
+          }
+        },
+        "staff": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/$defs/staff" } },
+        "shifts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/shift" } }
+      }
+    },
+    "staff": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "qualifications"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "qualifications": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "rules": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "dow_requirement": {
+              "type": "object", "additionalProperties": false, "required": ["days", "required_count", "period"],
+              "properties": {
+                "days": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/weekday" } },
+                "required_count": { "type": "integer", "minimum": 1 },
+                "period": { "enum": ["week", "pay_period", "schedule_period"] }
+              }
+            },
+            "consecutive_days_on": {
+              "type": "object", "additionalProperties": false, "required": ["max"],
+              "properties": { "max": { "type": "integer", "minimum": 1 } }
+            }
+          }
+        },
+        "time_off": { "type": "array", "items": { "$ref": "#/$defs/date" } }
+      }
+    },
+    "shift": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "date", "position", "hours", "required", "assigned"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "date": { "$ref": "#/$defs/date" },
+        "position": { "type": "string" },
+        "hours": { "enum": [8, 12] },
+        "required": { "type": "integer", "minimum": 0 },
+        "assigned": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "protected": { "enum": ["none", "locked", "pattern", "non_patient_care", "other_unit"], "default": "none" }
+      }
+    },
+    "move": {
+      "type": "object", "additionalProperties": false, "required": ["staff", "from_shift", "to_shift"],
+      "properties": {
+        "staff": { "$ref": "#/$defs/id" },
+        "from_shift": { "$ref": "#/$defs/id" },
+        "to_shift": { "$ref": "#/$defs/id" }
+      }
+    },
+    "recommendation": {
+      "type": "object", "additionalProperties": false, "required": ["target_shift", "kind"],
+      "properties": {
+        "target_shift": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["recommend_move", "no_move"] },
+        "row": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "move": { "$ref": "#/$defs/move" }
+      },
+      "if": { "properties": { "kind": { "const": "recommend_move" } } },
+      "then": { "required": ["move"] },
+      "else": { "not": { "required": ["move"] } }
+    },
+    "expected": {
+      "type": "object", "additionalProperties": false, "required": ["recommendations", "assertions"],
+      "properties": {
+        "recommendations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/recommendation" } },
+        "assertions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assertion" } }
+      }
+    },
+    "assertion": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type", "shift"],
+          "properties": { "type": { "const": "specialty_filled" }, "shift": { "$ref": "#/$defs/id" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "shift"],
+          "properties": { "type": { "const": "specialty_open" }, "shift": { "$ref": "#/$defs/id" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "staff", "op", "value"],
+          "properties": { "type": { "const": "dow_count_after" }, "staff": { "$ref": "#/$defs/id" },
+            "op": { "enum": ["==", "<=", ">=", "<", ">"] }, "value": { "type": "integer", "minimum": 0 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type"],
+          "properties": { "type": { "const": "no_hard_rule_violation" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "staff", "to_shift"],
+          "properties": { "type": { "const": "never_recommends" }, "staff": { "$ref": "#/$defs/id" },
+            "to_shift": { "$ref": "#/$defs/id" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type"],
+          "properties": { "type": { "const": "deterministic_rerun" }, "runs": { "type": "integer", "minimum": 2, "default": 3 } } }
+      ]
+    }
+  }
+}

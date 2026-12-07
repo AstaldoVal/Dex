@@ -1,0 +1,46 @@
+id: ab-step9-ac03-five-of-four-no-violation
+title: "5 из 4: move с required day без нарушения (row 2) важнее row 3"
+step: 9
+source: {ticket: FLX-10739, ac: AC3, story_row: 2}
+business_description: >
+  У Chen правило 4 смены по Mon/Wed/Fri, а у неё 5. Move с понедельника 18-го на Charge
+  21-го оставляет 4 из 4, это не нарушение. Сегодня шаг 9 его пропускает. У Dana тоже
+  есть такой move, но у неё 4 из 4 по Mon/Fri, и move дал бы нарушение (row 3).
+  Ожидаем Chen, нарушения нет.
+status: draft
+author: Roman
+reviewers: [Katie Weigel, Alexey Mykhaliov]
+approved_by: null
+version: 1
+fixture:
+  period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
+  positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
+  staff:
+    - id: chen
+      name: Chen Wei
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [mon, wed, fri], required_count: 4, period: schedule_period}}
+    - id: dana
+      name: Dana Price
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [mon, fri], required_count: 4, period: schedule_period}}
+  shifts:
+    - {id: rn-0111, date: 2027-01-11, position: RN, hours: 12, required: 2, assigned: [chen, dana]}
+    - {id: rn-0113, date: 2027-01-13, position: RN, hours: 12, required: 1, assigned: [chen]}
+    - {id: rn-0115, date: 2027-01-15, position: RN, hours: 12, required: 2, assigned: [chen, dana]}
+    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 2, assigned: [chen, dana]}
+    - {id: rn-0122, date: 2027-01-22, position: RN, hours: 12, required: 2, assigned: [chen, dana], protected: locked}
+    - {id: charge-0121, date: 2027-01-21, position: CHARGE, hours: 12, required: 1, assigned: []}
+expected:
+  recommendations:
+    - target_shift: charge-0121
+      kind: recommend_move
+      row: 2
+      move: {staff: chen, from_shift: rn-0118, to_shift: charge-0121}
+  assertions:
+    - {type: specialty_filled, shift: charge-0121}
+    - {type: dow_count_after, staff: chen, op: "==", value: 4}
+    - {type: dow_count_after, staff: dana, op: "==", value: 4}
+    - {type: never_recommends, staff: dana, to_shift: charge-0121}
+    - {type: no_hard_rule_violation}
+    - {type: deterministic_rerun, runs: 3}

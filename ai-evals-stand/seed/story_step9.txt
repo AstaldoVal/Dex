@@ -1,0 +1,70 @@
+Title: [DRAFT] [Auto Balance Recommendations] Step 9 fills specialty shifts even if Day of Week breaks
+
+*Draft.* A story for the rule agreed with Katie Weigel in [FLX-10739], for review.
+
+h3. Story
+
+As a scheduler, I want step 9 to fill every open specialty shift, even if a move breaks a Day of Week Requirement, so that no specialty shift stays open after Auto Balance.
+
+h3. Terms
+
+* *Specialty shift:* a shift on a position of type Specialty, for example Charge.
+* *Required days:* the days set in the staff member's Day of Week Requirement rule, for example Mondays and Fridays.
+* *Required number:* how many shifts on required days the rule asks for per week, pay period or schedule period, for example 4.
+* *Shortfall:* how many shifts on required days the staff member is missing after the move, compared with the required number. Example: the rule asks for 4, they have 3 after the move, the shortfall is 1. 0 means no violation.
+* *Hard rules:* qualification, work pattern, same week and same shift length, protected entries, overlap with another shift, time off and off requests, Consecutive Hours, Consecutive Days On, Minimum Hours Between Shifts.
+* *Protected entries:* locked shifts, shifts from the schedule pattern, non-patient-care entries, shifts from another unit.
+
+h3. Why
+
+Step 10 never changes specialty positions, so whatever step 9 leaves open stays open in the final schedule. Today step 9 has two Day of Week checks that block moves:
+
+* *Moving a shift off a required day.* Nurse K's rule asks for 4 shifts on Mondays/Fridays, and Nurse K's shift on the 18th is on one of those days. Moving it to the 21st would fill a Charge shift, but step 9 never moves a shift off a required day. It does not count how many shifts on required days Nurse K would have left: it refuses even with 5 shifts, when 4 would remain. Result in Katie's case: 3 Charge shifts stayed open.
+* *Moving a shift onto a required day.* A nurse's rule asks for 2 shifts on Saturdays, and the nurse already has 2. Step 9 does not move another shift onto a Saturday, because the nurse would have 3, more than the rule asks.
+
+An open RN shift is easier to fill than an open Charge shift: about 50 nurses can take RN, only 5 can take Charge (1 on vacation).
+
+h3. What step 9 recommends
+
+||*#*||*Situation*||*Step 9 recommends*||
+|1|A move breaks no rule|*Move*, same as today|
+|2|The shift is on a required day, but after the move the staff member still has the required number of shifts on required days, or more. Example: the rule asks for 4, the staff member has 5, after the move 4.|*Move*. This is not a Day of Week violation. Today step 9 skips it.|
+|3|No move from rows 1 and 2, and a move breaks only Day of Week|*Move* with the smallest shortfall. The move creates a Day of Week violation.|
+|4|Every move breaks a hard rule|*No move*, the shift stays open, same as today|
+
+h3. Pick order
+
+||*What*||*Order*||
+|Several moves fill the shift, and each of them breaks Day of Week|1) the move with the smallest shortfall; 2) then the move from the shift with the lowest vacancy rate (the shift with the most staff); 3) then the move that breaks Consecutive Days Off less, as today|
+|Where the staff member comes from|To fill an open specialty shift, step 9 takes a qualified staff member off another shift of theirs in the same week. Same as today: first a specialty shift that has more staff than needed (for example a Charge shift with 2 nurses when 1 is needed); if there is none, their regular shift (for example RN), even if that RN shift becomes short of staff.|
+|Try another|The next option in the same order: rows 1 and 2 first, then row 3. A rejected move is never shown again.|
+
+h3. Not in scope
+
+* Relaxing Consecutive Hours, Consecutive Days On or Minimum Hours Between Shifts.
+* Letting step 10 change specialty positions.
+* Steps 3 and 5 (Fill Specialty Positions).
+* Changes to the step 9 card. It stays as today.
+* Making up the shortfall later. Example: after step 9 Nurse K has 3 of the 4 required shifts on Mondays/Fridays. No later step adds a Monday or Friday shift back for Nurse K; the Day of Week violation stays for the scheduler.
+
+h3. Acceptance Criteria: examples
+
+Required days Monday and Friday, the rule asks for 4 shifts per schedule period, unless stated otherwise.
+
+||*AC*||*Shifts on required days before the move*||*Condition*||*Expected*||*Result*||
+|1|4 shifts out of 4 required|The only move that fills Charge is off a required day|Move (row 3)|Charge filled; 3 shifts out of 4 required, Day of Week violation|
+|2|Katie's case: Nurse K, 4 shifts out of 4 required|Nurse K's shift moves from the 18th to the 21st|Move (row 3)|All 3 Charge shifts filled before step 10; Nurse K has 3 shifts out of 4 required|
+|3|5 shifts out of 4 required|A move off a required day|Move (row 2)|4 shifts out of 4 required, no violation|
+|4|Two nurses can fill the Charge shift. Nurse A: 4 shifts out of 4 required. Nurse B has no Day of Week Requirement rule.|Moving nurse A breaks A's Day of Week Requirement (3 shifts out of 4 left). Moving nurse B breaks no rule.|Move nurse B (row 1)|Charge filled, no violation. Nurse A keeps 4 shifts out of 4 required.|
+|5|Staff A: 4 shifts out of 4 required. Staff B: 3 shifts out of 4 required (already short by 1)|Both moves are off a required day|Move staff A (row 3)|A has 3 shifts out of 4 required; B would have had 2 shifts out of 4 required|
+|6|One nurse can fill the Charge shift. The number of shifts on required days does not matter here: the result is the same with or without a Day of Week Requirement rule.|The only possible move breaks a hard rule. Example: the nurse would work 3 shifts in a row while the Consecutive Days On rule allows 2, or the nurse has time off on the 21st.|No move (row 4)|The Charge shift stays open, same as today.|
+
+h3. Acceptance Criteria: always true
+
+* *AC7:* step 9 never breaks a hard rule.
+* *AC8:* a row 3 move shows up as a regular Day of Week violation after Accept.
+* *AC9:* after Try another, the next card offers a different move; rows 1 and 2 come before row 3.
+* *AC10 (regression):* when every specialty shift can be filled without a rule break, step 9 gives the same recommendations as today.
+* *AC11:* step 10 does not change specialty assignments.
+
+* *AC12:* step 9 may leave a staff member below the Day of Week Requirement (fewer shifts on required days than the required number, row 3), but never above it. A move that would give the staff member more shifts on required days than the required number is not valid: step 9 drops it from the options and never recommends it. Example: the rule asks for 2 shifts on Saturdays and the nurse already has 2; step 9 does not move another shift onto a Saturday.

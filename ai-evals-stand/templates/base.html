@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>AI Evals · workforce.ai</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e5e7eb;--acc:#2f5bea;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#111827;color:#fff;padding:10px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header a{color:#cbd5e1;text-decoration:none;font-weight:500}header a:hover{color:#fff}header b{font-size:15px;margin-right:12px}
+.sp{flex:1}.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:#374151;color:#e5e7eb}
+.users a{margin-left:6px;padding:3px 8px;border-radius:6px;font-size:12px;background:#1f2937}.users a.on{background:var(--acc);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:20px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h1{font-size:20px;margin:4px 0 14px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:10px 0 6px}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:#f3f4f6}
+.b-approved{background:#dcfce7;border-color:#86efac}.b-in_review{background:#dbeafe;border-color:#93c5fd}
+.b-draft{background:#f3f4f6}.b-changes_requested{background:#fef3c7;border-color:#fcd34d}.b-retired{opacity:.6}
+.row{display:flex;gap:16px;flex-wrap:wrap}.col{flex:1;min-width:340px}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:7px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#e5e7eb;color:var(--ink)}button.red{background:var(--bad)}button.green{background:var(--ok)}
+textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea.biz{font:14px/1.5 -apple-system,sans-serif}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12px;max-height:520px}
+.list{list-style:none;padding:0;margin:0}.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.msg{background:#fef2f2;border:1px solid #fecaca;color:var(--bad);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:600}
+.grid{border-collapse:collapse;font-size:11px}.grid td,.grid th{border:1px solid var(--line);padding:3px 4px;text-align:center;min-width:44px;height:28px}
+.grid th.n{text-align:left;min-width:120px}.grid td.req{background:#eef2ff}.grid td.off{background:repeating-linear-gradient(45deg,#fee2e2,#fee2e2 4px,#fff 4px,#fff 8px)}
+.chip{display:inline-block;border-radius:4px;padding:1px 4px;margin:1px;font-weight:600}.chip.reg{background:#e0f2fe}.chip.spec{background:#fde68a}
+.chip.from{outline:2px solid var(--bad);text-decoration:line-through}.chip.to{background:var(--bad);color:#fff}.open{color:var(--bad);font-weight:700}
+.check{padding:4px 0}.legend span{margin-right:12px}
+details summary{cursor:pointer}
+</style></head><body>
+<header><b>AI Evals · workforce.ai</b>
+<a href="/">Библиотека</a><a href="/new">Новый кейс</a><a href="/run">Прогон</a><a href="/coverage">Покрытие</a>
+<span class="sp"></span>
+<span class="pill">AI: {{ 'Claude API' if ai_mode=='online' else 'офлайн (записанный ответ)' }}</span>
+<span class="users">{% for u,v in users.items() %}<a class="{{'on' if u==user}}" href="/user/{{u}}?back={{ request.url.path }}">{{ v.label }}</a>{% endfor %}</span>
+</header>
+<main>{% block body %}{% endblock %}</main></body></html>

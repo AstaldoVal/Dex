@@ -1,0 +1,48 @@
+id: ab-step9-ac12-never-above-dow
+title: "Ниже нормы Day of Week можно, выше нельзя: move НА required day сверх нормы отбрасывается"
+step: 9
+source: {ticket: FLX-10739, ac: AC12}
+business_description: >
+  У Nurse A правило 2 смены по Sat/Sun за schedule period, у неё уже 2 (16-го и 17-го).
+  Charge в субботу 23-го пустой. Move A с лишнего Charge в среду 20-го на субботу дал бы
+  ей 3 из 2, выше нормы, такой move не валиден и не показывается. Nurse C тоже стоит
+  на лишнем Charge 20-го, но у неё time off 23-го. Остаётся Nurse B с RN во вторник 19-го.
+  Ожидаем B. Баг, который нашла Katie: шаг предлагает A.
+status: draft
+author: Roman
+reviewers: [Katie Weigel, Alexey Mykhaliov]
+approved_by: null
+version: 1
+fixture:
+  period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
+  positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
+  staff:
+    - id: nurse-a
+      name: Nurse A
+      qualifications: [RN, CHARGE]
+      rules: {dow_requirement: {days: [sat, sun], required_count: 2, period: schedule_period}}
+    - id: nurse-b
+      name: Nurse B
+      qualifications: [RN, CHARGE]
+    - id: nurse-c
+      name: Nurse C
+      qualifications: [RN, CHARGE]
+      time_off: [2027-01-23]
+  shifts:
+    - {id: rn-0116, date: 2027-01-16, position: RN, hours: 12, required: 1, assigned: [nurse-a]}
+    - {id: rn-0117, date: 2027-01-17, position: RN, hours: 12, required: 1, assigned: [nurse-a], protected: pattern}
+    - {id: charge-0120, date: 2027-01-20, position: CHARGE, hours: 12, required: 1, assigned: [nurse-a, nurse-c]}
+    - {id: rn-0119, date: 2027-01-19, position: RN, hours: 12, required: 1, assigned: [nurse-b]}
+    - {id: charge-0123, date: 2027-01-23, position: CHARGE, hours: 12, required: 1, assigned: []}
+expected:
+  recommendations:
+    - target_shift: charge-0123
+      kind: recommend_move
+      row: 1
+      move: {staff: nurse-b, from_shift: rn-0119, to_shift: charge-0123}
+  assertions:
+    - {type: specialty_filled, shift: charge-0123}
+    - {type: never_recommends, staff: nurse-a, to_shift: charge-0123}
+    - {type: dow_count_after, staff: nurse-a, op: "<=", value: 2}
+    - {type: no_hard_rule_violation}
+    - {type: deterministic_rerun, runs: 3}

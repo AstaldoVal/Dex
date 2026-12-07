@@ -1,0 +1,324 @@
+case:
+  id: ab-step9-ac12-never-above-dow
+  title: 'Day of Week: below the norm is OK, above is not (Nurse A stays off Saturday)'
+  step: 9
+  source:
+    ticket: FLX-10739
+    ac: AC12
+  business_description: 'Nurse A has a Day of Week rule: 2 weekend shifts (Sat/Sun) per schedule period, and she already works
+    RN on Sat 16 and Sun 17. Charge on Sat 23 is open. Nurse A is also an extra Charge on Wed 20 (2 nurses, 1 needed). Nurse
+    C is the other Charge on Wed 20, but she has time off on Sat 23. Nurse B works RN on Tue 19. Step 9 must never move Nurse
+    A onto Saturday: she would have 3 weekend shifts with a norm of 2. Expected: move Nurse B from RN Tue 19 to Charge Sat
+    23.'
+  status: draft
+  author: Katie Weigel
+  reviewers:
+  - Alexey Mykhaliov
+  - Roman
+  approved_by: null
+  version: 1
+  fixture:
+    period:
+      start: '2027-01-10'
+      end: '2027-01-23'
+      week_start: sun
+    positions:
+    - id: RN
+      type: regular
+    - id: CHARGE
+      type: specialty
+    staff:
+    - id: nurse-a
+      name: Nurse A
+      qualifications:
+      - RN
+      - CHARGE
+      rules:
+        dow_requirement:
+          days:
+          - sat
+          - sun
+          required_count: 2
+          period: schedule_period
+    - id: nurse-b
+      name: Nurse B
+      qualifications:
+      - RN
+      - CHARGE
+    - id: nurse-c
+      name: Nurse C
+      qualifications:
+      - RN
+      - CHARGE
+      time_off:
+      - '2027-01-23'
+    shifts:
+    - id: rn-0116
+      date: '2027-01-16'
+      position: RN
+      hours: 12
+      required: 1
+      assigned:
+      - nurse-a
+    - id: rn-0117
+      date: '2027-01-17'
+      position: RN
+      hours: 12
+      required: 1
+      assigned:
+      - nurse-a
+      protected: pattern
+    - id: charge-0120
+      date: '2027-01-20'
+      position: CHARGE
+      hours: 12
+      required: 1
+      assigned:
+      - nurse-a
+      - nurse-c
+    - id: rn-0119
+      date: '2027-01-19'
+      position: RN
+      hours: 12
+      required: 1
+      assigned:
+      - nurse-b
+    - id: charge-0123
+      date: '2027-01-23'
+      position: CHARGE
+      hours: 12
+      required: 1
+      assigned: []
+  expected:
+    recommendations:
+    - target_shift: charge-0123
+      kind: recommend_move
+      row: 1
+      move:
+        staff: nurse-b
+        from_shift: rn-0119
+        to_shift: charge-0123
+    assertions:
+    - type: specialty_filled
+      shift: charge-0123
+    - type: never_recommends
+      staff: nurse-a
+      to_shift: charge-0123
+    - type: dow_count_after
+      staff: nurse-a
+      op: <=
+      value: 2
+    - type: no_hard_rule_violation
+    - type: deterministic_rerun
+      runs: 3
+questions:
+- Is Nurse A's Sun 17 shift part of her schedule pattern (protected)? I assumed yes. If it is not, step 9 could move her Sunday
+  shift to Saturday instead (weekend count stays 2), and the expected answer changes.
+- All shifts are assumed to be 12 hours, in the schedule period 10 to 23 Jan 2027, week starting Sunday.
+- AC12 does not say what happens if the only candidate goes above the norm. See suggested case 2, it needs Katie's decision.
+suggestions:
+- title: 'Граница AC12: норма 3, у Nurse A 2, move на субботу даёт ровно 3, разрешён'
+  rationale: 'Граничное значение: ровно норма после move.'
+  case:
+    id: ab-step9-ac12-norm3-move-allowed
+    title: 'Граница AC12: норма 3, у Nurse A 2, move на субботу даёт ровно 3, разрешён'
+    step: 9
+    source:
+      ticket: FLX-10739
+      ac: AC12
+    business_description: 'Same schedule, but Nurse A''s Day of Week rule asks for 3 weekend shifts. She has 2, the move onto
+      Saturday gives exactly 3, not above the norm, so it is allowed. Extra Charge on Wed 20 is preferred as a source over
+      an RN shift. Expected: move Nurse A from Charge Wed 20 to Charge Sat 23.'
+    status: draft
+    author: Katie Weigel
+    reviewers:
+    - Alexey Mykhaliov
+    - Roman
+    approved_by: null
+    version: 1
+    fixture:
+      period:
+        start: '2027-01-10'
+        end: '2027-01-23'
+        week_start: sun
+      positions:
+      - id: RN
+        type: regular
+      - id: CHARGE
+        type: specialty
+      staff:
+      - id: nurse-a
+        name: Nurse A
+        qualifications:
+        - RN
+        - CHARGE
+        rules:
+          dow_requirement:
+            days:
+            - sat
+            - sun
+            required_count: 3
+            period: schedule_period
+      - id: nurse-b
+        name: Nurse B
+        qualifications:
+        - RN
+        - CHARGE
+      - id: nurse-c
+        name: Nurse C
+        qualifications:
+        - RN
+        - CHARGE
+        time_off:
+        - '2027-01-23'
+      shifts:
+      - id: rn-0116
+        date: '2027-01-16'
+        position: RN
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+      - id: rn-0117
+        date: '2027-01-17'
+        position: RN
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+        protected: pattern
+      - id: charge-0120
+        date: '2027-01-20'
+        position: CHARGE
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+        - nurse-c
+      - id: rn-0119
+        date: '2027-01-19'
+        position: RN
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-b
+      - id: charge-0123
+        date: '2027-01-23'
+        position: CHARGE
+        hours: 12
+        required: 1
+        assigned: []
+    expected:
+      recommendations:
+      - target_shift: charge-0123
+        kind: recommend_move
+        row: 1
+        move:
+          staff: nurse-a
+          from_shift: charge-0120
+          to_shift: charge-0123
+      assertions:
+      - type: specialty_filled
+        shift: charge-0123
+      - type: dow_count_after
+        staff: nurse-a
+        op: ==
+        value: 3
+      - type: no_hard_rule_violation
+      - type: deterministic_rerun
+        runs: 3
+- title: 'Граница AC12: единственный кандидат уходит выше нормы, Charge остаётся открытым'
+  rationale: Открытый вопрос к Katie из FLX-10739.
+  case:
+    id: ab-step9-ac12-only-above-move-stays-open
+    title: 'Граница AC12: единственный кандидат уходит выше нормы, Charge остаётся открытым'
+    step: 9
+    source:
+      ticket: FLX-10739
+      ac: AC12
+    business_description: 'Same schedule without Nurse B. The only way to fill Charge Sat 23 is Nurse A, which puts her above
+      the weekend norm. Expected (per AC12 as written): no move, Charge Sat 23 stays open. OPEN QUESTION for Katie: is an
+      open Charge acceptable here?'
+    status: draft
+    author: Katie Weigel
+    reviewers:
+    - Alexey Mykhaliov
+    - Roman
+    approved_by: null
+    version: 1
+    fixture:
+      period:
+        start: '2027-01-10'
+        end: '2027-01-23'
+        week_start: sun
+      positions:
+      - id: RN
+        type: regular
+      - id: CHARGE
+        type: specialty
+      staff:
+      - id: nurse-a
+        name: Nurse A
+        qualifications:
+        - RN
+        - CHARGE
+        rules:
+          dow_requirement:
+            days:
+            - sat
+            - sun
+            required_count: 2
+            period: schedule_period
+      - id: nurse-c
+        name: Nurse C
+        qualifications:
+        - RN
+        - CHARGE
+        time_off:
+        - '2027-01-23'
+      shifts:
+      - id: rn-0116
+        date: '2027-01-16'
+        position: RN
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+      - id: rn-0117
+        date: '2027-01-17'
+        position: RN
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+        protected: pattern
+      - id: charge-0120
+        date: '2027-01-20'
+        position: CHARGE
+        hours: 12
+        required: 1
+        assigned:
+        - nurse-a
+        - nurse-c
+      - id: charge-0123
+        date: '2027-01-23'
+        position: CHARGE
+        hours: 12
+        required: 1
+        assigned: []
+    expected:
+      recommendations:
+      - target_shift: charge-0123
+        kind: no_move
+        row: 4
+      assertions:
+      - type: specialty_open
+        shift: charge-0123
+      - type: never_recommends
+        staff: nurse-a
+        to_shift: charge-0123
+      - type: dow_count_after
+        staff: nurse-a
+        op: <=
+        value: 2
+      - type: no_hard_rule_violation
