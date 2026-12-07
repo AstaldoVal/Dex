@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:11:42+00:00",
+  "generated_at": "2026-12-07T23:11:57+00:00",
   "businesses": [
     {
       "id": "bike-portugal-360-lisboa",
@@ -16,6 +16,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Походи та хайкінг-тури Португалією з трансфером з Лісабона, Лейрії й Коїмбри.",
       "contacts": {
         "instagram": "bikeportugal360",
@@ -109,11 +110,12 @@
         "книжковий клуб"
       ],
       "city": "Estoril",
-      "address": null,
+      "address": "R. Santa Rita 169b",
       "coordinates": {
-        "lat": 38.7095707,
-        "lng": -9.3901368
+        "lat": 38.707901,
+        "lng": -9.3891741
       },
+      "coordinates_precision": "address",
       "description": "Російськомовний дитячий простір в Ешторілі: заняття для дітей щодня або кілька годин на тиждень, сімейний книжковий клуб.",
       "contacts": {
         "website": "https://istorii.pt",
@@ -210,6 +212,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Податкові консультації та бухгалтерія в Португалії, канал про податки й закони.",
       "contacts": {
         "telegram": "myptaxes"
@@ -303,11 +306,12 @@
         "діти"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua Carlos Mardel 47, 2780-164 Oeiras",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.689239,
+        "lng": -9.3230856
       },
+      "coordinates_precision": "address",
       "description": "Дитячі табори та суботня школа для дітей 4-12 років з акторами, музикантами і педагогами.",
       "contacts": {
         "website": "https://claritycenter.eu",
@@ -400,11 +404,12 @@
         "вечірки"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Av. Almirante Gago Coutinho 44A",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7467781,
+        "lng": -9.1308564
       },
+      "coordinates_precision": "address",
       "description": "Дитячий простір: творчі уікенди, піжамні вечірки, майстер-класи.",
       "contacts": {
         "website": "https://happyplace.pt",
@@ -497,11 +502,12 @@
         "турніри"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "FIC Restaurante, Av. Bombeiros 1, 1400-036 Lisboa, Portugal",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.714031,
+        "lng": -9.2100172
       },
+      "coordinates_precision": "address",
       "description": "Падел-турніри та ігри для російськомовної спільноти Великого Лісабона.",
       "contacts": {
         "instagram": "padelrangersportugal",
@@ -597,6 +603,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Апостиль, переклад документів, довідки про несудимість, витяги ДРАЦС з України та Європи.",
       "contacts": {
         "phone": "+380993931114",
@@ -691,6 +698,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Англійська для дорослих і дітей від 5 років онлайн, індивідуально та в міні-групах.",
       "contacts": {
         "instagram": "anglo_mari",
@@ -787,6 +795,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Майстер з ремонтних робіт, відгуки клієнтів у довіднику професіоналів.",
       "contacts": {
         "instagram": "lled",
@@ -885,6 +894,7 @@
         "lat": 40.1485808,
         "lng": -8.855655
       },
+      "coordinates_precision": "city",
       "description": "Логопед для дітей, підлітків і дорослих: постановка звуків, відновлення мовлення. Офлайн у Фігейрі-да-Фош та онлайн.",
       "contacts": {
         "instagram": "logoprofi_daria",
@@ -978,11 +988,12 @@
         "квести"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Estr. de Paço de Arcos 39",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.6824129,
+        "lng": -9.324462
       },
+      "coordinates_precision": "address",
       "description": "Виїзди на скелі в Cascais Guia, групові уроки скелелазіння, сімейні квести в Сінтрі.",
       "contacts": {
         "phone": "+351936925019",
@@ -1081,6 +1092,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Дитячі, сімейні та індивідуальні фотосесії в Лісабоні та околицях, від 50 €.",
       "contacts": {
         "instagram": "goartfoto",
@@ -1175,9 +1187,10 @@
       "city": "Cascais",
       "address": null,
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.707401,
+        "lng": -9.4207626
       },
+      "coordinates_precision": "address",
       "description": "Групові спортивні тренування з тренером у Кашкайші, 15 € за заняття.",
       "contacts": {
         "telegram": "sportcascaislisbon"
@@ -1274,6 +1287,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Супровід оформлення ВНЖ і легалізації в Португалії.",
       "contacts": {
         "phone": "+351910935100",
@@ -1371,6 +1385,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Онлайн та офлайн заняття з математики, фізики, хімії, португальської за португальською програмою.",
       "contacts": {
         "telegram": "math_and_portugal"
@@ -1468,6 +1483,7 @@
         "lat": 38.7397519,
         "lng": -9.408232
       },
+      "coordinates_precision": "city",
       "description": "Домашні торти, зефірні букети та солодощі ручної роботи. Лісабон, Алкабідеш, Кашкайш.",
       "contacts": {
         "instagram": "ivan14794",
@@ -1564,6 +1580,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Бухгалтерський та податковий супровід ІП у Португалії.",
       "contacts": {
         "website": "https://znvconsult.com",
@@ -1662,6 +1679,7 @@
         "lat": 38.8308741,
         "lng": -9.1684512
       },
+      "coordinates_precision": "city",
       "description": "Дитячі кулінарні та святкові майстер-класи.",
       "contacts": {
         "telegram": "juliiabarash",
@@ -1758,6 +1776,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Математика за португальською та міжнародними програмами, підготовка до іспитів 9.º ano і Matemática A.",
       "contacts": {
         "website": "https://tutorilya.com",
@@ -1855,6 +1874,7 @@
         "lat": 41.1512312,
         "lng": -8.6120667
       },
+      "coordinates_precision": "address",
       "description": "Книжковий магазин і бібліотека з доставкою по Порту, Португалії та Європі.",
       "contacts": {
         "website": "https://varenkabooks.com",
@@ -1952,6 +1972,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Сімейні, дитячі, парні фотосесії та репортажі.",
       "contacts": {
         "instagram": "cascais_photographer_anna",
@@ -2044,11 +2065,12 @@
         "воркшопи"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Praça do Império, 1449-003",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.6953245,
+        "lng": -9.2084781
       },
+      "coordinates_precision": "address",
       "description": "Архітектурні воркшопи й курси для дітей у Лісабоні та Порту.",
       "contacts": {
         "website": "https://aschool.org",
@@ -2142,11 +2164,12 @@
         "розтяжка"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Travessa Visconde da Luz, 28C",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.6990512,
+        "lng": -9.4217919
       },
+      "coordinates_precision": "address",
       "description": "Гімнастика для дітей від 3 років і розтяжка для дорослих.",
       "contacts": {
         "instagram": "ermdsh.stretching",
@@ -2244,6 +2267,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Торти на замовлення: Наполеон, Медовик, Київський, зефір і макарон.",
       "contacts": {
         "instagram": "bolos_cascais",
@@ -2340,6 +2364,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Репетитор з фізики та математики за програмами IB і A-Level.",
       "contacts": {
         "telegram": "feezmat"
@@ -2420,11 +2445,12 @@
         "манікюр"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Av. Rainha Dona Amélia 30A",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7665198,
+        "lng": -9.1578724
       },
+      "coordinates_precision": "address",
       "description": "Тонкий міцний манікюр у Лісабоні.",
       "contacts": {
         "instagram": "mary.nails.lisbon",
@@ -2502,11 +2528,12 @@
         "кухні"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Estrada de Paço de Arcos, 9, 2770-218 Paço de Arcos",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7675547,
+        "lng": -9.3051371
       },
+      "coordinates_precision": "address",
       "description": "Власне виробництво меблів: кухні, шафи, гардеробні від заміру до монтажу.",
       "contacts": {
         "website": "https://novatech.pt",
@@ -2585,6 +2612,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Ораторський клуб українською мовою.",
       "contacts": {
         "instagram": "vgolos",
@@ -2652,11 +2680,12 @@
         "кулі"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Rua de Alvide, 420A",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.7105869,
+        "lng": -9.4213479
       },
+      "coordinates_precision": "address",
       "description": "Оформлення свят повітряними кулями з доставкою в Кашкайш, Сінтру, Лісабон.",
       "contacts": {
         "instagram": "helium_balloons_cascais",
@@ -2725,6 +2754,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Бісквітні торти, капкейки, бенто-тортики.",
       "contacts": {
         "instagram": "cakeliz.pastry"
@@ -2791,6 +2821,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Український дитячий клуб: квести, свята, заняття.",
       "contacts": {
         "instagram": "lalafun_cascais",
@@ -2856,6 +2887,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Дитячий психолог і нейропсихолог, онлайн-консультації.",
       "contacts": {
         "telegram": "tak_toze_mozno"
@@ -2922,6 +2954,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Творчі зустрічі та заходи для українців у Лісабоні.",
       "contacts": {
         "telegram": "activities_lisboa"
@@ -2988,6 +3021,7 @@
         "lat": 38.7397519,
         "lng": -9.408232
       },
+      "coordinates_precision": "city",
       "description": "Квіткова майстерня: букети на замовлення.",
       "contacts": {
         "instagram": "alma",
@@ -3051,9 +3085,10 @@
       "city": "Lisboa",
       "address": null,
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7016,
+        "lng": -9.4225
       },
+      "coordinates_precision": "address",
       "description": "Переїзди квартир, будинків, офісів: пакування, перевезення, збирання меблів.",
       "contacts": {
         "website": "https://busmove.pt",
@@ -3118,6 +3153,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Ламінування вій і брів, корекція та фарбування брів, район Boavista.",
       "contacts": {
         "instagram": "brows_by_porto"
@@ -3178,6 +3214,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Електроепіляція.",
       "contacts": {
         "instagram": "electroepil_pt",
@@ -3240,6 +3277,7 @@
         "lat": 38.7189292,
         "lng": -9.1515514
       },
+      "coordinates_precision": "address",
       "description": "Мережа кавʼярень з власним обсмаженням кави у Лісабоні, Оейраші, Кашкайші.",
       "contacts": {
         "instagram": "unitycoffee",
@@ -3298,6 +3336,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Гра «Мафія» для підлітків 8-14 років та сімей.",
       "contacts": {
         "telegram": "mafialisbon"
@@ -3354,6 +3393,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Групові та індивідуальні заняття з рисунку і живопису, арт-вечірки.",
       "contacts": {
         "instagram": "artelisbon",
@@ -3411,6 +3451,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Дитячі книги українською та розвивальні іграшки.",
       "contacts": {
         "instagram": "portugal_ukr_book_kids",
@@ -3468,6 +3509,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Тілесні та тантричні практики, human design.",
       "contacts": {
         "instagram": "inna_korotenko_inaya",
@@ -3525,6 +3567,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Заняття для дітей 6-16 років: електроніка, програмування, 3D-моделювання. Лісабон, Кашкайш, Оейраш.",
       "contacts": {
         "instagram": "techspark",
@@ -3577,6 +3620,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Командні детективні ігри українською в Лісабоні.",
       "contacts": {
         "instagram": "sainttwins_lisbon",
@@ -3627,11 +3671,12 @@
         "крафтові смаколики"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Bruno & Polli’s CULTURAL meeting point, Av. da República 49C, 1495-110 Algés",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7018688,
+        "lng": -9.2322647
       },
+      "coordinates_precision": "address",
       "description": "Регулярні заняття з акторської майстерності.",
       "contacts": {
         "telegram": "brunoandpolli",
@@ -3708,6 +3753,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Ресторан у Кашкайші.",
       "contacts": {
         "instagram": "nai_cascais_manager",
@@ -3756,6 +3802,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Ресторан, їжа на винос і доставка, оренда кухонь для шефів.",
       "contacts": {
         "website": "https://kitchens.pt",
@@ -3805,6 +3852,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Звукове та світлове оформлення подій, DJ.",
       "contacts": {
         "instagram": "alina_te_amo",
@@ -3853,6 +3901,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Центр для дітей з порушеннями розвитку, семінари.",
       "contacts": {
         "instagram": "yuliaerz",
@@ -3899,6 +3948,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Клуб українських власників бізнесу в Португалії.",
       "contacts": {
         "instagram": "ybc"
@@ -3945,6 +3995,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Видавництво: випуск книг для авторів по всьому світу.",
       "contacts": {
         "website": "https://blpublish.com",
@@ -3993,6 +4044,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Домашня випічка, паски, квашена капуста на замовлення.",
       "contacts": {
         "telegram": "pasti_lana"
@@ -4039,6 +4091,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Вечори з психоаналітиком: розбір серіалів і тем психології.",
       "contacts": {
         "telegram": "psythecity"
@@ -4082,11 +4135,12 @@
         "майстер-класи"
       ],
       "city": "Oeiras",
-      "address": null,
+      "address": "Avenida Fundadores 59A",
       "coordinates": {
-        "lat": 38.6925777,
-        "lng": -9.3123076
+        "lat": 38.7052283,
+        "lng": -9.2976692
       },
+      "coordinates_precision": "address",
       "description": "Творча студія: денні табори для дітей і підлітків, арт і спорт.",
       "contacts": {
         "telegram": "ps_olena",
@@ -4141,6 +4195,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-заняття з вокалу, фортепіано та сольфеджіо для дітей і дорослих.",
       "contacts": {
         "instagram": "christina__music"
@@ -4183,6 +4238,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-школа португальської мови українською.",
       "contacts": {
         "instagram": "lang__school",
@@ -4224,11 +4280,12 @@
         "квізи"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Avenida Sports Bar, R. do Telhal 8B, 1150-346 Lisboa",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.7192778,
+        "lng": -9.1422695
       },
+      "coordinates_precision": "address",
       "description": "Командні квізи українською в Кашкайші та Лісабоні.",
       "contacts": {
         "instagram": "cityquiz_lx",
@@ -4287,11 +4344,12 @@
         "педикюр"
       ],
       "city": "Queluz",
-      "address": null,
+      "address": "Rua D. Pedro III 22, 2745-199 Queluz",
       "coordinates": {
-        "lat": 38.7565837,
-        "lng": -9.2545225
+        "lat": 38.763345,
+        "lng": -9.2551251
       },
+      "coordinates_precision": "address",
       "description": "Манікюр, педикюр, нарощення в салоні в Келуші.",
       "contacts": {
         "instagram": "luxe_beok",
@@ -4340,6 +4398,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Манікюр, ламінування брів і вій, нарощування вій, депіляція.",
       "contacts": {
         "instagram": "0lesia_estetist",
@@ -4382,11 +4441,12 @@
         "морепродукти"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Pinch Seafood Bar, R. Andrade Corvo 27D, 1050-008 Lisboa",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7299851,
+        "lng": -9.1476751
       },
+      "coordinates_precision": "address",
       "description": "Seafood-бар з авторськими коктейлями.",
       "contacts": {
         "website": "https://pinch.choiceqr.com",
@@ -4435,6 +4495,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Будівництво, ремонт, двері, вікна, аварійне відкриття дверей.",
       "contacts": {
         "instagram": "asd_master",
@@ -4477,6 +4538,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Уроки гітари в Лісабоні та онлайн.",
       "contacts": {
         "instagram": "georgefosterguitar",
@@ -4519,6 +4581,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Вантажоперевезення та переїзди, склад для зберігання речей.",
       "contacts": {
         "instagram": "super_antonio_mudancas",
@@ -4557,11 +4620,12 @@
         "маркет"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua Gomes Freire 161",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7251103,
+        "lng": -9.1410369
       },
+      "coordinates_precision": "address",
       "description": "Український фестиваль з маркетом, фудкортом і майстер-класами.",
       "contacts": {
         "instagram": "toloka.fest"
@@ -4602,6 +4666,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Майстер-класи з вʼязання та бенто-тортів.",
       "contacts": {
         "telegram": "handyclass_pt"
@@ -4644,6 +4709,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Арт-центр: табори для дітей, майстер-класи з кераміки, свята.",
       "contacts": {
         "instagram": "cultura_lisbon",
@@ -4682,6 +4748,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Міні-групи з португальської для життя в Португалії.",
       "contacts": {
         "instagram": "portuguesevibeschool",
@@ -4723,6 +4790,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Масаж для дітей до року вдома.",
       "contacts": {
         "instagram": "mamyni.ruky"
@@ -4764,6 +4832,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Кемпи на природі для дітей.",
       "contacts": {
         "website": "https://into-the-wild.carrd.co"
@@ -4805,6 +4874,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Фотографія малюків, сімей і вагітності, власний гардероб.",
       "contacts": {
         "instagram": "babyphoto_portugal",
@@ -4847,6 +4917,7 @@
         "lat": 38.6921092,
         "lng": -9.3354702
       },
+      "coordinates_precision": "city",
       "description": "Групові тренування з боксу на пляжі Каркавелуш.",
       "contacts": {
         "telegram": "boxinglisbon"
@@ -4884,6 +4955,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Підготовка до національних іспитів 9° і 12°.",
       "contacts": {
         "telegram": "math_jpeg"
@@ -4920,11 +4992,12 @@
         "йога-нідра"
       ],
       "city": "Oeiras",
-      "address": null,
+      "address": "The School of Senses, R. Damão 109, 2645-191 Alcabideche",
       "coordinates": {
-        "lat": 38.6925777,
-        "lng": -9.3123076
+        "lat": 38.7210084,
+        "lng": -9.4108751
       },
+      "coordinates_precision": "address",
       "description": "Масаж, йога-нідра і звукотерапія.",
       "contacts": {
         "instagram": "mariia_solo_hub",
@@ -4967,6 +5040,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Суші з доставкою і самовивозом у Лісабоні.",
       "contacts": {
         "website": "https://meowlisbon.choiceqr.com",
@@ -5009,6 +5083,7 @@
         "lat": 38.8355446,
         "lng": -9.3522371
       },
+      "coordinates_precision": "city",
       "description": "Виготовлення унікальних меблів для кафе, ресторанів, салонів і приватних інтерʼєрів.",
       "contacts": {
         "instagram": "mosovasova",
@@ -5045,6 +5120,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Няня з медичною освітою та досвідом 4 роки.",
       "contacts": {
         "instagram": "svetyco",
@@ -5077,11 +5153,12 @@
         "епіляція"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Av.Rui Nogueira Simões 10b, 1600-868 Lisboa",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7516943,
+        "lng": -9.1665805
       },
+      "coordinates_precision": "address",
       "description": "Лазерне видалення татуювань і перманенту, лазерна епіляція та подологія.",
       "contacts": {
         "instagram": "natulya_79",
@@ -5119,6 +5196,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фотосесії та фотозйомка автомобілів для продажу.",
       "contacts": {
         "instagram": "kiiko.photographer",
@@ -5157,6 +5235,7 @@
         "lat": 38.7666673,
         "lng": -9.1581942
       },
+      "coordinates_precision": "address",
       "description": "Традиційне окінавське карате і пенчак силат для дітей від 6 років і дорослих.",
       "contacts": {
         "instagram": "sindosilatpt",
@@ -5194,6 +5273,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Логопедичні заняття для дітей у Кашіаші та онлайн.",
       "contacts": {
         "instagram": "inna_polukhina",
@@ -5233,9 +5313,10 @@
       "city": "Lisboa",
       "address": null,
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7179295,
+        "lng": -9.1681303
       },
+      "coordinates_precision": "address",
       "description": "Студія масажу обличчя в Лісабоні та Кашкайші, навчальний центр.",
       "contacts": {
         "website": "https://360face.pt",
@@ -5274,6 +5355,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Мережа клінік: терапевти, педіатри, гінекологи, діагностика без направлень.",
       "contacts": {
         "instagram": "ogatarin",
@@ -5312,6 +5394,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Сплави на SUP і каяках з пікніком.",
       "contacts": {
         "instagram": "sup.fun.portugal",
@@ -5349,6 +5432,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Групи High Heels, стретчинг, відеопродакшн.",
       "contacts": {
         "instagram": "karrus1008",
@@ -5382,11 +5466,12 @@
         "легка атлетика"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Outdoor Calisthenics Workout Fitness Park Guia, 2750-374 Cascais, Portugal",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.6982735,
+        "lng": -9.436678
       },
+      "coordinates_precision": "address",
       "description": "Бігові тренування з професійним тренером.",
       "contacts": {
         "telegram": "basenkoteamcascais",
@@ -5428,6 +5513,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Англійська для дорослих у центрі Кашкайша та онлайн.",
       "contacts": {
         "website": "https://jolly-good.com",
@@ -5461,11 +5547,12 @@
         "доставка"
       ],
       "city": "Parede",
-      "address": null,
+      "address": "JIAO Ásia - Parede, R. Fernão de Magalhães Piso 1, Loja 8, 2785-366 São Domingos de Rana",
       "coordinates": {
-        "lat": 38.6901079,
-        "lng": -9.3574578
+        "lat": 38.7074001,
+        "lng": -9.3556948
       },
+      "coordinates_precision": "address",
       "description": "Азійська кухня з доставкою.",
       "contacts": {
         "website": "https://jiaoparede.eu",
@@ -5499,6 +5586,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Групові подорожі.",
       "contacts": {
         "instagram": "holders.travel",
@@ -5535,6 +5623,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Майстер-класи з кераміки для сімей.",
       "contacts": {
         "instagram": "tepl0ceramic",
@@ -5569,6 +5658,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Страхування здоров'я та тварин українською.",
       "contacts": {
         "website": "https://tseguros.net"
@@ -5600,11 +5690,12 @@
         "бізнес"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "El Corte Inglés",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7330216,
+        "lng": -9.1534487
       },
+      "coordinates_precision": "address",
       "description": "Бізнес-тренінги та зустрічі клубу власників бізнесу.",
       "contacts": {
         "telegram": "ybc_lisbon"
@@ -5640,6 +5731,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн книжковий клуб для дітей 5-13 років.",
       "contacts": {
         "website": "https://lampakids.com",
@@ -5682,6 +5774,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Спільнота і тури на природу, dolphin watching.",
       "contacts": {
         "instagram": "kolo.nature",
@@ -5713,11 +5806,12 @@
         "книги"
       ],
       "city": "Estoril",
-      "address": null,
+      "address": "Chekhov. Estoril, R. Santa Rita 169 B, 2765-280 Estoril",
       "coordinates": {
-        "lat": 38.7095707,
-        "lng": -9.3901368
+        "lat": 38.7045328,
+        "lng": -9.3904456
       },
+      "coordinates_precision": "address",
       "description": "Книжковий магазин книжок російською з кавовою терасою, доставка по Португалії.",
       "contacts": {
         "website": "https://booksandkids.pt",
@@ -5754,6 +5848,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Семінари з біомеханіки асан.",
       "contacts": {
         "instagram": "ishvarayoga_kyiv"
@@ -5789,6 +5884,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Барбершоп у форматі clothing optional: стрижки, гоління, масаж.",
       "contacts": {
         "website": "https://chicobarbearianudista.pt"
@@ -5824,6 +5920,7 @@
         "lat": 38.8355446,
         "lng": -9.3522371
       },
+      "coordinates_precision": "city",
       "description": "Різдвяні вечори з українською кухнею та концертом.",
       "contacts": {
         "website": "https://obraniparty.wixsite.com",
@@ -5857,6 +5954,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Французька онлайн для дітей і дорослих.",
       "contacts": {
         "website": "https://olgainblossom.com",
@@ -5895,6 +5993,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Тренер з бігу в Лісабоні та Кашкайші.",
       "contacts": {
         "website": "https://runstasrun.com",
@@ -5927,11 +6026,12 @@
         "театр"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua da Fábrica de Material de Guerra, 1, 1950-128 Lisboa",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7437961,
+        "lng": -9.1012245
       },
+      "coordinates_precision": "address",
       "description": "Відкриті зустрічі плейбек-театру.",
       "contacts": {
         "telegram": "playbacklisbon"
@@ -5967,6 +6067,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Групові подорожі: Марокко, Азори.",
       "contacts": {
         "telegram": "weirdroute"
@@ -6002,6 +6103,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Генеральне та підтримувальне прибирання, після ремонту, видалення плісняви.",
       "contacts": {
         "instagram": "starcleaning_pt",
@@ -6035,6 +6137,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Інфрачервоні рушникосушарки та килими з підігрівом.",
       "contacts": {
         "website": "https://quentex.store",
@@ -6068,6 +6171,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Автосервіс: ТО, діагностика, кондиціонер, шиномонтаж, підготовка до inspeção.",
       "contacts": {
         "instagram": "level_garage",
@@ -6095,11 +6199,12 @@
         "доставка"
       ],
       "city": "Porto",
-      "address": null,
+      "address": "Rua de Cedofeita 15",
       "coordinates": {
-        "lat": 41.1502195,
-        "lng": -8.6103497
+        "lat": 41.1533845,
+        "lng": -8.6184243
       },
+      "coordinates_precision": "address",
       "description": "Заморожені хінкалі з доставкою та домашня їжа з розрахунком КБЖВ.",
       "contacts": {
         "instagram": "abek_ker",
@@ -6132,6 +6237,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Прибирання квартир у Великому Лісабоні.",
       "contacts": {
         "website": "https://freshaura.pt",
@@ -6159,11 +6265,12 @@
         "фітнес"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Estr. de Benfica 731A",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7466761,
+        "lng": -9.1840602
       },
+      "coordinates_precision": "address",
       "description": "Тренер-реабілітолог, майстер спорту з пауерліфтингу.",
       "contacts": {
         "instagram": "viki_fit",
@@ -6192,11 +6299,12 @@
         "манікюр"
       ],
       "city": "Almada",
-      "address": null,
+      "address": "Rua Cidade de Lisboa 2c, 2855-141 Corroios",
       "coordinates": {
-        "lat": 38.6831302,
-        "lng": -9.1576301
+        "lat": 38.7884805,
+        "lng": -9.1410467
       },
+      "coordinates_precision": "address",
       "description": "Салон: стрижки, фарбування, кератин, манікюр, догляд за обличчям.",
       "contacts": {
         "instagram": "irenstudio2020",
@@ -6226,6 +6334,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Індивідуальний розбір раціону та аналізів.",
       "contacts": {
         "instagram": "lisadem14",
@@ -6258,6 +6367,7 @@
         "lat": 38.7347193,
         "lng": -9.1452467
       },
+      "coordinates_precision": "address",
       "description": "Студія косметології в Салданії.",
       "contacts": {
         "instagram": "prosto_ofigenno",
@@ -6290,6 +6400,7 @@
         "lat": 37.1375808,
         "lng": -8.5368426
       },
+      "coordinates_precision": "city",
       "description": "Картини на замовлення, уроки малювання.",
       "contacts": {
         "instagram": "annet_s_art",
@@ -6322,6 +6433,7 @@
         "lat": 38.6445165,
         "lng": -9.2336068
       },
+      "coordinates_precision": "city",
       "description": "Бранч-кафе зі спешелті кавою.",
       "contacts": {
         "instagram": "brsvsrg",
@@ -6354,6 +6466,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Домашня перетримка собак у Порту.",
       "contacts": {
         "instagram": "innaivolga",
@@ -6387,6 +6500,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Переїзди та вантажоперевезення по Португалії і за кордон.",
       "contacts": {
         "instagram": "pavelkyryliuk",
@@ -6419,6 +6533,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Студія на Санта-Аполонії.",
       "contacts": {
         "instagram": "patidreads",
@@ -6452,6 +6567,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Лікар-психотерапевт: СДУГ, тривога, вигорання, терапія пар.",
       "contacts": {
         "instagram": "deminprofi",
@@ -6484,6 +6600,7 @@
         "lat": 38.727895,
         "lng": -9.1646135
       },
+      "coordinates_precision": "address",
       "description": "Ремісна пекарня в Камполіде: пироги, бенто-торти, капкейки.",
       "contacts": {
         "instagram": "tartesdelisboa",
@@ -6516,6 +6633,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Нарощування і ламінування вій, моделювання брів.",
       "contacts": {
         "instagram": "karinakolesya",
@@ -6549,6 +6667,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Дрібний ремонт; шкіряні вироби ручної роботи.",
       "contacts": {
         "instagram": "rkhaitov83",
@@ -6576,11 +6695,12 @@
         "театр"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Municipal Auditorium of Ruy de Carvalho",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7269091,
+        "lng": -9.2422589
       },
+      "coordinates_precision": "address",
       "description": "Професійний російськомовний театр.",
       "contacts": {
         "website": "https://thechaika.com"
@@ -6612,6 +6732,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Контент-креатор, фуд-фото, reels.",
       "contacts": {
         "instagram": "liliiamihelson",
@@ -6646,6 +6767,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Відеозйомка reels, персональний стиліст.",
       "contacts": {
         "instagram": "zorina_n",
@@ -6678,6 +6800,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Мережа інспекторів: перевірка авто перед покупкою в Лісабоні, Порту, Алгарве.",
       "contacts": {
         "website": "https://1in.pt",
@@ -6709,6 +6832,7 @@
         "lat": 32.7517501,
         "lng": -16.9817487
       },
+      "coordinates_precision": "city",
       "description": "Ретрити на Мадейрі.",
       "contacts": {
         "website": "https://retreatmadeira.com",
@@ -6741,6 +6865,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Ретрити та події.",
       "contacts": {
         "instagram": "vahue",
@@ -6769,6 +6894,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Маркетплейс для українських спеціалістів і бізнесів у Португалії.",
       "contacts": {
         "website": "https://spilka.app"
@@ -6796,9 +6922,10 @@
       "city": "Lisboa",
       "address": null,
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.71163337176429,
+        "lng": -9.129708624072087
       },
+      "coordinates_precision": "address",
       "description": "Легалізація авто з Європи.",
       "contacts": {
         "website": "https://autodoc.pt"
@@ -6829,6 +6956,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сертифікований фітнес-тренер, ветеран.",
       "contacts": {
         "instagram": "maksym_kryvobok",
@@ -6864,6 +6992,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Творчі заняття біля Кампо-Гранде.",
       "contacts": {
         "instagram": "arthome.lisbon",
@@ -6901,6 +7030,7 @@
         "lat": 38.7505646,
         "lng": -9.2818492
       },
+      "coordinates_precision": "address",
       "description": "Простір в Оейраші, де проходять дитячі літні табори та підготовка до навчального року.",
       "contacts": {
         "instagram": "enthuse",
@@ -6933,6 +7063,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-курси англійської від нуля до C1 для дітей і дорослих, заняття двічі на тиждень.",
       "contacts": {
         "telegram": "navch_plus_bot"
@@ -7025,6 +7156,7 @@
         "lat": 38.9369782,
         "lng": -9.3282374
       },
+      "coordinates_precision": "city",
       "description": "Жіночі банні дні з медитацією та пеленанням у Мафрі та Капариці.",
       "contacts": {
         "instagram": "yusova_tatiana",
@@ -7052,11 +7184,12 @@
         "Apple"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "R. Júlio César Machado 4A, 1250-135 Lisboa Cascais",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7203396,
+        "lng": -9.1467603
       },
+      "coordinates_precision": "address",
       "description": "Сервіс ремонту техніки Apple у Лісабоні, який рекомендують українці.",
       "contacts": {
         "website": "https://ibrave.pt"
@@ -7085,6 +7218,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Маркетплейс побутових послуг для українців у Португалії, застосунок у Google Play.",
       "contacts": {
         "website": "https://divioma.com"
@@ -7116,6 +7250,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Камерні сесії живого звуку в гамаках: тибетські чаші, діджеріду, бубни.",
       "contacts": {
         "instagram": "become",
@@ -7149,6 +7284,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Викладачка англійської з досвідом понад 20 років: розмовні міні-групи для дорослих у Порту та онлайн.",
       "contacts": {
         "telegram": "svetlanakim_english",
@@ -7183,11 +7319,12 @@
         "сирники"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "11:11 cafe Prata, R. Fernanda Montemor 7 loja 1, 1950-322 Lisboa, Португалія",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7446213,
+        "lng": -9.0988341
       },
+      "coordinates_precision": "address",
       "description": "Кафе в Лісабоні з сирниками, тортами та тематичними гастрономічними вихідними.",
       "contacts": {
         "website": "https://11-11-cafe.choiceqr.com",
@@ -7222,6 +7359,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Продаж квитків на стендап і концерти російськомовних артистів у Лісабоні.",
       "contacts": {
         "website": "https://potalonu.com"
@@ -7250,9 +7388,10 @@
       "city": "Cascais",
       "address": null,
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.7301312,
+        "lng": -9.1524063
       },
+      "coordinates_precision": "address",
       "description": "Масажний простір: масаж, практики проти набряків, майстер-класи про тіло.",
       "contacts": {
         "instagram": "massage.space.km"
@@ -7284,6 +7423,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Продаж кімнатних рослин і консультації з догляду, Шарнека, Лісабон, Алмада.",
       "contacts": {
         "telegram": "ars_familia"
@@ -7315,6 +7455,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Закриті нетворкінг-події для українських власників бізнесу.",
       "contacts": {
         "website": "https://in.iam.camp",
@@ -7347,6 +7488,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Майстриня з фарбування та стрижок у Лісабоні.",
       "contacts": {
         "instagram": "maguzahair"
@@ -7376,6 +7518,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-групи португальської з нуля в Zoom, міні-групи до 12 осіб.",
       "contacts": {
         "website": "https://sayportuguese.com",
@@ -7406,6 +7549,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Податково-фінансові уроки для дорослих, які живуть у Португалії.",
       "contacts": {
         "website": "https://ptaxua.com",
@@ -7444,6 +7588,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Музична студія: заняття та вокальна група для дівчат 13–15 років.",
       "contacts": {
         "instagram": "coda_music_school"
@@ -7470,11 +7615,12 @@
         "вечірки"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua Rodrigues Faria 103",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.703142,
+        "lng": -9.1789769
       },
+      "coordinates_precision": "address",
       "description": "Падел-клуб, що проводить соціальні турніри й вечірки на кортах у Лісабоні.",
       "contacts": {
         "telegram": "playpadelclub"
@@ -7506,6 +7652,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Клуб inline freestyle (катання на роликах) для дітей і дорослих.",
       "contacts": {
         "instagram": "tribeinline"
@@ -7533,11 +7680,12 @@
         "1-4 клас"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "All Portugal Space",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7469774,
+        "lng": -9.0988818
       },
+      "coordinates_precision": "address",
       "description": "Математичний гурток «Двічі два» та інші заняття для дітей в All Portugal Space.",
       "contacts": {
         "website": "https://allportugalsmartacademy.com"
@@ -7565,11 +7713,12 @@
         "ілюстрація"
       ],
       "city": "Porto",
-      "address": null,
+      "address": "Rua Augusto Luso 68",
       "coordinates": {
-        "lat": 41.1502195,
-        "lng": -8.6103497
+        "lat": 41.1566789,
+        "lng": -8.6227164
       },
+      "coordinates_precision": "address",
       "description": "Освітній центр у Порту: мовні групи для дітей, хімія, ілюстрація, онлайн-уроки.",
       "contacts": {
         "telegram": "oblakaporto"
@@ -7599,6 +7748,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Авторські групові подорожі, зокрема на Мадейру.",
       "contacts": {
         "website": "https://elvira.heartwayfoundation.com.ua",
@@ -7629,6 +7779,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Медіа про життя експатів у Португалії від професійних журналістів.",
       "contacts": {
         "telegram": "xpat_land"
@@ -7660,6 +7811,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Дегустації рідкісних китайських чаїв у Лісабоні.",
       "contacts": {
         "instagram": "chinesetea"
@@ -7692,6 +7844,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Голковколювання, традиційна китайська медицина, лікувальний масаж, виїзд додому.",
       "contacts": {
         "instagram": "devyatkinmaxim",
@@ -7719,6 +7872,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Місцева мікрозелень з доставкою по Лісабону та Кашкайшу щочетверга.",
       "contacts": {
         "instagram": "microgreen1654",
@@ -7746,6 +7900,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Домашні копчені продукти та натуральне вершкове масло, копчення під замовлення.",
       "contacts": {
         "instagram": "embersmoke_pt",
@@ -7773,6 +7928,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фотосесії у стилі фешн-журналу з друком власного випуску.",
       "contacts": {
         "instagram": "kursovavalenteena",
@@ -7797,6 +7953,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Фітнес-тренерка й нутриціологиня, індивідуальні програми харчування та тренувань.",
       "contacts": {
         "instagram": "elena_edufit",
@@ -7825,6 +7982,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Офіційна гідеса по всій Португалії: екскурсії з квізами в музеях для дорослих і дітей.",
       "contacts": {
         "instagram": "dashenka007",
@@ -7853,6 +8011,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сервіс ремонту техніки Apple з гарантією та курʼєром.",
       "contacts": {
         "website": "https://yablochko.pt",
@@ -7880,6 +8039,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сертифікований технік: встановлення, обслуговування, чистка й заправка кондиціонерів.",
       "contacts": {
         "instagram": "veaps_condicionado",
@@ -7908,6 +8068,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Стилістка: ДНК стилю, розбір гардеробу, капсули, супровід на шопінг.",
       "contacts": {
         "instagram": "katekur",
@@ -7936,6 +8097,7 @@
         "lat": 37.2449218,
         "lng": -8.1959563
       },
+      "coordinates_precision": "city",
       "description": "Оптові поставки автозапчастин і кованих дисків із Китаю для СТО й магазинів.",
       "contacts": {
         "website": "https://algarvehosts.com",
@@ -7964,6 +8126,7 @@
         "lat": 37.1375808,
         "lng": -8.5368426
       },
+      "coordinates_precision": "city",
       "description": "Стоматолог-імплантолог-ортопед: лікування, імплантація, протезування, відбілювання.",
       "contacts": {
         "instagram": "drvladyslav",
@@ -7992,6 +8155,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Портретні та брендові зйомки для людей і бізнесу.",
       "contacts": {
         "instagram": "gumik21",
@@ -8020,6 +8184,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Заняття хіп-хопом, хореографією та комерційними танцями, індивідуально чи в групі.",
       "contacts": {
         "instagram": "slmnvmk",
@@ -8048,6 +8213,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Зйомка й монтаж Reels/TikTok, промо- та іміджевих роликів.",
       "contacts": {
         "instagram": "damirkaaa_a",
@@ -8075,6 +8241,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Перевірка та підбір вживаних авто у Великому Лісабоні.",
       "contacts": {
         "instagram": "evgenysedykh",
@@ -8102,6 +8269,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Приватний шеф-кухар: вечері, кейтеринг, гастрономічні події, майстер-класи зі стейків.",
       "contacts": {
         "instagram": "barychef",
@@ -8130,6 +8298,7 @@
         "lat": 38.6901079,
         "lng": -9.3574578
       },
+      "coordinates_precision": "city",
       "description": "Англійська та португальська для дітей від 6 років і дорослих у Пареді та онлайн.",
       "contacts": {
         "website": "https://alyonka.app",
@@ -8160,6 +8329,7 @@
         "lat": 38.7086021,
         "lng": -9.3779159
       },
+      "coordinates_precision": "address",
       "description": "Антицелюлітний, дренажний, розслабляючий і медовий масаж у кабінеті в Алапраї.",
       "contacts": {
         "instagram": "alexandraantoniuc",
@@ -8187,6 +8357,7 @@
         "lat": 38.7389072,
         "lng": -9.1461711
       },
+      "coordinates_precision": "address",
       "description": "Слов'янське бістро біля метро São Sebastião.",
       "contacts": {
         "instagram": "maps",
@@ -8214,6 +8385,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Квіти та букети з натурального зефіру ручної роботи.",
       "contacts": {
         "instagram": "oksy_kuk",
@@ -8241,6 +8413,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Майстер-класи з хліба на заквасці в домашній пекарні в Алфамі.",
       "contacts": {
         "instagram": "easyhealthybread",
@@ -8268,6 +8441,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Зефір, зефірні композиції та бенто-торти на замовлення.",
       "contacts": {
         "instagram": "doces_ua",
@@ -8295,6 +8469,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Манікюр і нарощення нігтів.",
       "contacts": {
         "instagram": "ira_vss",
@@ -8321,6 +8496,7 @@
         "lat": 41.1853914,
         "lng": -8.6800554
       },
+      "coordinates_precision": "address",
       "description": "Нарощення вій у салоні в центрі Матозіньюша.",
       "contacts": {
         "instagram": "mimokhodec",
@@ -8349,6 +8525,7 @@
         "lat": 38.7565837,
         "lng": -9.2545225
       },
+      "coordinates_precision": "city",
       "description": "Індивідуальні масажні сесії та навчання масажу.",
       "contacts": {
         "instagram": "massagem_23",
@@ -8373,6 +8550,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Мовна академія з викладачами-носіями: онлайн-групи та розмовний клуб.",
       "contacts": {
         "instagram": "bixbyacademy"
@@ -8396,6 +8574,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Новорічні прикраси з намистин ручної роботи з доставкою поштою по Португалії.",
       "contacts": {
         "instagram": "viktoris24"
@@ -8422,6 +8601,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Власне виробництво меблів у Лісабоні з 2018 року: від креслень до монтажу.",
       "contacts": {
         "instagram": "balashova_polina",
@@ -8449,6 +8629,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Косметичний ремонт: мікроцемент, циклювання й лакування паркету.",
       "contacts": {
         "telegram": "remont_lisboa_kachestvo"
@@ -8475,6 +8656,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Перманентний макіяж губ у Порту.",
       "contacts": {
         "phone": "+351963465466",
@@ -8509,6 +8691,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Трансфери з аеропорту, поїздки по Португалії та Європі на Mercedes.",
       "contacts": {
         "instagram": "alexandrtransfer",
@@ -8535,6 +8718,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Нарощування волосся.",
       "contacts": {
         "instagram": "anastasi5500",
@@ -8563,6 +8747,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Приватний водій: трансфери, зустрічі в аеропорту, туристичні поїздки.",
       "contacts": {
         "instagram": "daniel_driverpt",
@@ -8591,6 +8776,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "SMM для бʼюті та wellness: стратегія, візуал, тексти, організація зйомок.",
       "contacts": {
         "instagram": "dyvosvitu",
@@ -8618,6 +8804,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Манікюр, педикюр, гель і гель-лак, працює у вихідні.",
       "contacts": {
         "instagram": "gelenka_17",
@@ -8646,6 +8833,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Корекція та ламінування брів і вій, навчання бровистів.",
       "contacts": {
         "instagram": "annnromashka",
@@ -8674,6 +8862,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Екскурсії Порту та побутовий переклад.",
       "contacts": {
         "instagram": "alena_teach",
@@ -8701,6 +8890,7 @@
         "lat": 37.088241,
         "lng": -8.2526339
       },
+      "coordinates_precision": "city",
       "description": "Торти, тістечка та святкові страви на замовлення, декор кульками.",
       "contacts": {
         "instagram": "galinacostin",
@@ -8726,6 +8916,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Кухні, меблі для дому, HoReCa та бʼюті, міжкімнатні двері за індивідуальними проєктами.",
       "contacts": {
         "instagram": "alexandr_shark",
@@ -8753,6 +8944,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Перманентний макіяж брів, губ і міжвійкова стрілка.",
       "contacts": {
         "instagram": "violetta_hadji",
@@ -8780,6 +8972,7 @@
         "lat": 38.6340657,
         "lng": -9.0478559
       },
+      "coordinates_precision": "city",
       "description": "Перетримка тварин у домашніх умовах у Баррейру, візити й прогулянки.",
       "contacts": {
         "instagram": "lina_lua",
@@ -8803,11 +8996,12 @@
         "PMU"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Amoreiras",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7221497,
+        "lng": -9.1609443
       },
+      "coordinates_precision": "address",
       "description": "Ламінування вій, корекція брів, перманентний макіяж у студії в Аморейраш і Сейшалі.",
       "contacts": {
         "instagram": "nastasiya_77",
@@ -8836,6 +9030,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Wellness і бʼюті центр у Кашкайші.",
       "contacts": {
         "instagram": "daria_berezovska",
@@ -8863,6 +9058,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фотосесії новонароджених удома, вагітності та сімейні зйомки.",
       "contacts": {
         "instagram": "mighty_kate",
@@ -8890,6 +9086,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Торти з натуральних інгредієнтів: медовик, пташине молоко, наполеон.",
       "contacts": {
         "instagram": "antonysw",
@@ -8917,6 +9114,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сімейна команда малярів: фарбування та гідроізоляція.",
       "contacts": {
         "instagram": "olya_ulyanova",
@@ -8942,6 +9140,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Монтаж відео для Instagram, TikTok і YouTube.",
       "contacts": {
         "instagram": "maria31l",
@@ -8970,6 +9169,7 @@
         "lat": 38.569601,
         "lng": -8.9011653
       },
+      "coordinates_precision": "city",
       "description": "Уроки фортепіано й сольфеджіо, послуги звукорежисера.",
       "contacts": {
         "instagram": "lilyhumberg",
@@ -8996,6 +9196,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Релакс-масаж з виїздом додому в Лісабоні, Оейраші, Кашкайші.",
       "contacts": {
         "instagram": "mikemassagista",
@@ -9023,6 +9224,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Портретні, комерційні та подієві фотосесії.",
       "contacts": {
         "instagram": "sasha_photo",
@@ -9050,6 +9252,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сервіс BMW: механіка, електрика, програмування, дооснащення.",
       "contacts": {
         "instagram": "an_dreus",
@@ -9078,6 +9281,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Відеозйомка: подкасти, реклама, кліпи, весілля, власна студія 550 м².",
       "contacts": {
         "instagram": "bigstylepro",
@@ -9105,6 +9309,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Інʼєкційна косметологія лікаркою з медичною освітою, Пасу-де-Аркуш.",
       "contacts": {
         "instagram": "irinags1"
@@ -9131,6 +9336,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Гіпоалергенна хімчистка меблів, килимів і салонів авто з виїздом.",
       "contacts": {
         "instagram": "nata559",
@@ -9158,6 +9364,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Меблі та елементи інтерʼєру з дерева на замовлення: від заміру до встановлення.",
       "contacts": {
         "instagram": "madeofwood_top",
@@ -9186,6 +9393,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Тренер з 31-річним досвідом: бокс і тренування для дітей та дорослих, онлайн і офлайн.",
       "contacts": {
         "instagram": "flashrunning"
@@ -9212,6 +9420,7 @@
         "lat": 38.4436932,
         "lng": -9.0996273
       },
+      "coordinates_precision": "city",
       "description": "Підшивання й ремонт джинсів, вироби з переробленого денiму.",
       "contacts": {
         "instagram": "tatianamankova",
@@ -9239,6 +9448,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Трансфери з аеропорту та по Португалії, Mercedes V-Class з водієм.",
       "contacts": {
         "instagram": "alexgrandtravel",
@@ -9266,6 +9476,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Архітектура, дизайн інтерʼєру та ландшафтний дизайн повного циклу.",
       "contacts": {
         "instagram": "biloiartseva",
@@ -9294,6 +9505,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Португальська для всіх рівнів, репетиторство за шкільною програмою, математика A.",
       "contacts": {
         "instagram": "rimma_aleksandrova01",
@@ -9321,6 +9533,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Індивідуальні та парні фотосесії, love story, контент для соцмереж.",
       "contacts": {
         "instagram": "boo_2000_",
@@ -9347,6 +9560,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Уроки вокалу для дорослих і дітей, офлайн та онлайн.",
       "contacts": {
         "instagram": "ekaterinakatebiserova",
@@ -9373,6 +9587,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Агентка з нерухомості: супровід угоди, NIF і банківський рахунок.",
       "contacts": {
         "instagram": "mila_real_estate",
@@ -9399,6 +9614,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Лазерна епіляція в Порту.",
       "contacts": {
         "instagram": "evgeniia_korshunova",
@@ -9425,6 +9641,7 @@
         "lat": 38.6921092,
         "lng": -9.3354702
       },
+      "coordinates_precision": "city",
       "description": "Електроепіляція, понад 9 років досвіду.",
       "contacts": {
         "instagram": "mila_epil_beauty",
@@ -9449,6 +9666,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Яхтові експедиції в малих групах, зокрема до Мадейри.",
       "contacts": {
         "website": "https://events.sailwiki.com",
@@ -9478,6 +9696,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Масаж обличчя і тіла, тайський масаж, тейпування.",
       "contacts": {
         "instagram": "july_julyya",
@@ -9506,6 +9725,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Виїзний кейтеринг: барбекю, плов, борщ у казані.",
       "contacts": {
         "instagram": "pash_sk",
@@ -9533,6 +9753,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Лікувальний, лімфодренажний, антицелюлітний масаж з виїздом.",
       "contacts": {
         "instagram": "natashachala",
@@ -9559,6 +9780,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Лазерна епіляція на власному діодному апараті.",
       "contacts": {
         "instagram": "genny_red",
@@ -9584,6 +9806,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Підготовка до FCE, CAE та IELTS, викладачка з CELTA.",
       "contacts": {
         "instagram": "cutykl",
@@ -9610,6 +9833,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Онлайн-магазин подарункових наборів із португальськими товарами, доставка по Європі.",
       "contacts": {
         "instagram": "olesia_wld",
@@ -9637,6 +9861,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Розмовна португальська A2/B1 біля метро Маркеш.",
       "contacts": {
         "instagram": "svitlanaoksyuta",
@@ -9670,6 +9895,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Доставка готових страв і напівфабрикатів, домашній кухар, кейтеринг.",
       "contacts": {
         "phone": "+351923172909",
@@ -9697,6 +9923,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Англійська для дорослих з нуля, онлайн і в Кашкайші.",
       "contacts": {
         "instagram": "olhalo",
@@ -9724,6 +9951,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Ремонт ноутбуків, планшетів і телефонів, чистка систем охолодження.",
       "contacts": {
         "instagram": "servic_3_14",
@@ -9751,6 +9979,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Вироби з дерева та епоксидної смоли ручної роботи.",
       "contacts": {
         "instagram": "kovalenkobv",
@@ -9778,6 +10007,7 @@
         "lat": 41.1292264,
         "lng": -8.6057396
       },
+      "coordinates_precision": "city",
       "description": "Інʼєкційна косметологія від лікарки, студія в Гаї.",
       "contacts": {
         "instagram": "vlada_doroshenko",
@@ -9805,6 +10035,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Кафе слов'янської кухні: борщ, пельмені, випічка, торти.",
       "contacts": {
         "instagram": "rosmaninhogross",
@@ -9833,6 +10064,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Пельмені, вареники, котлети по-київськи, голубці, холодець, шокова заморозка.",
       "contacts": {
         "instagram": "spaskairina85",
@@ -9859,6 +10091,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Йога онлайн та офлайн для всіх рівнів.",
       "contacts": {
         "instagram": "aliya_konak",
@@ -9888,6 +10121,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фарбування, чоловічі й жіночі стрижки, нарощування волосся.",
       "contacts": {
         "instagram": "ketrin9324",
@@ -9920,6 +10154,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Антицелюлітний і лімфодренажний масаж, масаж обличчя, кабінет на Аламеді.",
       "contacts": {
         "instagram": "alexandra_massage_lisbon",
@@ -9942,11 +10177,12 @@
         "чізкейк"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua da Esperança 93, 1200-656 Lisboa",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7081718,
+        "lng": -9.1547306
       },
+      "coordinates_precision": "address",
       "description": "Торти на замовлення: наполеон, медовик, баскський чізкейк.",
       "contacts": {
         "instagram": "yellow.lemon_coffee.wine",
@@ -9973,6 +10209,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Особиста кухарка з досвідом роботи в родинах.",
       "contacts": {
         "instagram": "karpovanika_serp",
@@ -9999,6 +10236,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Педіатриня, консультації очно в Лісабоні та онлайн.",
       "contacts": {
         "instagram": "pediatricianlisbon",
@@ -10027,6 +10265,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Нарощування й ламінування вій, оформлення і ліфтинг брів, мікродермал.",
       "contacts": {
         "instagram": "lashbrow_dnk",
@@ -10053,6 +10292,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Червона ікра на замовлення.",
       "contacts": {
         "telegram": "ikrastorept"
@@ -10079,6 +10319,7 @@
         "lat": 38.8355446,
         "lng": -9.3522371
       },
+      "coordinates_precision": "city",
       "description": "Авторські екскурсії з історії Португалії.",
       "contacts": {
         "instagram": "tours_a_portuguesa"
@@ -10105,6 +10346,7 @@
         "lat": 39.4071857,
         "lng": -9.1346004
       },
+      "coordinates_precision": "city",
       "description": "Приватна сауна на дровах з басейном біля Калдаш-да-Раїнья.",
       "contacts": {
         "instagram": "sauna.casa",
@@ -10132,6 +10374,7 @@
         "lat": 38.5241783,
         "lng": -8.8932341
       },
+      "coordinates_precision": "city",
       "description": "Заняття «мама + малюк» для дітей 1–2,5 року.",
       "contacts": {
         "instagram": "lumi.kids.pt"
@@ -10153,11 +10396,12 @@
         "Gallup"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Praça Dom Pedro IV 74",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.714583,
+        "lng": -9.1390293
       },
+      "coordinates_precision": "address",
       "description": "Практичні воркшопи з визначення сильних сторін за методикою Gallup.",
       "contacts": {
         "website": "https://cognicoo.com"
@@ -10183,6 +10427,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Електроепіляція для остаточного видалення волосся.",
       "contacts": {
         "instagram": "aniakuchak"
@@ -10209,6 +10454,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фігурне катання на роликах для дітей.",
       "contacts": {
         "instagram": "lisbonbyroller"
@@ -10235,6 +10481,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Українська група з грепплінгу та BJJ без кімоно для всіх рівнів.",
       "contacts": {
         "website": "https://lisbon.grapplerscollective.com"
@@ -10261,6 +10508,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Лікувальний масаж і реабілітація: тригерні точки, мʼязові спазми, відновлення рухливості.",
       "contacts": {
         "instagram": "calmtouch_massage",
@@ -10285,6 +10533,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-воркшопи з самопрезентації та пітчингу.",
       "contacts": {
         "website": "https://rock-your-intro-lisbon.rodionova-expert.chatgpt.site"
@@ -10308,6 +10557,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Уроки фортепіано для дітей і дорослих від викладачки з вищою музичною освітою.",
       "contacts": {
         "instagram": "e.s.piano"
@@ -10331,6 +10581,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Уроки фортепіано для дітей і дорослих: слух, ритм, основи теорії.",
       "contacts": {
         "instagram": "lily_soundpro"
@@ -10357,6 +10608,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Навчання й коучинг рієлторів і керівників агенцій нерухомості.",
       "contacts": {
         "instagram": "tkachenko.olha_"
@@ -10380,6 +10632,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Експрес-курс португальської для початківців на 30 днів.",
       "contacts": {
         "instagram": "with_portugal",
@@ -10406,6 +10659,7 @@
         "lat": 38.7066074,
         "lng": -9.3903271
       },
+      "coordinates_precision": "address",
       "description": "Заняття з хатха-йоги в студії в Ешторилі.",
       "contacts": {
         "instagram": "yoga.with.marynakotliar",
@@ -10433,6 +10687,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Український садок, ярмарки й майстер-класи для дітей.",
       "contacts": {
         "telegram": "sadoksaodomingos"
@@ -10460,6 +10715,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Хайки та естетичні пікніки на пляжах для компаній і команд.",
       "contacts": {
         "instagram": "olya.stakanova"
@@ -10486,6 +10742,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Командні квізи в барах Лісабона.",
       "contacts": {
         "telegram": "quizplease_lis"
@@ -10512,6 +10769,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Аквагрим, святкові плетіння й прикраси для дітей.",
       "contacts": {
         "instagram": "akvagrim_pt"
@@ -10538,6 +10796,7 @@
         "lat": 38.8355446,
         "lng": -9.3522371
       },
+      "coordinates_precision": "city",
       "description": "Пекарня в Сінтрі зі свіжою випічкою, за відгуками.",
       "contacts": {
         "instagram": "masabakery_pt"
@@ -10563,6 +10822,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Ательє в Кашкайші, за рекомендаціями.",
       "contacts": {
         "instagram": "atelier.i.ma"
@@ -10589,6 +10849,7 @@
         "lat": 38.6831302,
         "lng": -9.1576301
       },
+      "coordinates_precision": "city",
       "description": "Творчі майстер-класи для дітей 5–10 років.",
       "contacts": {
         "instagram": "vera_in_your_child",
@@ -10612,6 +10873,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн трансформаційні ігри для жінок.",
       "contacts": {
         "instagram": "olena_boljat_"
@@ -10634,6 +10896,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Португальська мова онлайн.",
       "contacts": {
         "telegram": "isachenkova",
@@ -10660,8 +10923,12 @@
         "електрик"
       ],
       "city": null,
-      "address": null,
-      "coordinates": null,
+      "address": "Rua Padre Cruz, 28, 2610-133 Amadora",
+      "coordinates": {
+        "lat": 41.5435315,
+        "lng": -8.4346258
+      },
+      "coordinates_precision": "address",
       "description": "Сертифікований електрик.",
       "contacts": {
         "website": "https://darnasobras.com"
@@ -10688,6 +10955,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Інтерактивні лялькові вистави англійською для дітей.",
       "contacts": {
         "website": "https://1theater.com"
@@ -10712,6 +10980,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Паски, торти та зефірні букети на замовлення.",
       "contacts": {
         "instagram": "cake.lilit",
@@ -10739,6 +11008,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Дід Мороз, Санта та ельфи з привітаннями вдома.",
       "contacts": {
         "instagram": "_ny_pogodi_event_"
@@ -10765,6 +11035,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Зефірні букети та бокси з домашнього зефіру.",
       "contacts": {
         "instagram": "zefirna_kvitka"
@@ -10787,6 +11058,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Перукарка, за рекомендаціями.",
       "contacts": {
         "instagram": "eva_beautyhub"
@@ -10809,6 +11081,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Перукарня, за рекомендаціями.",
       "contacts": {
         "instagram": "brama.hair.studio"
@@ -10830,11 +11103,12 @@
         "парні танці"
       ],
       "city": "Cascais",
-      "address": null,
+      "address": "Travessa Visconde da Luz 28C",
       "coordinates": {
-        "lat": 38.6968919,
-        "lng": -9.4204495
+        "lat": 38.6990512,
+        "lng": -9.4217919
       },
+      "coordinates_precision": "address",
       "description": "Парні танці хастл і dirty dance з нуля.",
       "contacts": {
         "instagram": "dirtydance"
@@ -10860,6 +11134,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Ранкові танцювальні вечірки.",
       "contacts": {
         "telegram": "morningpeoplelx"
@@ -10886,6 +11161,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Жіночі вечори про стиль і психологію.",
       "contacts": {
         "instagram": "sinitssaa"
@@ -10909,6 +11185,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Фотосесії для дітей, зйомка шкільних і садочкових свят.",
       "contacts": {
         "instagram": "julia_idamzhapova"
@@ -10934,6 +11211,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Фешн-фотосесії та тематичні фотодні.",
       "contacts": {
         "instagram": "she_is_art"
@@ -10960,6 +11238,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Паски та натуральні десерти на замовлення.",
       "contacts": {
         "instagram": "o_bakery_lisbon",
@@ -10987,11 +11266,12 @@
         "догляд"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Alameda dos Oceanos 17",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7571363,
+        "lng": -9.0969268
       },
+      "coordinates_precision": "address",
       "description": "Салон краси в Parque das Nações.",
       "contacts": {
         "instagram": "brown_house_aesthetic_club",
@@ -11017,6 +11297,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Сережки, каблучки, браслети й намиста з бісеру ручної роботи.",
       "contacts": {
         "instagram": "kosma_jewerly"
@@ -11040,6 +11321,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-сесії психоаналітичного коучингу.",
       "contacts": {
         "instagram": "olegpsychocoach",
@@ -11066,6 +11348,7 @@
         "lat": 38.8355446,
         "lng": -9.3522371
       },
+      "coordinates_precision": "city",
       "description": "Чуттєві фотозйомки в лісі Сінтри.",
       "contacts": {
         "instagram": "human.sensuality",
@@ -11088,11 +11371,12 @@
         "педикюр"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua Nova dos Mercadores 9B",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7596466,
+        "lng": -9.0951049
       },
+      "coordinates_precision": "address",
       "description": "Студія манікюру та педикюру в Parque das Nações.",
       "contacts": {
         "instagram": "aura_kris_pt",
@@ -11120,6 +11404,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Центр процедур для чоловіків і жінок із клубною підпискою.",
       "contacts": {
         "website": "https://nordcenter.net",
@@ -11147,6 +11432,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Перманентний макіяж брів мінеральними пігментами.",
       "contacts": {
         "instagram": "iryna_pmu_lisboa"
@@ -11170,6 +11456,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Зв'язок з лікарями через Telegram-бота.",
       "contacts": {
         "telegram": "medcouplebot"
@@ -11192,6 +11479,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Перевезення між Португалією та Україною.",
       "contacts": {
         "telegram": "ukrportugalexpress"
@@ -11217,6 +11505,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Вечірня йога для відновлення.",
       "contacts": {
         "instagram": "yanona"
@@ -11239,6 +11528,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Перевезення особистих речей і техніки, за відгуками.",
       "contacts": {
         "website": "https://gruz-ua.com"
@@ -11265,6 +11555,7 @@
         "lat": 38.9369782,
         "lng": -9.3282374
       },
+      "coordinates_precision": "city",
       "description": "Складне фарбування, освітлення та Airtouch, 25 років досвіду.",
       "contacts": {
         "instagram": "selestaua",
@@ -11291,6 +11582,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Акторська майстерність для дорослих.",
       "contacts": {
         "website": "https://factoracting.com"
@@ -11311,11 +11603,12 @@
         "квіз"
       ],
       "city": "Porto",
-      "address": null,
+      "address": "Praça de Carlos Alberto 121, 4050-159 Porto, Португалия",
       "coordinates": {
-        "lat": 41.1502195,
-        "lng": -8.6103497
+        "lat": 41.1477282,
+        "lng": -8.6157747
       },
+      "coordinates_precision": "address",
       "description": "Класичні інтелектуальні квізи.",
       "contacts": {
         "instagram": "mindstorm"
@@ -11338,6 +11631,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Сімейні кемпи з наметами та водними активностями.",
       "contacts": {
         "website": "https://travelgenerationkidscamp.xyz",
@@ -11365,6 +11659,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Клініка медичної естетики з лікарем-косметологом.",
       "contacts": {
         "instagram": "l.icone.clinic",
@@ -11386,11 +11681,12 @@
         "українське кіно"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "1400-203",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7063408,
+        "lng": -9.2079718
       },
+      "coordinates_precision": "address",
       "description": "Покази українського кіно в Португалії.",
       "contacts": {
         "telegram": "promin_fest"
@@ -11417,6 +11713,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Полірування кузова й усунення подряпин.",
       "contacts": {
         "instagram": "detailing_max_333",
@@ -11443,6 +11740,7 @@
         "lat": 38.9632411,
         "lng": -9.4170802
       },
+      "coordinates_precision": "city",
       "description": "Домашні торти без барвників, доставка в зону Лісабона.",
       "contacts": {
         "instagram": "dolcevita_ericeira"
@@ -11469,6 +11767,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Композиції з повітряних кульок і святковий декор.",
       "contacts": {
         "instagram": "bloom_balloons_lisboa",
@@ -11495,6 +11794,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Вечори чесних історій про бізнес-провали.",
       "contacts": {
         "instagram": "vorobiova_ir"
@@ -11524,6 +11824,7 @@
         "lat": 37.2449218,
         "lng": -8.1959563
       },
+      "coordinates_precision": "city",
       "description": "Виїзди на трек Circuito do Sol для власних авто.",
       "contacts": {
         "telegram": "cyberpulsept",
@@ -11562,6 +11863,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Фітнес-тренерка, нутриціологиня та health coach: індивідуальні й групові тренування.",
       "contacts": {
         "instagram": "chekardina_alina"
@@ -11589,6 +11891,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Домашні торти: медовик, наполеон, пташине молоко.",
       "contacts": {
         "instagram": "irina_kharabara",
@@ -11616,6 +11919,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Ресторан української кухні.",
       "contacts": {
         "instagram": "ukrainian_restaurant_lisbon"
@@ -11642,6 +11946,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Лялькові вистави для дітей 4–8 років.",
       "contacts": {
         "instagram": "tutitam.theater"
@@ -11664,6 +11969,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Лікарка, за відгуками пацієнтів.",
       "contacts": {
         "instagram": "alyona.koshelnyk"
@@ -11691,6 +11997,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "Пошиття та воркшопи з вишивки.",
       "contacts": {
         "instagram": "mollis_tailor"
@@ -11718,6 +12025,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Туристичне арт-агентство: екскурсії, тури та трансфери по Португалії.",
       "contacts": {
         "instagram": "portarttour_portugal",
@@ -11740,11 +12048,12 @@
         "культура Португалії"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Liberty Books Lisbon",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7086216,
+        "lng": -9.1536754
       },
+      "coordinates_precision": "address",
       "description": "Лекції-практикуми про культурний код португальців.",
       "contacts": {
         "instagram": "kantovskaya"
@@ -11771,6 +12080,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Спортивно-бальні танці для дітей і дорослих.",
       "contacts": {
         "instagram": "yana__di",
@@ -11796,6 +12106,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Авторські букети з доставкою.",
       "contacts": {
         "instagram": "anna_husieva.florist",
@@ -11819,6 +12130,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Книги українською для дітей і дорослих в наявності та під замовлення.",
       "contacts": {
         "telegram": "knygarnya_ukr_pt"
@@ -11845,6 +12157,7 @@
         "lat": 41.1502195,
         "lng": -8.6103497
       },
+      "coordinates_precision": "city",
       "description": "3D-друк на замовлення: іменні букви, нічники, фігурки.",
       "contacts": {
         "website": "https://lelab.pt",
@@ -11868,6 +12181,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Крафтові фініки від української команди.",
       "contacts": {
         "instagram": "datemate.pt"
@@ -11891,6 +12205,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Встановлення й обслуговування кондиціонерів, опалення, теплі підлоги.",
       "contacts": {
         "instagram": "frimais_ltd"
@@ -11915,6 +12230,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Підбір і перегін авто, за відгуками.",
       "contacts": {
         "telegram": "rs_carselect",
@@ -11947,6 +12263,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Кафе з простором під приватні заходи й майстер-класи.",
       "contacts": {
         "instagram": "connection_cafe_pt"
@@ -11969,6 +12286,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Перевезення, за рекомендаціями.",
       "contacts": {
         "telegram": "lehendatrans"
@@ -11994,6 +12312,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Хайки лісами Сінтри та узбережжям.",
       "contacts": {
         "instagram": "shovikovasonya",
@@ -12018,6 +12337,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Студія локалізації, за рекомендаціями.",
       "contacts": {
         "telegram": "amanogawa_ua"
@@ -12044,6 +12364,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Кераміка та творчі табори для дітей.",
       "contacts": {
         "telegram": "tepl0ceramic"
@@ -12065,11 +12386,12 @@
         "аксесуари"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua Conde das Antas 89",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7286118,
+        "lng": -9.1633483
       },
+      "coordinates_precision": "address",
       "description": "Український бренд капелюхів і аксесуарів.",
       "contacts": {
         "telegram": "ruslanbaginskiy_hats"
@@ -12091,11 +12413,12 @@
         "дрони"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Av. da Ilha da Madeira, 1400-203",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7063408,
+        "lng": -9.2079718
       },
+      "coordinates_precision": "address",
       "description": "Воркшопи зі збирання дронів для українських захисників.",
       "contacts": {
         "instagram": "droneaid.lisbon"
@@ -12121,6 +12444,7 @@
         "lat": 39.4071857,
         "lng": -9.1346004
       },
+      "coordinates_precision": "city",
       "description": "Сукні в стилі «Бріджертонів».",
       "contacts": {
         "instagram": "linda_dress_portugal"
@@ -12144,6 +12468,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Школа португальської мови від викладачки з 26-річним досвідом життя в Португалії.",
       "contacts": {
         "website": "https://acentoschool.com"
@@ -12167,6 +12492,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Викладачка англійської та португальської.",
       "contacts": {
         "instagram": "english_julia_online",
@@ -12191,6 +12517,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Комбуча з українським корінням з доставкою.",
       "contacts": {
         "website": "https://spraga.pt"
@@ -12214,6 +12541,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Сумки ручної роботи в техніці макраме.",
       "contacts": {
         "instagram": "vovkmacrame"
@@ -12237,6 +12565,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Фізіотерапевтка та спеціалістка з мануальної терапії з 2008 року.",
       "contacts": {
         "website": "https://antonina.pt"
@@ -12259,7 +12588,11 @@
       ],
       "city": null,
       "address": null,
-      "coordinates": null,
+      "coordinates": {
+        "lat": 38.7135229,
+        "lng": -9.2883266
+      },
+      "coordinates_precision": "address",
       "description": "Перевезення та переїзди.",
       "contacts": {
         "website": "https://mudacomigo.net"
@@ -12286,6 +12619,7 @@
         "lat": 38.6831302,
         "lng": -9.1576301
       },
+      "coordinates_precision": "city",
       "description": "Творчі майстер-класи з акварелі для дітей від 7 років.",
       "contacts": {
         "instagram": "mamute_na_garagem",
@@ -12312,6 +12646,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Стоматологія, за відгуками пацієнтів.",
       "contacts": {
         "instagram": "dentist.lisboa"
@@ -12335,6 +12670,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Читання португальської класики з адаптованою підтримкою.",
       "contacts": {
         "telegram": "osmolingobot"
@@ -12361,6 +12697,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Групові й індивідуальні тренування з фокусом на поставу і здоровʼя.",
       "contacts": {
         "instagram": "vlada_99999"
@@ -12387,6 +12724,7 @@
         "lat": 38.7174055,
         "lng": -9.1664065
       },
+      "coordinates_precision": "address",
       "description": "Кафе в Campo de Ourique: кава, десерти, вино.",
       "contacts": {
         "instagram": "ummu_lisbon"
@@ -12414,6 +12752,7 @@
         "lat": 38.7095707,
         "lng": -9.3901368
       },
+      "coordinates_precision": "city",
       "description": "Манікюр, педикюр, масаж тіла й обличчя, брови, вії.",
       "contacts": {
         "instagram": "beauty.body_studio"
@@ -12436,6 +12775,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Україномовний логопед для дітей онлайн.",
       "contacts": {
         "website": "https://help2talk.pro"
@@ -12458,6 +12798,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Онлайн-консультації дитячих психологів.",
       "contacts": {
         "website": "https://teplovmeste.com"
@@ -12484,6 +12825,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Сімейні свята з майстер-класами й бранчами.",
       "contacts": {
         "instagram": "mkevents_pt",
@@ -12505,11 +12847,12 @@
         "вечірки"
       ],
       "city": "Lisboa",
-      "address": null,
+      "address": "Rua do Instituto Industrial 6",
       "coordinates": {
-        "lat": 38.7077507,
-        "lng": -9.1365919
+        "lat": 38.7082837,
+        "lng": -9.1505239
       },
+      "coordinates_precision": "address",
       "description": "Альтернативні вечірки від організаторів з Харкова.",
       "contacts": {
         "instagram": "crepusculo.lisboa"
@@ -12533,6 +12876,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Сайти, боти, онлайн-запис і каталоги для бізнесу.",
       "contacts": {
         "website": "https://malyniuk.com"
@@ -12556,6 +12900,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Математика й іноземні мови для учнів початкової та середньої школи.",
       "contacts": {
         "telegram": "tutor_agata"
@@ -12578,6 +12923,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Розмовна англійська A0–C1 у міні-групах і індивідуально.",
       "contacts": {
         "website": "https://forward.site",
@@ -12600,8 +12946,12 @@
         "мама і малюк"
       ],
       "city": null,
-      "address": null,
-      "coordinates": null,
+      "address": "Rua Alfredo Lopes Vilaverde, 15, 2770-009 Paço de Arcos",
+      "coordinates": {
+        "lat": 38.7002178,
+        "lng": -9.2927382
+      },
+      "coordinates_precision": "address",
       "description": "Заняття «мама + малюк».",
       "contacts": {
         "telegram": "umka_kids_pt"
@@ -12628,6 +12978,7 @@
         "lat": 38.6925777,
         "lng": -9.3123076
       },
+      "coordinates_precision": "city",
       "description": "Організація свят, за рекомендаціями.",
       "contacts": {
         "instagram": "more_pozitiffa"
@@ -12651,6 +13002,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Уроки голосу від акторки дубляжу Олени Борозенець.",
       "contacts": {
         "website": "https://pochuti.co"
@@ -12677,6 +13029,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Латиноамериканські танці для дорослих початківців.",
       "contacts": {
         "instagram": "annaonufrieva_",
@@ -12699,11 +13052,12 @@
         "будівництво"
       ],
       "city": "Porto",
-      "address": null,
+      "address": "Rua do Alto das Torres 513, 4430-010 Vila Nova de Gaia",
       "coordinates": {
-        "lat": 41.1502195,
-        "lng": -8.6103497
+        "lat": 41.1011812,
+        "lng": -8.6004409
       },
+      "coordinates_precision": "address",
       "description": "Ремонт і будівництво під ключ, плитка, електрика, сантехніка.",
       "contacts": {
         "website": "https://sa-building-constructors.com"
@@ -12729,6 +13083,7 @@
         "lat": 39.3568749,
         "lng": -9.3786838
       },
+      "coordinates_precision": "city",
       "description": "Український інструктор із серфінгу в Пеніше.",
       "contacts": {
         "instagram": "surfprovidnyk"
@@ -12750,8 +13105,12 @@
         "діти 6-12"
       ],
       "city": null,
-      "address": null,
-      "coordinates": null,
+      "address": "Rua da Arrábida 55A",
+      "coordinates": {
+        "lat": 38.7193095,
+        "lng": -9.1600492
+      },
+      "coordinates_precision": "address",
       "description": "Творчі воркшопи для дітей 6–12 років про відомих художників.",
       "contacts": {
         "instagram": "mukha"
@@ -12778,6 +13137,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Букети й композиції на замовлення з доставкою.",
       "contacts": {
         "instagram": "hortensia_flowers_pt"
@@ -12802,6 +13162,7 @@
       "city": "Онлайн",
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Вебдизайн, UX/UI та сайти на Framer.",
       "contacts": {
         "website": "https://maksymklyhin.framer.website"
@@ -12827,6 +13188,7 @@
         "lat": 38.6968919,
         "lng": -9.4204495
       },
+      "coordinates_precision": "city",
       "description": "Прибирання будинків, святкові пакети.",
       "contacts": {
         "instagram": "movo",
@@ -12851,6 +13213,7 @@
       "city": null,
       "address": null,
       "coordinates": null,
+      "coordinates_precision": null,
       "description": "Фотосесії біля океану, сімейні та для бізнесу; краніосакральна терапія.",
       "contacts": {
         "instagram": "shakhnovskaya"
@@ -12872,7 +13235,11 @@
       ],
       "city": null,
       "address": null,
-      "coordinates": null,
+      "coordinates": {
+        "lat": 38.703730465942,
+        "lng": -9.434829084839778
+      },
+      "coordinates_precision": "address",
       "description": "Магазин меблів української компанії.",
       "contacts": {
         "website": "https://interia.studio"
@@ -12898,6 +13265,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Тату-майстер в українській студії.",
       "contacts": {
         "instagram": "zakablvck"
@@ -12923,6 +13291,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Стилістка, жіночі зустрічі про моду.",
       "contacts": {
         "instagram": "marilika",
@@ -12949,6 +13318,7 @@
         "lat": 38.7077507,
         "lng": -9.1365919
       },
+      "coordinates_precision": "city",
       "description": "Події для засновників та інвесторів під час Web Summit.",
       "contacts": {
         "website": "https://events.com"
@@ -12970,8 +13340,12 @@
         "кейтеринг"
       ],
       "city": null,
-      "address": null,
-      "coordinates": null,
+      "address": "R. Principal 14",
+      "coordinates": {
+        "lat": 40.2581369,
+        "lng": -8.4359226
+      },
+      "coordinates_precision": "address",
       "description": "Напівфабрикати зі спельти та кейтеринг з доставкою.",
       "contacts": {
         "website": "https://soloha.pt"

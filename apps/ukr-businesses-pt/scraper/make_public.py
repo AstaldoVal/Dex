@@ -130,7 +130,7 @@ def main():
         sources = [{"channel": s["channel"],
                     "link": None if (s.get("link") or "").startswith("https://t.me/c/") else s.get("link"),
                     "date": s.get("date")} for s in b["sources"]]
-        out = {k: b[k] for k in ("id", "name", "category", "tags", "city", "address", "coordinates", "description")}
+        out = {k: b[k] for k in ("id", "name", "category", "tags", "city", "address", "coordinates", "coordinates_precision", "description")}
         out["contacts"] = contacts
         out["sources"] = sources
         public.append(out)

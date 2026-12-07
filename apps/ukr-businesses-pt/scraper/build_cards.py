@@ -170,6 +170,8 @@ def main():
     merged = merge(cards)
     geo = Geocoder()
     used, result = set(), []
+    fpath = os.path.join(OUT, "found_addresses.json")  # written by find_addresses.py
+    found = json.load(open(fpath, encoding="utf-8")) if os.path.exists(fpath) else {}
     for c in merged:
         srcs, seen = [], set()
         for g in c["gids"]:
@@ -184,6 +186,10 @@ def main():
                 coords = geo.get(f"{c['addr']}, {city}, Portugal"); precision = "address"
             if not coords:
                 coords = geo.get(f"{city}, Portugal"); precision = "city" if coords else None
+        hit = found.get(c["gids"][0])
+        if hit and precision != "address":
+            coords, precision = hit["coordinates"], "address"
+            c["addr"] = hit.get("address") or c["addr"]
         base = slug(c["name"] + ("-" + city if city else ""))
         sid, n = base, 2
         while sid in used:
