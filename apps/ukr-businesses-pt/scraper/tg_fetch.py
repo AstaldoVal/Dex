@@ -76,6 +76,13 @@ def client() -> TelegramClient:
     SESSION.parent.mkdir(exist_ok=True)
     session = str(SESSION)
     dex_session = os.getenv("TELEGRAM_SESSION_PATH")
+    if not dex_session:
+        # Default to the Dex vault's main Telegram session (<DEX root>/.claude/telegram/telegram) when unset.
+        for root in [HERE, *HERE.parents]:
+            default = root / ".claude" / "telegram" / "telegram"
+            if Path(str(default) + ".session").is_file():
+                dex_session = str(default)
+                break
     if dex_session and Path(dex_session + ".session").is_file():
         # Work on a private copy of Dex's authorized session so we never lock the one telegram-mcp uses.
         tmp = Path(tempfile.mkdtemp(prefix="tgcat-"))
@@ -203,6 +210,8 @@ async def cmd_fetch(c: TelegramClient, days: int, auto: bool) -> None:
                 await asyncio.sleep(e.seconds + 1)
             except errors.ChannelPrivateError:
                 print(f"skip {title}: private / no access")
+            except Exception as e:  # undecodable message type etc.: keep what we have, move on
+                print(f"partial {title}: stopped after {n} posts ({type(e).__name__})")
         print(f"{title}: {n} posts")
     print("Done. Messages in out/messages/.")
 

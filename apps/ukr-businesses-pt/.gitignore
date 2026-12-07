@@ -1,0 +1,9 @@
+# Private and local-only outputs: never commit
+out_private/
+scraper/out/
+scraper/.tg/
+.tg/
+.venv/
+.env
+*.session
+*.session-journal
