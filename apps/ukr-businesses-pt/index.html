@@ -81,6 +81,22 @@ function contactLinks(c = {}) {
   return out.join('');
 }
 
+// One entry per channel: link to its latest post when public, plus how many posts mentioned the business.
+function sourcesHtml(sources = []) {
+  const by = new Map();
+  sources.filter(x => x && x.channel).forEach(x => {
+    const g = by.get(x.channel) || { n: 0, link: null, date: '' };
+    g.n++; if (x.link && (x.date || '') >= g.date) { g.link = x.link; g.date = x.date || ''; }
+    by.set(x.channel, g);
+  });
+  const parts = [...by].sort((a, b) => b[1].n - a[1].n).map(([ch, g]) => {
+    const name = g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ch)}</a>` : esc(ch);
+    return g.n > 1 ? `${name} (${g.n})` : name;
+  });
+  if (!parts.length) return '—';
+  return parts.slice(0, 3).join(', ') + (parts.length > 3 ? `, +ще ${parts.length - 3}` : '');
+}
+
 function card(b) {
   const hasGeo = isPrecise(b);
   return `<article class="card">
@@ -90,7 +106,7 @@ function card(b) {
     ${b.address ? `<p>📍 ${esc(b.address)}</p>` : ''}
     <div class="contacts">${contactLinks(b.contacts)}</div>
     ${hasGeo ? `<button class="showmap" data-id="${esc(b.id)}">Показати на карті</button>` : ''}
-    <div class="src">Джерело: ${(b.sources || []).map(s => s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.channel)}</a>` : esc(s.channel)).join(', ') || '—'}</div>
+    <div class="src">Джерело: ${sourcesHtml(b.sources)}</div>
   </article>`;
 }
 
