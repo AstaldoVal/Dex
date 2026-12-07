@@ -36,6 +36,10 @@
   .src a { color:var(--muted); }
   .showmap { font-size:13px; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-align:left; }
   #map { height:calc(100vh - 150px); border-radius:10px; border:1px solid var(--line); display:none; }
+  .citypin { background:#fff; border:2px solid var(--accent); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.25); transform:translate(-50%,-50%); display:inline-block; }
+  .citypin b { color:var(--accent); }
+  .citypop h4 { margin:0 0 6px; font-size:14px; } .citypop ul { margin:0 0 8px; padding-left:16px; max-height:220px; overflow:auto; font-size:13px; }
+  .citypop button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
   .empty { color:var(--muted); padding:40px; text-align:center; }
   body.mapmode #list { display:none; } body.mapmode #map { display:block; }
 </style>
@@ -62,7 +66,10 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-let all = [], map, cluster, markers = new Map();
+let all = [], map, cluster, cityLayer, markers = new Map();
+const hasCoords = b => b.coordinates && b.coordinates.lat != null;
+// Exact pin only when the point comes from a street address; city-centroid points are grouped per city.
+const isPrecise = b => hasCoords(b) && (b.coordinates_precision ? b.coordinates_precision === 'address' : !!b.address);
 
 function contactLinks(c = {}) {
   const out = [];
@@ -75,7 +82,7 @@ function contactLinks(c = {}) {
 }
 
 function card(b) {
-  const hasGeo = b.coordinates && b.coordinates.lat != null;
+  const hasGeo = isPrecise(b);
   return `<article class="card">
     <h3>${esc(b.name)}</h3>
     <div class="tags">${(b.category ? [b.category] : []).concat(b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${b.city ? `<span class="tag city">${esc(b.city)}</span>` : ''}</div>
@@ -96,15 +103,25 @@ function filtered() {
 function render() {
   const items = filtered();
   $('#list').innerHTML = items.length ? items.map(card).join('') : '<div class="empty">Нічого не знайдено</div>';
-  const geo = items.filter(b => b.coordinates && b.coordinates.lat != null);
-  $('#meta').textContent = `Знайдено: ${items.length} з ${all.length} · на карті: ${geo.length}`;
+  const exact = items.filter(isPrecise);
+  const cityOnly = items.filter(b => hasCoords(b) && !isPrecise(b));
+  $('#meta').textContent = `Знайдено: ${items.length} з ${all.length} · на карті: ${exact.length} з точною адресою, ${cityOnly.length} лише з містом`;
   if (map) {
-    cluster.clearLayers(); markers.clear();
-    geo.forEach(b => {
+    cluster.clearLayers(); cityLayer.clearLayers(); markers.clear();
+    exact.forEach(b => {
       const m = L.marker([b.coordinates.lat, b.coordinates.lng]).bindPopup(card(b), { maxWidth: 320 });
       markers.set(b.id, m); cluster.addLayer(m);
     });
-    if (geo.length) map.fitBounds(cluster.getBounds(), { padding: [30, 30], maxZoom: 14 });
+    const byCity = new Map();
+    cityOnly.forEach(b => { const k = b.city || '?'; if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(b); });
+    byCity.forEach((list, city) => {
+      const icon = L.divIcon({ className: '', html: `<span class="citypin">${esc(city)} · <b>${list.length}</b></span>`, iconSize: null });
+      const pop = `<div class="citypop"><h4>${esc(city)}: ${list.length} без точної адреси</h4><ul>${list.map(b => `<li>${esc(b.name)} <span style="color:#6b6b70">· ${esc(b.category || '')}</span></li>`).join('')}</ul><button data-city="${esc(city)}" class="citylist">Показати списком</button></div>`;
+      cityLayer.addLayer(L.marker([list[0].coordinates.lat, list[0].coordinates.lng], { icon, count: list.length }).bindPopup(pop, { maxWidth: 320 }));
+    });
+    const bounds = L.latLngBounds([]);
+    exact.concat(cityOnly).forEach(b => bounds.extend([b.coordinates.lat, b.coordinates.lng]));
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
   }
 }
 
@@ -113,6 +130,10 @@ function initMap() {
   map = L.map('map').setView([39.6, -8.2], 7);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
   cluster = L.markerClusterGroup(); map.addLayer(cluster);
+  // City-only businesses: one pill per city; nearby cities merge into a pill with the summed count.
+  cityLayer = L.markerClusterGroup({ maxClusterRadius: 40, showCoverageOnHover: false,
+    iconCreateFunction: c => L.divIcon({ className: '', iconSize: null,
+      html: `<span class="citypin">${c.getChildCount()} міст · <b>${c.getAllChildMarkers().reduce((n, m) => n + m.options.count, 0)}</b></span>` }) }).addTo(map);
 }
 
 function setMode(mode) {
@@ -136,6 +157,9 @@ fetch('data/businesses.json').then(r => r.json()).then(data => {
   $('#btnList').onclick = () => setMode('list');
   $('#btnMap').onclick = () => setMode('map');
   document.addEventListener('click', e => {
+    if (e.target.classList && e.target.classList.contains('citylist')) {
+      const sel = $('#city'); sel.value = e.target.dataset.city; setMode('list'); render(); return;
+    }
     const id = e.target.dataset && e.target.dataset.id;
     if (!id || !e.target.classList.contains('showmap')) return;
     setMode('map'); const m = markers.get(id);
