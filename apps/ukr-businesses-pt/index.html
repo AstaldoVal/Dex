@@ -38,8 +38,23 @@
   #map { height:calc(100vh - 150px); border-radius:10px; border:1px solid var(--line); display:none; }
   .citypin { background:#fff; border:2px solid var(--accent); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.25); transform:translate(-50%,-50%); display:inline-block; }
   .citypin b { color:var(--accent); }
-  .citypop h4 { margin:0 0 6px; font-size:14px; } .citypop ul { margin:0 0 8px; padding-left:16px; max-height:220px; overflow:auto; font-size:13px; }
+  .citypop h4 { margin:0 0 6px; font-size:14px; } .citypop ul { padding-left:16px; font-size:13px; }
   .citypop button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:thin; }
+  .chip { flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 10px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
+  .chip .dot { width:10px; height:10px; border-radius:50%; }
+  .chip .n { color:var(--muted); font-size:12px; }
+  .chip.active { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-weight:600; }
+  .chip.zero { opacity:.4; }
+  .catpin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .catpin span { transform:rotate(45deg); font-size:15px; line-height:1; }
+  .clusterpin { display:inline-block; transform:translate(-50%,-50%); background:#fff; border:2px solid var(--ink); border-radius:12px; padding:3px 8px 4px; min-width:34px; text-align:center; font-size:13px; box-shadow:0 1px 4px rgba(0,0,0,.3); }
+  .catbar { display:flex; height:5px; border-radius:3px; overflow:hidden; margin-top:3px; }
+  .citypop .grp { margin:8px 0 2px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .citypop .grp .dot { width:10px; height:10px; border-radius:50%; }
+  .citypop ul { margin:0 0 4px; }
+  .citypop .pick, .citypop .back { color:var(--accent); cursor:pointer; text-decoration:none; }
+  .citypop .scroll { max-height:260px; overflow:auto; margin-bottom:8px; }
   .empty { color:var(--muted); padding:40px; text-align:center; }
   body.mapmode #list { display:none; } body.mapmode #map { display:block; }
 </style>
@@ -49,10 +64,11 @@
   <h1><span class="flag"></span>Українські бізнеси в Португалії</h1>
   <div class="controls">
     <input id="q" type="search" placeholder="Пошук: назва, послуга, адреса, контакт…" autocomplete="off">
-    <select id="cat"><option value="">Усі категорії</option></select>
+    <select id="cat" hidden><option value="">Усі категорії</option></select>
     <select id="city"><option value="">Усі міста</option></select>
     <div class="toggle"><button id="btnList" class="active">Список</button><button id="btnMap">Карта</button></div>
   </div>
+  <div class="chips" id="chips"></div>
   <div class="meta" id="meta"></div>
   <div class="demo" id="demo" hidden>Зараз показані демо-записи. Реальні дані з Telegram з'являться після першого збору.</div>
 </header>
@@ -66,7 +82,15 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-let all = [], map, cluster, cityLayer, markers = new Map();
+const CATS = {
+  'Краса': ['💅', '#e64980'], 'Їжа': ['🍰', '#f76707'], 'Події': ['🎉', '#7048e8'], 'Освіта': ['📚', '#1c7ed6'],
+  'Діти': ['🧸', '#f59f00'], 'Медицина': ['🩺', '#e03131'], 'Фото і відео': ['📷', '#495057'], 'Ремонт і будівництво': ['🔨', '#8d5524'],
+  'Перевезення': ['🚚', '#0c8599'], 'Авто': ['🚗', '#364fc7'], 'IT і дизайн': ['💻', '#2b8a3e'], 'Бухгалтерія та документи': ['📄', '#5c940d'],
+  'Юристи': ['⚖️', '#862e9c'], 'Прибирання': ['🧹', '#15aabf'], 'Тварини': ['🐾', '#a0522d'], 'Нерухомість': ['🏠', '#c2255c'], 'Інше': ['✨', '#868e96'],
+};
+const cat = c => CATS[c] || CATS['Інше'];
+const ORDER = Object.keys(CATS);
+let all = [], map, cluster, cityLayer, markers = new Map(), cityOf = new Map();
 const hasCoords = b => b.coordinates && b.coordinates.lat != null;
 // Exact pin only when the point comes from a street address; city-centroid points are grouped per city.
 const isPrecise = b => hasCoords(b) && (b.coordinates_precision ? b.coordinates_precision === 'address' : !!b.address);
@@ -101,7 +125,7 @@ function card(b) {
   const hasGeo = isPrecise(b);
   return `<article class="card">
     <h3>${esc(b.name)}</h3>
-    <div class="tags">${(b.category ? [b.category] : []).concat(b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${b.city ? `<span class="tag city">${esc(b.city)}</span>` : ''}</div>
+    <div class="tags">${b.category ? `<span class="tag" style="background:${cat(b.category)[1]}1f;color:${cat(b.category)[1]};font-weight:600">${cat(b.category)[0]} ${esc(b.category)}</span>` : ''}${(b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${b.city ? `<span class="tag city">${esc(b.city)}</span>` : ''}</div>
     ${b.description ? `<p>${esc(b.description)}</p>` : ''}
     ${b.address ? `<p>📍 ${esc(b.address)}</p>` : ''}
     <div class="contacts">${contactLinks(b.contacts)}</div>
@@ -116,24 +140,41 @@ function filtered() {
     (!q || norm([b.name, b.category, b.city, b.address, b.description, (b.tags||[]).join(' '), Object.values(b.contacts||{}).join(' ')].join(' ')).includes(q)));
 }
 
+function renderChips() {
+  const q = norm($('#q').value.trim()), city = $('#city').value, cur = $('#cat').value;
+  const base = all.filter(b => (!city || b.city === city) && (!q || norm([b.name, b.category, b.city, b.address, b.description, (b.tags||[]).join(' '), Object.values(b.contacts||{}).join(' ')].join(' ')).includes(q)));
+  const n = c => base.filter(b => b.category === c).length;
+  const cats = ORDER.filter(c => all.some(b => b.category === c));
+  $('#chips').innerHTML = `<button class="chip${cur ? '' : ' active'}" data-cat="">Усі <span class="n">${base.length}</span></button>` +
+    cats.map(c => `<button class="chip${cur === c ? ' active' : ''}${n(c) ? '' : ' zero'}" data-cat="${esc(c)}"><span class="dot" style="background:${cat(c)[1]}"></span>${cat(c)[0]} ${esc(c)} <span class="n">${n(c)}</span></button>`).join('');
+}
+
 function render() {
   const items = filtered();
   $('#list').innerHTML = items.length ? items.map(card).join('') : '<div class="empty">Нічого не знайдено</div>';
+  renderChips();
   const exact = items.filter(isPrecise);
   const cityOnly = items.filter(b => hasCoords(b) && !isPrecise(b));
   $('#meta').textContent = `Знайдено: ${items.length} з ${all.length} · на карті: ${exact.length} з точною адресою, ${cityOnly.length} лише з містом`;
   if (map) {
-    cluster.clearLayers(); cityLayer.clearLayers(); markers.clear();
+    cluster.clearLayers(); cityLayer.clearLayers(); markers.clear(); cityOf.clear();
     exact.forEach(b => {
-      const m = L.marker([b.coordinates.lat, b.coordinates.lng]).bindPopup(card(b), { maxWidth: 320 });
+      const [ic, col] = cat(b.category);
+      const m = L.marker([b.coordinates.lat, b.coordinates.lng], { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28],
+        html: `<div class="catpin" style="background:${col}"><span>${ic}</span></div>` }), cat: CATS[b.category] ? b.category : 'Інше' }).bindPopup(card(b), { maxWidth: 320 });
       markers.set(b.id, m); cluster.addLayer(m);
     });
     const byCity = new Map();
     cityOnly.forEach(b => { const k = b.city || '?'; if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(b); });
     byCity.forEach((list, city) => {
-      const icon = L.divIcon({ className: '', html: `<span class="citypin">${esc(city)} · <b>${list.length}</b></span>`, iconSize: null });
-      const pop = `<div class="citypop"><h4>${esc(city)}: ${list.length} без точної адреси</h4><ul>${list.map(b => `<li>${esc(b.name)} <span style="color:#6b6b70">· ${esc(b.category || '')}</span></li>`).join('')}</ul><button data-city="${esc(city)}" class="citylist">Показати списком</button></div>`;
-      cityLayer.addLayer(L.marker([list[0].coordinates.lat, list[0].coordinates.lng], { icon, count: list.length }).bindPopup(pop, { maxWidth: 320 }));
+      const groups = ORDER.map(c => [c, list.filter(b => (CATS[b.category] ? b.category : 'Інше') === c)]).filter(g => g[1].length);
+      const bar = groups.map(([c, l]) => `<i style="flex:${l.length};background:${cat(c)[1]}"></i>`).join('');
+      const icon = L.divIcon({ className: '', iconSize: null, html: `<span class="citypin">${esc(city)} · <b>${list.length}</b><span class="catbar">${bar}</span></span>` });
+      const pop = `<div class="citypop"><h4>${esc(city)}: ${list.length} без точної адреси</h4><div class="scroll">${groups.map(([c, l]) =>
+        `<div class="grp"><span class="dot" style="background:${cat(c)[1]}"></span>${cat(c)[0]} ${esc(c)} (${l.length})</div><ul>${l.map(b => `<li><a class="pick" data-id="${esc(b.id)}">${esc(b.name)}</a></li>`).join('')}</ul>`).join('')}</div><button data-city="${esc(city)}" class="citylist">Показати списком</button></div>`;
+      const cm = L.marker([list[0].coordinates.lat, list[0].coordinates.lng], { icon, count: list.length, pop }).bindPopup(pop, { maxWidth: 340 });
+      list.forEach(b => cityOf.set(b.id, cm));
+      cityLayer.addLayer(cm);
     });
     const bounds = L.latLngBounds([]);
     exact.concat(cityOnly).forEach(b => bounds.extend([b.coordinates.lat, b.coordinates.lng]));
@@ -145,7 +186,12 @@ function initMap() {
   if (map) return;
   map = L.map('map').setView([39.6, -8.2], 7);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
-  cluster = L.markerClusterGroup(); map.addLayer(cluster);
+  // Exact-pin clusters: count plus a bar showing the category mix inside.
+  cluster = L.markerClusterGroup({ showCoverageOnHover: false, iconCreateFunction: c => {
+    const cnt = {}; c.getAllChildMarkers().forEach(m => { cnt[m.options.cat] = (cnt[m.options.cat] || 0) + 1; });
+    const bar = ORDER.filter(k => cnt[k]).map(k => `<i style="flex:${cnt[k]};background:${cat(k)[1]}"></i>`).join('');
+    return L.divIcon({ className: '', iconSize: null, html: `<span class="clusterpin"><b>${c.getChildCount()}</b><span class="catbar">${bar}</span></span>` });
+  } }); map.addLayer(cluster);
   // City-only businesses: one pill per city; nearby cities merge into a pill with the summed count.
   cityLayer = L.markerClusterGroup({ maxClusterRadius: 40, showCoverageOnHover: false,
     iconCreateFunction: c => L.divIcon({ className: '', iconSize: null,
@@ -173,6 +219,15 @@ fetch('data/businesses.json').then(r => r.json()).then(data => {
   $('#btnList').onclick = () => setMode('list');
   $('#btnMap').onclick = () => setMode('map');
   document.addEventListener('click', e => {
+    const chip = e.target.closest && e.target.closest('.chip');
+    if (chip) { $('#cat').value = chip.dataset.cat; render(); return; }
+    if (e.target.classList && e.target.classList.contains('pick')) {
+      const b = all.find(x => x.id === e.target.dataset.id), cm = cityOf.get(b.id);
+      if (cm) cm.setPopupContent(`<a data-back="1" style="color:#0057b7;cursor:pointer;font-size:13px;display:block;margin-bottom:6px">← до списку міста</a>` + card(b)); return;
+    }
+    if (e.target.dataset && e.target.dataset.back) {
+      for (const cm of new Set(cityOf.values())) if (cm.isPopupOpen()) cm.setPopupContent(cm.options.pop); return;
+    }
     if (e.target.classList && e.target.classList.contains('citylist')) {
       const sel = $('#city'); sel.value = e.target.dataset.city; setMode('list'); render(); return;
     }
