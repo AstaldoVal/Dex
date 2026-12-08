@@ -1,6 +1,8 @@
-"""Build the public subset data/businesses.json from out_private/businesses.json.
+"""Build data/businesses.json (the file the site serves) from out_private/businesses.json.
 
-A card is published only if the business has a public presence: a website, an Instagram
+Default (decision 2026-12-08): publish every card. data/ is gitignored and deployed only from the Mac,
+so the business list never lands in the public GitHub repo.
+PUBLIC_ONLY=1 restores the old rule: a card is published only if the business has a public presence: a website, an Instagram
 account, or a Telegram handle that resolves to a public channel, group or bot.
 Personal Telegram accounts do not count. Handles are resolved read-only through the
 Telethon session (see tg_fetch.client); results are cached in scraper/out/tg_resolve.json.
@@ -114,13 +116,14 @@ def main():
         w = b["contacts"].get("website")
         if w and domain(w) in GENERIC_DOMAINS:
             del b["contacts"]["website"]
-    need = sorted({h.lower() for b in priv if not b["contacts"].get("website") and not b["contacts"].get("instagram")
+    all_cards = not os.getenv("PUBLIC_ONLY")
+    need = [] if all_cards else sorted({h.lower() for b in priv if not b["contacts"].get("website") and not b["contacts"].get("instagram")
                    for h in b.get("_telegram_all", [])})
     kinds = asyncio.run(resolve_all(need))
     public, unresolved = [], 0
     for b in priv:
         tg_public = [h for h in b.get("_telegram_all", []) if kinds.get(h.lower()) in ("channel", "group", "bot")]
-        if not (b["contacts"].get("website") or b["contacts"].get("instagram") or tg_public):
+        if not all_cards and not (b["contacts"].get("website") or b["contacts"].get("instagram") or tg_public):
             if any(h.lower() not in kinds for h in b.get("_telegram_all", [])):
                 unresolved += 1
             continue

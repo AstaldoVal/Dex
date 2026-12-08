@@ -7,3 +7,4 @@ scraper/.tg/
 .env
 *.session
 *.session-journal
+data/
