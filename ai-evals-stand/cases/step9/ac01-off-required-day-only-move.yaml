@@ -1,12 +1,12 @@
 id: ab-step9-ac01-off-required-day-only-move
-title: "Единственный move на Charge уводит смену с required day (4 из 4 -> 3 из 4)"
+title: "The only move to Charge takes a shift off a required day (4 of 4 -> 3 of 4)"
 step: 9
 source: {ticket: FLX-10739, ac: AC1, story_row: 3}
 business_description: >
-  У Анны правило Day of Week: 4 смены по Mon/Fri за schedule period, у неё ровно 4.
-  Charge в четверг 21.01 пустой. Единственный способ его закрыть: перевести Анну с RN
-  в понедельник 18.01 (пятница 22.01 залочена). Ожидаем move, Charge закрыт, у Анны
-  3 из 4, это обычное нарушение Day of Week.
+  Ana has a Day of Week rule: 4 shifts on Mon/Fri per schedule period, and she has exactly 4.
+  Charge on Thursday 21 Jan is open. The only way to fill it is to move Ana off RN
+  on Monday 18 Jan (Friday 22 Jan is locked). Expected: a move, Charge is filled, Ana has
+  3 of 4, which is a regular Day of Week violation.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

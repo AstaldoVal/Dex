@@ -28,16 +28,16 @@ async def lifespan(_app):
 app = FastAPI(title="AI Evals stand", lifespan=lifespan)
 tpl = Jinja2Templates(directory=str(ROOT / "templates"))
 
-STATUS_RU = {"draft": "черновик", "in_review": "на ревью", "changes_requested": "нужны правки",
-             "approved": "approved", "retired": "выведен"}
+STATUS_RU = {"draft": "draft", "in_review": "in review", "changes_requested": "changes requested",
+             "approved": "approved", "retired": "retired"}
 AC_MAP = {  # FLX-10739 acceptance criteria for the coverage screen
-    "AC1": "Единственный move уводит с required day", "AC2": "Кейс Katie: 3 Charge закрыты",
-    "AC3": "5 из 4: move без нарушения", "AC4": "Чистый кандидат важнее", "AC5": "Меньший shortfall",
-    "AC6": "Hard rule блокирует", "AC7": "Hard rules не нарушаются никогда", "AC8": "Row 3 виден как DOW violation",
-    "AC9": "Try another", "AC10": "Регрессия: без нарушений как сегодня", "AC11": "Шаг 10 не трогает specialty",
-    "AC12": "Ниже нормы DOW можно, выше нельзя",
+    "AC1": "The only move takes a shift off a required day", "AC2": "Katie's case: all 3 Charge shifts filled",
+    "AC3": "5 of 4: move without a violation", "AC4": "A clean candidate wins", "AC5": "Smallest shortfall",
+    "AC6": "A hard rule blocks the move", "AC7": "Hard rules are never broken", "AC8": "A row 3 move shows as a DOW violation",
+    "AC9": "Try another", "AC10": "Regression: same as today when nothing breaks", "AC11": "Step 10 does not change specialty",
+    "AC12": "Below the DOW norm is OK, above is not",
 }
-INVARIANT_AC = {"AC7": "глобальный инвариант оракула", "AC11": "хук инварианта (шаг 10 вне стенда)"}
+INVARIANT_AC = {"AC7": "global oracle invariant", "AC11": "invariant hook (step 10 is outside the stand)"}
 
 
 def user_of(req: Request) -> str:
@@ -74,7 +74,7 @@ def grid(fixture: dict, highlight: dict | None = None):
             cells.append({"items": items, "off": d in st["time_off"], "req": weekday(d) in req_days})
         note = ""
         if rule:
-            note = f"DOW: {rule['required_count']} по {'/'.join(x.capitalize() for x in rule['days'])}"
+            note = f"DOW: {rule['required_count']} on {'/'.join(x.capitalize() for x in rule['days'])}"
         rows.append({"name": st["name"], "note": note, "cells": cells})
     open_row = []
     for d in days:
@@ -124,7 +124,7 @@ def save_draft(req: Request, case_yaml: str = Form(...), origin: str = Form("ai_
     case["status"], case["approved_by"] = "draft", None
     case.setdefault("author", user_of(req))
     c = store.conn()
-    store.save(c, case, by=user_of(req), note="Черновик сохранён", origin=origin)
+    store.save(c, case, by=user_of(req), note="Draft saved", origin=origin)
     c.commit()
     return RedirectResponse(f"/case/{case['id']}", status_code=303)
 
@@ -146,10 +146,10 @@ def edit_case(req: Request, case_id: str, case_yaml: str = Form(...)):
     c = store.conn()
     meta, old = store.get(c, case_id)
     if user_of(req) != old["author"] or old["status"] not in ("draft", "changes_requested"):
-        return RedirectResponse(f"/case/{case_id}?msg=Править может только автор черновика", status_code=303)
+        return RedirectResponse(f"/case/{case_id}?msg=Only the draft author can edit it", status_code=303)
     case = yaml.safe_load(case_yaml)
     case["id"], case["status"], case["author"], case["approved_by"] = case_id, old["status"], old["author"], None
-    store.save(c, case, by=user_of(req), note="Правка автора")
+    store.save(c, case, by=user_of(req), note="Author edit")
     c.commit()
     return RedirectResponse(f"/case/{case_id}", status_code=303)
 
@@ -206,11 +206,11 @@ def coverage(req: Request):
 
 
 COLUMNS = [
-    ("draft", "Черновик", "Автор (бизнес) пишет текст, AI делает структуру"),
-    ("in_review", "На ревью", "BA/QA сверяет фикстуру и expected с AC"),
-    ("changes_requested", "Нужны правки", "Автор отвечает на вопросы ревьюера"),
-    ("approved", "Approved", "Входит в прогон каждого билда"),
-    ("retired", "Выведен", "Правило изменилось, кейс не гоняется"),
+    ("draft", "Draft", "Author (business) writes text, AI builds the structure"),
+    ("in_review", "In review", "BA/QA checks fixture and expected against the AC"),
+    ("changes_requested", "Changes requested", "Author answers the reviewer's questions"),
+    ("approved", "Approved", "Runs on every build"),
+    ("retired", "Retired", "The rule changed, the case no longer runs"),
 ]
 MOVE_ACTION = {"in_review": "submit", "approved": "approve", "changes_requested": "request_changes", "retired": "retire"}
 
@@ -234,7 +234,7 @@ async def api_move(req: Request):
     body = await req.json()
     action = MOVE_ACTION.get(body.get("to"))
     if not action:
-        return JSONResponse({"ok": False, "error": "В эту колонку карточку не перенести."})
+        return JSONResponse({"ok": False, "error": "A card cannot be moved to this column."})
     err = store.transition(store.conn(), body["id"], user_of(req), action, body.get("text", ""))
     return JSONResponse({"ok": err is None, "error": err})
 
@@ -269,7 +269,7 @@ def transform_to_draft(req: Request, ex_id: str):
     case.update(id=case["id"] + "-from-" + ex_id.split("-")[0], status="draft", approved_by=None,
                 author=user_of(req), business_description=" ".join(e["raw"].split()))
     c = store.conn()
-    store.save(c, case, by=user_of(req), note=f"Черновик из источника: {e['source']}", origin="ai_draft")
+    store.save(c, case, by=user_of(req), note=f"Draft from source: {e['source']}", origin="ai_draft")
     c.commit()
     return RedirectResponse("/board", status_code=303)
 

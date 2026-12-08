@@ -1,11 +1,11 @@
 id: ab-step9-ac05-smallest-shortfall
-title: "Оба move ломают Day of Week: выбираем меньший shortfall (A 3/4, а не B 2/4)"
+title: "Both moves break Day of Week: pick the smaller shortfall (A 3/4, not B 2/4)"
 step: 9
 source: {ticket: FLX-10739, ac: AC5, story_row: 3}
 business_description: >
-  У Staff A 4 из 4 по Mon/Fri, у Staff B уже 3 из 4 (не хватает одной). Оба могут уйти
-  с RN в понедельник 18-го на Charge 21-го, оба move уводят с required day. После move
-  у A было бы 3 из 4 (shortfall 1), у B 2 из 4 (shortfall 2). Ожидаем A.
+  Staff A has 4 of 4 on Mon/Fri, Staff B already has 3 of 4 (one short). Both can move
+  from RN on Monday the 18th to Charge on the 21st, and both moves take a shift off a required day. After the move
+  A would have 3 of 4 (shortfall 1), B would have 2 of 4 (shortfall 2). Expected: A.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

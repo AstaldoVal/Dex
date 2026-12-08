@@ -1,12 +1,12 @@
 id: ab-step9-ac03-five-of-four-no-violation
-title: "5 из 4: move с required day без нарушения (row 2) важнее row 3"
+title: "5 of 4: a move off a required day with no violation (row 2) beats row 3"
 step: 9
 source: {ticket: FLX-10739, ac: AC3, story_row: 2}
 business_description: >
-  У Chen правило 4 смены по Mon/Wed/Fri, а у неё 5. Move с понедельника 18-го на Charge
-  21-го оставляет 4 из 4, это не нарушение. Сегодня шаг 9 его пропускает. У Dana тоже
-  есть такой move, но у неё 4 из 4 по Mon/Fri, и move дал бы нарушение (row 3).
-  Ожидаем Chen, нарушения нет.
+  Chen has a rule of 4 shifts on Mon/Wed/Fri, and she has 5. A move from Monday the 18th to Charge
+  on the 21st leaves 4 of 4, which is not a violation. Today step 9 skips it. Dana also
+  has such a move, but she has 4 of 4 on Mon/Fri, so the move would be a violation (row 3).
+  Expected: Chen, no violation.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

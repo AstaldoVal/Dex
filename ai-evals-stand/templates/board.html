@@ -16,29 +16,29 @@
 .flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin-bottom:14px}.flow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 </style>
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h1>Канбан evals · Auto Balance шаг 9</h1>
-<div><a class="btn" href="/new">+ Новый кейс</a> <a class="btn sec" href="/transform">Из текста в структуру</a>
-<form method="post" action="/reset" style="display:inline"><button class="sec" title="Вернуть исходное состояние демо">Reset demo</button></form></div></div>
-<div class="flow"><span>Текст бизнеса</span>→<span>AI: черновик + вопросы</span>→<span>Ревью BA/QA</span>→<span>Approve (не автор)</span>→<span>Оракул на каждом билде</span>
-<em class="mut" style="margin-left:auto;font-style:normal">Перетащите карточку. Правила проверяет сервер, роль меняется вверху справа.</em></div>
+<h1>Evals board · Auto Balance step 9</h1>
+<div><a class="btn" href="/new">+ New case</a> <a class="btn sec" href="/transform">Text to structure</a>
+<form method="post" action="/reset" style="display:inline"><button class="sec" title="Restore the initial demo state">Reset demo</button></form></div></div>
+<div class="flow"><span>Business text</span>→<span>AI: draft + questions</span>→<span>BA/QA review</span>→<span>Approve (not the author)</span>→<span>Oracle on every build</span>
+<em class="mut" style="margin-left:auto;font-style:normal">Drag a card. The server enforces the rules; switch roles at the top right.</em></div>
 <div class="board">
 {% for key, title, who in columns %}{% set col = cards|selectattr('status','equalto',key)|list %}
 <div class="colk" data-col="{{key}}"><h2>{{title}} <span class="badge">{{col|length}}</span></h2><div class="who">{{who}}</div>
 {% for c in col %}<div class="kc" draggable="true" data-id="{{c.id}}">
 <a href="/case/{{c.id}}">{{c.title}}</a>
-<div class="meta">{% if c.origin in ('ai_draft','ai_suggestion') %}<span class="tag ai">AI-черновик</span>{% else %}<span class="tag">из тикета</span>{% endif %}<span class="tag">{{c.ac}}</span>
+<div class="meta">{% if c.origin in ('ai_draft','ai_suggestion') %}<span class="tag ai">AI draft</span>{% else %}<span class="tag">from ticket</span>{% endif %}<span class="tag">{{c.ac}}</span>
 {% if c.id in last_res %}<span class="tag {{'pass' if last_res[c.id] else 'fail'}}">{{last.build}} {{'PASS' if last_res[c.id] else 'FAIL'}}</span>{% endif %}</div>
-<div class="meta">автор {{c.author}}{% if c.approved_by %} · ✓ {{c.approved_by}}{% endif %} · v{{c.version}}{% if c.n_comments %} · 💬 {{c.n_comments}}{% endif %}</div>
+<div class="meta">author {{c.author}}{% if c.approved_by %} · ✓ {{c.approved_by}}{% endif %} · v{{c.version}}{% if c.n_comments %} · 💬 {{c.n_comments}}{% endif %}</div>
 </div>{% endfor %}</div>{% endfor %}
 </div>
-<div id="modal"><div class="card"><h2>Что поправить?</h2><p class="mut">Request changes требует комментария для автора.</p>
-<textarea class="biz" id="mtext" rows="4"></textarea><div style="margin-top:8px"><button id="mok">Отправить</button> <button class="sec" id="mcancel">Отмена</button></div></div></div>
+<div id="modal"><div class="card"><h2>What needs changing?</h2><p class="mut">Request changes needs a comment for the author.</p>
+<textarea class="biz" id="mtext" rows="4"></textarea><div style="margin-top:8px"><button id="mok">Send</button> <button class="sec" id="mcancel">Cancel</button></div></div></div>
 <div id="toast"></div>
 <script>
 let dragId=null;
 const toast=(t,ok)=>{const e=document.getElementById('toast');e.textContent=t;e.className=ok?'ok':'err';e.style.display='block';setTimeout(()=>e.style.display='none',4500)};
 async function move(id,to,text){const r=await fetch('/api/move',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,to,text})});
- const j=await r.json(); if(j.ok){sessionStorage.setItem('toast','Карточка перенесена');location.reload()} else toast('⛔ '+j.error,false)}
+ const j=await r.json(); if(j.ok){sessionStorage.setItem('toast','Card moved');location.reload()} else toast('⛔ '+j.error,false)}
 document.querySelectorAll('.kc').forEach(k=>k.addEventListener('dragstart',e=>{dragId=k.dataset.id}));
 document.querySelectorAll('.colk').forEach(col=>{
  col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});

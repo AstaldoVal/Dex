@@ -13,8 +13,8 @@ from .fixture import (apply_move, clone, dow_count, index, max_consecutive_days,
                       to_date, week_index, weekday)
 
 BUILDS = {
-    "26.16": {"label": "26.16 (фикс FLX-10739)", "check_dow_above": True},
-    "26.15": {"label": "26.15 (баг FLX-10739: DOW выше нормы)", "check_dow_above": False},
+    "26.16": {"label": "26.16 (FLX-10739 fix)", "check_dow_above": True},
+    "26.15": {"label": "26.15 (FLX-10739 bug: DOW above the norm)", "check_dow_above": False},
 }
 
 

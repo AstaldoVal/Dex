@@ -1,12 +1,12 @@
 id: ab-step9-ac06-hard-rule-blocks
-title: "Каждый move ломает hard rule: no move, Charge остаётся пустым"
+title: "Every move breaks a hard rule: no move, Charge stays open"
 step: 9
 source: {ticket: FLX-10739, ac: AC6, story_row: 4}
 business_description: >
-  Charge 21-го могут закрыть только двое, и оба через hard rule. У Eve time off 21-го.
-  У Finn Consecutive Days On не больше 2, его смены 19-го и 20-го залочены, и move
-  с воскресенья 17-го на 21-е дал бы 3 дня подряд. Day of Week тут не важен.
-  Ожидаем no move, Charge остаётся пустым, как сегодня.
+  Only two nurses can fill Charge on the 21st, and both only by breaking a hard rule. Eve has time off on the 21st.
+  Finn has Consecutive Days On of at most 2, his shifts on the 19th and 20th are locked, and a move
+  from Sunday the 17th to the 21st would give 3 days in a row. Day of Week does not matter here.
+  Expected: no move, Charge stays open, same as today.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

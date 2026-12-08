@@ -1,13 +1,13 @@
 id: ab-step9-ac12-never-above-dow
-title: "Ниже нормы Day of Week можно, выше нельзя: move НА required day сверх нормы отбрасывается"
+title: "Below the Day of Week norm is allowed, above is not: a move ONTO a required day above the norm is rejected"
 step: 9
 source: {ticket: FLX-10739, ac: AC12}
 business_description: >
-  У Nurse A правило 2 смены по Sat/Sun за schedule period, у неё уже 2 (16-го и 17-го).
-  Charge в субботу 23-го пустой. Move A с лишнего Charge в среду 20-го на субботу дал бы
-  ей 3 из 2, выше нормы, такой move не валиден и не показывается. Nurse C тоже стоит
-  на лишнем Charge 20-го, но у неё time off 23-го. Остаётся Nurse B с RN во вторник 19-го.
-  Ожидаем B. Баг, который нашла Katie: шаг предлагает A.
+  Nurse A has a rule of 2 shifts on Sat/Sun per schedule period, and she already has 2 (the 16th and 17th).
+  Charge on Saturday the 23rd is open. Moving A from the extra Charge on Wednesday the 20th to Saturday would give
+  her 3 of 2, above the norm, so this move is invalid and is not shown. Nurse C is also
+  on the extra Charge on the 20th, but she has time off on the 23rd. That leaves Nurse B from RN on Tuesday the 19th.
+  Expected: B. The bug Katie found: the step suggests A.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

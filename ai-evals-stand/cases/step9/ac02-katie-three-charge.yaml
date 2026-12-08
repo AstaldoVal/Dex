@@ -1,12 +1,12 @@
 id: ab-step9-ac02-katie-three-charge
-title: "Кейс Katie: все 3 Charge закрыты до шага 10, Nurse K 18 -> 21"
+title: "Katie's case: all 3 Charge shifts filled before step 10, Nurse K 18 -> 21"
 step: 9
 source: {ticket: FLX-10739, ac: AC2, story_row: 3}
 business_description: >
-  Кейс Katie. Открыты 3 Charge: 19, 20 и 21 января. Maria закрывает 19-е, Omar 20-е,
-  обе без нарушений. 21-е может закрыть только Nurse K: у неё 4 из 4 по Mon/Fri,
-  её смена 18-го (понедельник) переезжает на Charge 21-го. Сегодня шаг 9 этот move
-  не делает и Charge остаётся пустым. Ожидаем все 3 Charge закрыты, у Nurse K 3 из 4.
+  Katie's case. 3 Charge shifts are open: 19, 20 and 21 January. Maria fills the 19th, Omar the 20th,
+  both with no violations. Only Nurse K can fill the 21st: she has 4 of 4 on Mon/Fri,
+  and her shift on the 18th (Monday) moves to Charge on the 21st. Today step 9 does not make
+  this move and Charge stays open. Expected: all 3 Charge shifts filled, Nurse K has 3 of 4.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

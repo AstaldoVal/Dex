@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>AI Evals · workforce.ai</title>
+<html lang="en"><head><meta charset="utf-8"><title>AI Evals · workforce.ai</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e5e7eb;--acc:#2f5bea;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
@@ -30,9 +30,9 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 details summary{cursor:pointer}
 </style></head><body>
 <header><b>AI Evals · workforce.ai</b>
-<a href="/board">Канбан</a><a href="/transform">Из текста в структуру</a><a href="/new">Новый кейс</a><a href="/list">Список</a><a href="/run">Прогон</a><a href="/coverage">Покрытие</a>
+<a href="/board">Board</a><a href="/transform">Text to structure</a><a href="/new">New case</a><a href="/list">List</a><a href="/run">Run</a><a href="/coverage">Coverage</a>
 <span class="sp"></span>
-<span class="pill">AI: {{ 'Claude API' if ai_mode=='online' else 'офлайн (записанный ответ)' }}</span>
+<span class="pill">AI: {{ 'Claude API' if ai_mode=='online' else 'offline (recorded answer)' }}</span>
 <span class="users">{% for u,v in users.items() %}<a class="{{'on' if u==user}}" href="/user/{{u}}?back={{ request.url.path }}">{{ v.label }}</a>{% endfor %}</span>
 </header>
 <main>{% block body %}{% endblock %}</main></body></html>

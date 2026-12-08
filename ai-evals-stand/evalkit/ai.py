@@ -116,6 +116,6 @@ def structurize(text: str, author: str):
             return _online(text, author)
         except Exception as e:
             out = _offline(text, author)
-            out["questions"].insert(0, f"(Claude API недоступен: {type(e).__name__}. Показан записанный ответ.)")
+            out["questions"].insert(0, f"(Claude API unavailable: {type(e).__name__}. Showing the recorded answer.)")
             return out
     return _offline(text, author)

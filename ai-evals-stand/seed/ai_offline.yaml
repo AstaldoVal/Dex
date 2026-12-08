@@ -117,11 +117,11 @@ questions:
 - All shifts are assumed to be 12 hours, in the schedule period 10 to 23 Jan 2027, week starting Sunday.
 - AC12 does not say what happens if the only candidate goes above the norm. See suggested case 2, it needs Katie's decision.
 suggestions:
-- title: 'Граница AC12: норма 3, у Nurse A 2, move на субботу даёт ровно 3, разрешён'
-  rationale: 'Граничное значение: ровно норма после move.'
+- title: 'AC12 boundary: norm is 3, Nurse A has 2, the move onto Saturday gives exactly 3, allowed'
+  rationale: 'Boundary value: exactly the norm after the move.'
   case:
     id: ab-step9-ac12-norm3-move-allowed
-    title: 'Граница AC12: норма 3, у Nurse A 2, move на субботу даёт ровно 3, разрешён'
+    title: 'AC12 boundary: norm is 3, Nurse A has 2, the move onto Saturday gives exactly 3, allowed'
     step: 9
     source:
       ticket: FLX-10739
@@ -227,11 +227,11 @@ suggestions:
       - type: no_hard_rule_violation
       - type: deterministic_rerun
         runs: 3
-- title: 'Граница AC12: единственный кандидат уходит выше нормы, Charge остаётся открытым'
-  rationale: Открытый вопрос к Katie из FLX-10739.
+- title: 'AC12 boundary: the only candidate goes above the norm, Charge stays open'
+  rationale: Open question for Katie from FLX-10739.
   case:
     id: ab-step9-ac12-only-above-move-stays-open
-    title: 'Граница AC12: единственный кандидат уходит выше нормы, Charge остаётся открытым'
+    title: 'AC12 boundary: the only candidate goes above the norm, Charge stays open'
     step: 9
     source:
       ticket: FLX-10739

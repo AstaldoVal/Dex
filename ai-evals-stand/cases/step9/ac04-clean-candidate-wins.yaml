@@ -1,12 +1,12 @@
 id: ab-step9-ac04-clean-candidate-wins
-title: "Два кандидата: move без нарушений (B) важнее move с нарушением Day of Week (A)"
+title: "Two candidates: a move with no violations (B) beats a move with a Day of Week violation (A)"
 step: 9
 source: {ticket: FLX-10739, ac: AC4, story_row: 1}
 business_description: >
-  Charge 21-го могут закрыть двое. У Nurse A 4 из 4 по Mon/Fri, её move с понедельника 18-го
-  оставил бы 3 из 4. У Nurse B правила Day of Week нет, её move со среды 20-го ничего не
-  нарушает. Смена A 18-го даже overstaffed, но это не важно: row 1 всегда раньше row 3.
-  Ожидаем B, у A остаётся 4 из 4.
+  Two nurses can fill Charge on the 21st. Nurse A has 4 of 4 on Mon/Fri, and her move from Monday the 18th
+  would leave 3 of 4. Nurse B has no Day of Week rule, and her move from Wednesday the 20th breaks
+  nothing. A's shift on the 18th is even overstaffed, but that does not matter: row 1 always comes before row 3.
+  Expected: B, A keeps 4 of 4.
 status: draft
 author: Roman
 reviewers: [Katie Weigel, Alexey Mykhaliov]

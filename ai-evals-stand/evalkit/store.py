@@ -16,9 +16,9 @@ SCHEMA = json.loads((ROOT / "schema" / "eval_case.schema.json").read_text())
 SEED_CASES = ["ac01", "ac02", "ac03", "ac04", "ac05", "ac06"]
 
 USERS = {
-    "Katie Weigel": {"role": "author", "label": "Katie (бизнес, автор)"},
-    "Alexey Mykhaliov": {"role": "reviewer", "label": "Alexey (BA, ревьюер)"},
-    "Roman": {"role": "approver", "label": "Роман (продукт, аппрувер)"},
+    "Katie Weigel": {"role": "author", "label": "Katie (business, author)"},
+    "Alexey Mykhaliov": {"role": "reviewer", "label": "Alexey (BA, reviewer)"},
+    "Roman": {"role": "approver", "label": "Roman (product, approver)"},
 }
 
 
@@ -65,14 +65,14 @@ def reset():
         case = yaml.safe_load(p.read_text())
         case.update(status="approved", author="Roman", approved_by="Alexey Mykhaliov",
                     reviewers=["Alexey Mykhaliov", "Katie Weigel"])
-        save(c, case, by="Roman", note="Импорт из FLX-10739", origin="ticket")
+        save(c, case, by="Roman", note="Imported from FLX-10739", origin="ticket")
         c.execute("INSERT INTO comments VALUES(?,?,?,?,?)",
-                  (case["id"], "Alexey Mykhaliov", now(), "Фикстура и expected сверены с AC.", "approve"))
+                  (case["id"], "Alexey Mykhaliov", now(), "Fixture and expected checked against the AC.", "approve"))
     extra = yaml.safe_load((ROOT / "seed" / "ai_offline.yaml").read_text())["suggestions"][1]["case"]
     extra.update(status="changes_requested", author="Katie Weigel", approved_by=None)
-    save(c, extra, by="Katie Weigel", note="Предложение AI взято в черновики", origin="ai_suggestion")
+    save(c, extra, by="Katie Weigel", note="AI suggestion added to drafts", origin="ai_suggestion")
     c.execute("INSERT INTO comments VALUES(?,?,?,?,?)", (extra["id"], "Roman", now(),
-              "Expected зависит от решения бизнеса: оставлять Charge открытым или ставить выше нормы. Ждём ответ.",
+              "Expected depends on a business decision: leave Charge open or go above the norm. Waiting for an answer.",
               "request_changes"))
     c.commit()
 
@@ -107,41 +107,41 @@ def transition(c, case_id: str, user: str, action: str, text: str = ""):
     """Lifecycle rules live here, enforced server-side."""
     meta, case = get(c, case_id)
     if not case:
-        return "Кейс не найден (на облачном стенде состояние могло сброситься). Обновите страницу."
+        return "Case not found (the cloud stand may have reset its state). Refresh the page."
     role = USERS[user]["role"]
     st = case["status"]
     if action == "submit":
         if user != case["author"] or st not in ("draft", "changes_requested"):
-            return "Отправить на ревью может только автор черновика."
+            return "Only the draft's author can submit it for review."
         errs = validate(case)
         if errs:
-            return "Схема не проходит: " + "; ".join(errs[:3])
+            return "Schema validation failed: " + "; ".join(errs[:3])
         case["status"] = "in_review"
     elif action == "request_changes":
         if st != "in_review" or role == "author":
-            return "Запросить правки может ревьюер или аппрувер кейса на ревью."
+            return "Only a reviewer or approver can request changes on a case in review."
         if not text.strip():
-            return "Нужен комментарий: что поправить."
+            return "A comment is required: what needs changing."
         case["status"] = "changes_requested"
     elif action == "approve":
         if st != "in_review":
-            return "Аппрувить можно только кейс на ревью."
+            return "Only a case in review can be approved."
         if user == case["author"]:
-            return "Автор не может аппрувить свой кейс. Нужен второй человек."
+            return "The author cannot approve their own case. A second person is needed."
         if role == "author":
-            return "У бизнес-автора нет права аппрува."
+            return "Business authors cannot approve."
         from .oracle import evaluate
         try:
             evaluate(case, "26.16")
         except Exception as e:  # dry run: case must be executable
-            return f"Dry run упал, кейс не исполняется: {e}"
+            return f"Dry run failed, the case cannot be executed: {e}"
         case["status"], case["approved_by"] = "approved", user
     elif action == "retire":
         if role != "approver":
-            return "Вывести кейс из набора может только аппрувер."
+            return "Only the approver can retire a case."
         case["status"] = "retired"
     else:
-        return "Неизвестное действие."
+        return "Unknown action."
     save(c, case, by=user, note=action)
     comment(c, case_id, user, text, action)
     c.commit()

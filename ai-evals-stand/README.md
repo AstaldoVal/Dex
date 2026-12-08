@@ -1,44 +1,44 @@
-# AI Evals: демо-стенд (workforce.ai, Auto Balance шаг 9)
+# AI Evals: demo stand (workforce.ai, Auto Balance step 9)
 
-Структурированные evals: бизнес пишет кейс словами, AI делает черновик, человек ревьюит и аппрувит, вердикт выносит детерминированный оракул (код).
+Structured evals: the business describes a case in plain words, AI drafts it, a human reviews and approves it, and a deterministic oracle (code) gives the verdict.
 
-## Запуск на Mac
+## Running on a Mac
 
 ```
 cd ai-evals-stand
-./run.sh            # живой AI, если задан ANTHROPIC_API_KEY
-EVALS_AI_MODE=online ./run.sh  # живой AI через профиль ant auth login
-./run.sh --offline  # без сети: записанный ответ AI
-./run.sh --reset    # чистое состояние перед презентацией
+./run.sh            # live AI, if ANTHROPIC_API_KEY is set
+EVALS_AI_MODE=online ./run.sh  # live AI via the ant auth login profile
+./run.sh --offline  # no network: recorded AI response
+./run.sh --reset    # clean state before the presentation
 ```
 
-Нужен Python 3.11+. Скрипт создаёт .venv, ставит зависимости, гоняет тесты и открывает http://localhost:8000.
+Requires Python 3.11+. The script creates .venv, installs dependencies, runs the tests and opens http://localhost:8000.
 
-## Сценарий демо (8–10 минут)
+## Demo script (8 to 10 minutes)
 
-1. Библиотека: 6 approved кейсов FLX-10739 (AC1–AC6).
-2. Роль Katie → «Новый кейс» → «Вставить пример (AC12)» → «Структурировать с AI». Показать сетку расписания, вопросы AI (защищённая смена 17-го), два предложенных граничных кейса.
-3. «Сохранить черновик» → «Отправить на ревью» → «Approve» от Katie: стенд блокирует (автор не аппрувит свой кейс).
-4. Роль Alexey → Approve.
-5. «Прогон» → билд 26.15 → Run: AC12 красный, объяснение «у Nurse A 3 смены по Sat/Sun при норме 2».
-6. Билд 26.16 → Run: 7 из 7. «Покрытие»: какие AC тикета покрыты, какие нет (AC8–AC10).
+1. Library: 6 approved FLX-10739 cases (AC1 to AC6).
+2. Katie role → "New case" → "Insert example (AC12)" → "Structure with AI". Show the schedule grid, the AI questions (protected shift on the 17th), and the two suggested boundary cases.
+3. "Save draft" → "Send for review" → "Approve" as Katie: the stand blocks it (an author cannot approve their own case).
+4. Alexey role → Approve.
+5. "Run" → build 26.15 → Run: AC12 is red, with the explanation "Nurse A has 3 Sat/Sun shifts against a norm of 2".
+6. Build 26.16 → Run: 7 of 7. "Coverage": which ticket ACs are covered and which are not (AC8 to AC10).
 
-## Состав
+## Contents
 
-- `schema/eval_case.schema.json`: схема кейса.
-- `cases/step9/`: кейсы AC1–AC6, AC12.
-- `evalkit/step9.py`: референсная модель шага 9 (в пилоте заменяется вызовом настоящего шага).
-- `evalkit/oracle.py`: оракул, свои проверки правил, независимые от модели шага.
-- `evalkit/ai.py`: перевод текста в черновик (Claude API или офлайн).
-- `evalkit/store.py`: статусы, правила аппрува, версии (SQLite в data/).
+- `schema/eval_case.schema.json`: case schema.
+- `cases/step9/`: cases AC1 to AC6, AC12.
+- `evalkit/step9.py`: reference model of step 9 (in the pilot it is replaced by a call to the real step).
+- `evalkit/oracle.py`: the oracle, with its own rule checks, independent of the step model.
+- `evalkit/ai.py`: turns text into a draft (Claude API or offline).
+- `evalkit/store.py`: statuses, approval rules, versions (SQLite in data/).
 
-Данные синтетические.
+The data is synthetic.
 
-## Деплой на Vercel
+## Deploying to Vercel
 
 ```
 cd ai-evals-stand
 vercel deploy --prod
 ```
 
-Vercel сам определяет FastAPI по `app.py`. На Vercel база живёт в `/tmp` и сбрасывается при холодном старте функции, поэтому для показа надёжнее локальный стенд; облачный подходит, чтобы дать ссылку коллегам. Живой AI на Vercel включается переменной ANTHROPIC_API_KEY в настройках проекта.
+Vercel detects FastAPI from `app.py` on its own. On Vercel the database lives in `/tmp` and is reset on a function cold start, so the local stand is more reliable for the demo; the cloud one is good for sharing a link with colleagues. Live AI on Vercel is enabled with the ANTHROPIC_API_KEY variable in the project settings.

@@ -1,24 +1,24 @@
 {% extends "base.html" %}{% block body %}
-<h1>Новый eval: опишите ситуацию своими словами</h1>
+<h1>New eval: describe the situation in your own words</h1>
 <div class="card"><form method="post" action="/new">
-<textarea class="biz" name="text" rows="6" placeholder="Кто в расписании, какое правило, что пусто, что должен сделать шаг 9...">{{ text }}</textarea>
-<div style="margin-top:8px"><button>Структурировать с AI</button>
-{% if demo %}<button type="button" class="sec" onclick="document.querySelector('textarea[name=text]').value=DEMO">Вставить пример (AC12)</button>{% endif %}
-<span class="mut"> AI только пишет черновик. Вердикт pass/fail выносит код, а в прогон кейс попадает после аппрува человеком.</span></div>
+<textarea class="biz" name="text" rows="6" placeholder="Who is on the schedule, which rule applies, what is empty, what step 9 should do...">{{ text }}</textarea>
+<div style="margin-top:8px"><button>Structure with AI</button>
+{% if demo %}<button type="button" class="sec" onclick="document.querySelector('textarea[name=text]').value=DEMO">Insert example (AC12)</button>{% endif %}
+<span class="mut"> AI only writes the draft. Code decides pass/fail, and a case enters the run only after a human approves it.</span></div>
 </form></div>
 <script>const DEMO = {{ demo|tojson }};</script>
 {% if draft %}
 <div class="row">
-<div class="col card"><h2>Черновик кейса <span class="badge">{{ 'Claude API' if mode=='online' else 'офлайн' }}</span></h2>
-{% if errors %}<div class="msg">Схема не проходит:<br>{{ errors|join('<br>')|safe }}</div>{% else %}<p class="ok">✓ Валиден по JSON Schema</p>{% endif %}
+<div class="col card"><h2>Case draft <span class="badge">{{ 'Claude API' if mode=='online' else 'offline' }}</span></h2>
+{% if errors %}<div class="msg">Schema validation failed:<br>{{ errors|join('<br>')|safe }}</div>{% else %}<p class="ok">✓ Valid against JSON Schema</p>{% endif %}
 <form method="post" action="/save"><textarea name="case_yaml" rows="26">{{ draft }}</textarea>
-<div style="margin-top:8px"><button>Сохранить черновик</button></div></form></div>
+<div style="margin-top:8px"><button>Save draft</button></div></form></div>
 <div class="col">
-<div class="card"><h2>Как AI понял расписание</h2>{% set g = grid %}{% include "_grid.html" %}</div>
-<div class="card"><h2>Что AI не понял или предположил</h2><ul>{% for q in questions %}<li class="check warn">{{q}}</li>{% endfor %}</ul></div>
-<div class="card"><h2>AI предлагает ещё кейсы</h2>
+<div class="card"><h2>How AI read the schedule</h2>{% set g = grid %}{% include "_grid.html" %}</div>
+<div class="card"><h2>What AI did not understand or assumed</h2><ul>{% for q in questions %}<li class="check warn">{{q}}</li>{% endfor %}</ul></div>
+<div class="card"><h2>AI suggests more cases</h2>
 {% for s in suggestions %}<details><summary><b>{{s.title}}</b> <span class="mut">· {{s.rationale}}</span></summary>
 <form method="post" action="/save"><input type="hidden" name="origin" value="ai_suggestion"><textarea name="case_yaml" rows="14">{{ s.yaml }}</textarea>
-<button class="sec">Взять в черновики</button></form></details>{% endfor %}</div>
+<button class="sec">Add to drafts</button></form></details>{% endfor %}</div>
 </div></div>{% endif %}
 {% endblock %}

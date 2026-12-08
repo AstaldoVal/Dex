@@ -1,14 +1,14 @@
 {% extends "base.html" %}{% block body %}
-<h1>Библиотека evals · Auto Balance шаг 9 (FLX-10739)</h1>
+<h1>Evals library · Auto Balance step 9 (FLX-10739)</h1>
 <div class="card">
-<form method="get" style="display:inline">Статус:
-{% for s,l in [('', 'все'),('draft','черновики'),('in_review','на ревью'),('changes_requested','правки'),('approved','approved')] %}
+<form method="get" style="display:inline">Status:
+{% for s,l in [('', 'all'),('draft','drafts'),('in_review','in review'),('changes_requested','changes requested'),('approved','approved')] %}
 <a class="badge {{'b-approved' if status==s}}" href="/list?status={{s}}">{{l}}</a>{% endfor %}</form>
-<form method="post" action="/reset" style="float:right"><button class="sec" title="Вернуть исходное состояние демо">Reset demo</button></form>
+<form method="post" action="/reset" style="float:right"><button class="sec" title="Restore the initial demo state">Reset demo</button></form>
 <ul class="list" style="margin-top:10px">
 {% for c in cases %}<li><a href="/case/{{c.id}}"><b>{{c.title}}</b></a><br>
 <span class="badge b-{{c.status}}">{{status_ru[c.status]}}</span>
-<span class="mut"> {{ c.id }} · v{{c.version}} · автор {{c.author}}{% if c.approved_by %} · approved {{c.approved_by}}{% endif %} · {{ 'AI-черновик' if c.origin in ('ai_draft','ai_suggestion') else 'из тикета' }}</span>
-{% if c.id in last_res %} · последний прогон ({{last.build}}): <b class="{{'ok' if last_res[c.id] else 'bad'}}">{{'PASS' if last_res[c.id] else 'FAIL'}}</b>{% endif %}
+<span class="mut"> {{ c.id }} · v{{c.version}} · author {{c.author}}{% if c.approved_by %} · approved {{c.approved_by}}{% endif %} · {{ 'AI draft' if c.origin in ('ai_draft','ai_suggestion') else 'from ticket' }}</span>
+{% if c.id in last_res %} · last run ({{last.build}}): <b class="{{'ok' if last_res[c.id] else 'bad'}}">{{'PASS' if last_res[c.id] else 'FAIL'}}</b>{% endif %}
 </li>{% endfor %}</ul></div>
 {% endblock %}
