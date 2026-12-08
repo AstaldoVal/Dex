@@ -74,7 +74,7 @@ Rules:
 - Suggest 2 boundary variants (e.g. exactly at the norm, only candidate breaks a rule) as extra drafts.
 
 Step 9 story:
-{story.read_text() if story.exists() else ''}
+{story.read_text() if story.exists() else '(see FLX-10739)'}
 
 JSON Schema:
 {schema}

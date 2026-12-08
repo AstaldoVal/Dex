@@ -30,7 +30,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:aut
 details summary{cursor:pointer}
 </style></head><body>
 <header><b>AI Evals · workforce.ai</b>
-<a href="/">Библиотека</a><a href="/new">Новый кейс</a><a href="/run">Прогон</a><a href="/coverage">Покрытие</a>
+<a href="/board">Канбан</a><a href="/transform">Из текста в структуру</a><a href="/new">Новый кейс</a><a href="/list">Список</a><a href="/run">Прогон</a><a href="/coverage">Покрытие</a>
 <span class="sp"></span>
 <span class="pill">AI: {{ 'Claude API' if ai_mode=='online' else 'офлайн (записанный ответ)' }}</span>
 <span class="users">{% for u,v in users.items() %}<a class="{{'on' if u==user}}" href="/user/{{u}}?back={{ request.url.path }}">{{ v.label }}</a>{% endfor %}</span>

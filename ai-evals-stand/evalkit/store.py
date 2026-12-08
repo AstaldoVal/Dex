@@ -10,7 +10,8 @@ import jsonschema
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "stand.db"
+import os
+DB = Path(os.environ.get("EVALS_DB") or ("/tmp/stand.db" if os.environ.get("VERCEL") else ROOT / "data" / "stand.db"))
 SCHEMA = json.loads((ROOT / "schema" / "eval_case.schema.json").read_text())
 SEED_CASES = ["ac01", "ac02", "ac03", "ac04", "ac05", "ac06"]
 
@@ -26,7 +27,13 @@ def now():
 
 
 def conn():
-    DB.parent.mkdir(exist_ok=True)
+    if not DB.exists():  # cold start on serverless or first run
+        reset()
+    return _raw()
+
+
+def _raw():
+    DB.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DB)
     c.row_factory = sqlite3.Row
     return c
@@ -44,7 +51,7 @@ def validate(case: dict) -> list[str]:
 def reset():
     if DB.exists():
         DB.unlink()
-    c = conn()
+    c = _raw()
     c.executescript("""
     CREATE TABLE cases(id TEXT PRIMARY KEY, title TEXT, status TEXT, author TEXT, approved_by TEXT,
                        version INT, yaml TEXT, origin TEXT, updated TEXT);
@@ -61,6 +68,12 @@ def reset():
         save(c, case, by="Roman", note="Импорт из FLX-10739", origin="ticket")
         c.execute("INSERT INTO comments VALUES(?,?,?,?,?)",
                   (case["id"], "Alexey Mykhaliov", now(), "Фикстура и expected сверены с AC.", "approve"))
+    extra = yaml.safe_load((ROOT / "seed" / "ai_offline.yaml").read_text())["suggestions"][1]["case"]
+    extra.update(status="changes_requested", author="Katie Weigel", approved_by=None)
+    save(c, extra, by="Katie Weigel", note="Предложение AI взято в черновики", origin="ai_suggestion")
+    c.execute("INSERT INTO comments VALUES(?,?,?,?,?)", (extra["id"], "Roman", now(),
+              "Expected зависит от решения бизнеса: оставлять Charge открытым или ставить выше нормы. Ждём ответ.",
+              "request_changes"))
     c.commit()
 
 
@@ -93,6 +106,8 @@ def comment(c, case_id, by, text, action):
 def transition(c, case_id: str, user: str, action: str, text: str = ""):
     """Lifecycle rules live here, enforced server-side."""
     meta, case = get(c, case_id)
+    if not case:
+        return "Кейс не найден (на облачном стенде состояние могло сброситься). Обновите страницу."
     role = USERS[user]["role"]
     st = case["status"]
     if action == "submit":

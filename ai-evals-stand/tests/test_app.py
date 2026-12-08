@@ -38,3 +38,19 @@ def test_demo_flow(tmp_path, monkeypatch):
     assert "7 из 7 PASS" in c.get("/run").text
     assert c.get("/coverage").status_code == 200
     assert c.get(f"/case/{cid}").status_code == 200
+
+
+def test_board_and_transform(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "DB", tmp_path / "b.db")
+    c = TestClient(stand.app)
+    assert "Канбан" in c.get("/").text
+    assert c.get("/transform").status_code == 200
+    client_as(c, "Katie Weigel")
+    c.post("/transform/teams-open-charge", follow_redirects=False)
+    cid = "ab-step9-ac02-katie-three-charge-from-teams"
+    assert c.post("/api/move", json={"id": cid, "to": "in_review"}).json()["ok"]
+    r = c.post("/api/move", json={"id": cid, "to": "approved"}).json()
+    assert not r["ok"] and "Автор" in r["error"]
+    client_as(c, "Alexey Mykhaliov")
+    assert not c.post("/api/move", json={"id": cid, "to": "changes_requested", "text": ""}).json()["ok"]
+    assert c.post("/api/move", json={"id": cid, "to": "approved"}).json()["ok"]

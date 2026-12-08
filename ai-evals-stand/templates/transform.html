@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block body %}
+<style>
+mark{border-radius:3px;padding:0 2px}mark sup{font-size:9px;font-weight:700;margin-left:1px}
+.k-fixture{background:#dbeafe}.k-expected{background:#dcfce7}.k-assertion{background:#fde68a}.k-rule{background:#ede9fe}.k-context{background:#f3f4f6}
+.raw{font-size:15px;line-height:1.7;background:#fffdf5;border:1px solid #f5e7b3;border-radius:8px;padding:12px 14px}
+.map li{margin-bottom:6px}.src{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.stage{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin:4px 0 16px}.stage span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+</style>
+<h1>Из неструктурированного текста в структурированный eval</h1>
+<div class="card"><p style="margin-top:0">Бизнес пишет как привык: сообщение в Teams, комментарий в Jira, заметка со звонка. Процесс превращает текст в кейс, который проверяет код, а не LLM.</p>
+<div class="stage"><span>1. Текст как есть</span>→<span>2. AI размечает фразы и раскладывает по полям</span>→<span>3. Чего в тексте нет: вопросы</span>→<span>4. Человек отвечает и аппрувит</span>→<span>5. Оракул проверяет каждый билд</span></div>
+<div class="legend" style="font-size:12px"><mark class="k-fixture">расписание (fixture)</mark> <mark class="k-expected">ожидаемая рекомендация</mark> <mark class="k-assertion">проверка (assertion)</mark> <mark class="k-rule">правило</mark> <mark class="k-context">контекст, не тест</mark></div></div>
+{% for e in items %}
+<div class="card">
+<div class="src">{{ e.source }} · {{ e.author }}</div>
+<h2 style="margin-top:4px">{{ e.case.title }}</h2>
+<div class="row">
+<div class="col"><h3>1. Как написал бизнес</h3><div class="raw">{{ e.html }}</div>
+<h3>2. Что AI извлёк</h3><ol class="map">{% for s in e.spans %}<li><mark class="k-{{s.kind}}">{{ s.text }}</mark><br><span class="mut">→ {{ s.field }}</span></li>{% endfor %}</ol>
+<h3>3. Чего в тексте нет (вопросы AI)</h3><ul>{% for q in e.questions %}<li class="warn">{{ q }}</li>{% endfor %}</ul>
+<h3>4. Решение на ревью</h3><p>{{ e.decisions }}</p></div>
+<div class="col"><h3>Структурированный кейс</h3>
+<div class="check">Ожидаем: {% for r in e.case.expected.recommendations %}<b>{{ r.target_shift }}: {{ ('move ' ~ r.move.staff ~ ' ' ~ r.move.from_shift ~ ' → ' ~ r.move.to_shift) if r.move else 'без move' }}</b>{{ '; ' if not loop.last }}{% endfor %}</div>
+<div class="check mut">Проверки: {% for a in e.case.expected.assertions %}{{ a.type }}{{ ', ' if not loop.last }}{% endfor %} + глобальные инварианты</div>
+{% set g = e.grid %}{% include "_grid.html" %}
+<details style="margin-top:8px"><summary>YAML кейса</summary><pre>{{ e.case_yaml }}</pre></details>
+<form method="post" action="/transform/{{e.id}}" style="margin-top:10px"><button>Создать черновик на канбане</button>
+<a class="btn sec" href="/new">Попробовать свой текст</a></form>
+</div></div></div>
+{% endfor %}
+{% endblock %}

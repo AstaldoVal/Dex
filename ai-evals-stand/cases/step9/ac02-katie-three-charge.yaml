@@ -1,4 +1,4 @@
-id: ab-step9-ac02-katie-kaylee-three-charge
+id: ab-step9-ac02-katie-three-charge
 title: "Кейс Katie: все 3 Charge закрыты до шага 10, Nurse K 18 -> 21"
 step: 9
 source: {ticket: FLX-10739, ac: AC2, story_row: 3}
@@ -16,7 +16,7 @@ fixture:
   period: {start: 2027-01-10, end: 2027-01-23, week_start: sun}
   positions: [{id: RN, type: regular}, {id: CHARGE, type: specialty}]
   staff:
-    - id: kaylee
+    - id: nurse-k
       name: Nurse K
       qualifications: [RN, CHARGE]
       rules: {dow_requirement: {days: [mon, fri], required_count: 4, period: schedule_period}}
@@ -29,10 +29,10 @@ fixture:
       qualifications: [RN, CHARGE]
       time_off: [2027-01-19, 2027-01-21]
   shifts:
-    - {id: rn-0111, date: 2027-01-11, position: RN, hours: 12, required: 1, assigned: [kaylee]}
-    - {id: rn-0115, date: 2027-01-15, position: RN, hours: 12, required: 1, assigned: [kaylee]}
-    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 1, assigned: [kaylee]}
-    - {id: rn-0122, date: 2027-01-22, position: RN, hours: 12, required: 1, assigned: [kaylee], protected: locked}
+    - {id: rn-0111, date: 2027-01-11, position: RN, hours: 12, required: 1, assigned: [nurse-k]}
+    - {id: rn-0115, date: 2027-01-15, position: RN, hours: 12, required: 1, assigned: [nurse-k]}
+    - {id: rn-0118, date: 2027-01-18, position: RN, hours: 12, required: 1, assigned: [nurse-k]}
+    - {id: rn-0122, date: 2027-01-22, position: RN, hours: 12, required: 1, assigned: [nurse-k], protected: locked}
     - {id: rn-0119, date: 2027-01-19, position: RN, hours: 12, required: 1, assigned: [maria]}
     - {id: rn-0120, date: 2027-01-20, position: RN, hours: 12, required: 1, assigned: [omar]}
     - {id: charge-0119, date: 2027-01-19, position: CHARGE, hours: 12, required: 1, assigned: []}
@@ -51,11 +51,11 @@ expected:
     - target_shift: charge-0121
       kind: recommend_move
       row: 3
-      move: {staff: kaylee, from_shift: rn-0118, to_shift: charge-0121}
+      move: {staff: nurse-k, from_shift: rn-0118, to_shift: charge-0121}
   assertions:
     - {type: specialty_filled, shift: charge-0119}
     - {type: specialty_filled, shift: charge-0120}
     - {type: specialty_filled, shift: charge-0121}
-    - {type: dow_count_after, staff: kaylee, op: "==", value: 3}
+    - {type: dow_count_after, staff: nurse-k, op: "==", value: 3}
     - {type: no_hard_rule_violation}
     - {type: deterministic_rerun, runs: 3}

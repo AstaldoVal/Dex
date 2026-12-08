@@ -8,7 +8,8 @@ from pathlib import Path
 
 import yaml
 from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from markupsafe import Markup, escape
 from fastapi.templating import Jinja2Templates
 
 from evalkit import ai, store
@@ -90,7 +91,7 @@ def switch_user(name: str, back: str = "/"):
     return r
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/list", response_class=HTMLResponse)
 def library(req: Request, status: str = ""):
     c = store.conn()
     cases = [x for x in store.all_cases(c) if not status or x["status"] == status]
@@ -204,7 +205,76 @@ def coverage(req: Request):
     return tpl.TemplateResponse(req, "coverage.html", ctx(req, rows=rows, latest=latest))
 
 
+COLUMNS = [
+    ("draft", "Черновик", "Автор (бизнес) пишет текст, AI делает структуру"),
+    ("in_review", "На ревью", "BA/QA сверяет фикстуру и expected с AC"),
+    ("changes_requested", "Нужны правки", "Автор отвечает на вопросы ревьюера"),
+    ("approved", "Approved", "Входит в прогон каждого билда"),
+    ("retired", "Выведен", "Правило изменилось, кейс не гоняется"),
+]
+MOVE_ACTION = {"in_review": "submit", "approved": "approve", "changes_requested": "request_changes", "retired": "retire"}
+
+
+@app.get("/", response_class=HTMLResponse)
+@app.get("/board", response_class=HTMLResponse)
+def board(req: Request):
+    c = store.conn()
+    last = c.execute("SELECT * FROM runs ORDER BY id DESC LIMIT 1").fetchone()
+    last_res = {r["case_id"]: r["passed"] for r in json.loads(last["results"])} if last else {}
+    cards = store.all_cases(c)
+    for m in cards:
+        case = yaml.safe_load(m["yaml"])
+        m["ac"] = case["source"]["ac"]
+        m["n_comments"] = c.execute("SELECT count(*) FROM comments WHERE case_id=? AND text!=''", (m["id"],)).fetchone()[0]
+    return tpl.TemplateResponse(req, "board.html", ctx(req, columns=COLUMNS, cards=cards, last=last, last_res=last_res))
+
+
+@app.post("/api/move")
+async def api_move(req: Request):
+    body = await req.json()
+    action = MOVE_ACTION.get(body.get("to"))
+    if not action:
+        return JSONResponse({"ok": False, "error": "В эту колонку карточку не перенести."})
+    err = store.transition(store.conn(), body["id"], user_of(req), action, body.get("text", ""))
+    return JSONResponse({"ok": err is None, "error": err})
+
+
+def _highlight(raw: str, spans: list) -> Markup:
+    out = str(escape(raw))
+    for i, sp in enumerate(spans, 1):
+        t = str(escape(sp["text"]))
+        out = out.replace(t, f'<mark class="k-{sp["kind"]}" data-n="{i}">{t}<sup>{i}</sup></mark>', 1)
+    return Markup(out)
+
+
+def _examples():
+    return yaml.safe_load((ROOT / "seed" / "transform_examples.yaml").read_text())
+
+
+@app.get("/transform", response_class=HTMLResponse)
+def transform(req: Request):
+    items = []
+    for e in _examples():
+        text = (ROOT / "cases" / "step9" / e["case_file"]).read_text()
+        case = yaml.safe_load(text)
+        items.append(dict(e, case_yaml=text, html=_highlight(e["raw"], e["spans"]), case=case,
+                          grid=grid(case["fixture"], case["expected"]["recommendations"][-1].get("move"))))
+    return tpl.TemplateResponse(req, "transform.html", ctx(req, items=items))
+
+
+@app.post("/transform/{ex_id}")
+def transform_to_draft(req: Request, ex_id: str):
+    e = next(x for x in _examples() if x["id"] == ex_id)
+    case = yaml.safe_load((ROOT / "cases" / "step9" / e["case_file"]).read_text())
+    case.update(id=case["id"] + "-from-" + ex_id.split("-")[0], status="draft", approved_by=None,
+                author=user_of(req), business_description=" ".join(e["raw"].split()))
+    c = store.conn()
+    store.save(c, case, by=user_of(req), note=f"Черновик из источника: {e['source']}", origin="ai_draft")
+    c.commit()
+    return RedirectResponse("/board", status_code=303)
+
+
 @app.post("/reset")
 def reset():
     store.reset()
-    return RedirectResponse("/", status_code=303)
+    return RedirectResponse("/board", status_code=303)

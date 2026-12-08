@@ -1,0 +1,57 @@
+# Примеры формулировок синтетические, имена условные. Структура взята из approved-кейсов FLX-10739.
+- id: teams-open-charge
+  source: Сообщение бизнес-пользователя в Teams (жалоба после прогона)
+  author: Katie Weigel
+  raw: >-
+    After Auto Balance we still had 3 Charge shifts open, on the 19th, 20th and 21st. Maria and Omar could
+    cover the 19th and 20th. Nurse K could have taken the 21st, she only had to move off her Monday shift,
+    even if that leaves her one short on her Mon/Fri requirement of 4. Why didn't step 9 do it?
+    Charge is way harder to fill than RN.
+  case_file: ac02-katie-three-charge.yaml
+  spans:
+    - {text: "3 Charge shifts open, on the 19th, 20th and 21st", field: "fixture.shifts: charge-0119/0120/0121, required 1, assigned []", kind: fixture}
+    - {text: "Maria and Omar could cover the 19th and 20th", field: "expected.recommendations: maria → charge-0119, omar → charge-0120 (row 1)", kind: expected}
+    - {text: "Nurse K could have taken the 21st, she only had to move off her Monday shift", field: "expected: move Nurse K rn-0118 → charge-0121, row 3", kind: expected}
+    - {text: "one short on her Mon/Fri requirement of 4", field: "fixture: dow_requirement {days: [mon, fri], required_count: 4}; assertion dow_count_after == 3", kind: assertion}
+    - {text: "Charge is way harder to fill than RN", field: "не тестовое поле: обоснование, остаётся в business_description", kind: context}
+  questions:
+    - "Почему Maria не может закрыть 20-е, а Omar 19-е? Нужны time off, иначе шаг выберет других кандидатов. AI предположил time off."
+    - "Сколько смен по Mon/Fri у Nurse K до move и какие из них залочены? AI взял 4 из 4, смена 22-го залочена."
+    - "Неделя начинается в воскресенье? От этого зависит правило «move только внутри недели»."
+  decisions: "Ревьюер (BA) подтвердил time off и lock 22-го по реальному расписанию, после этого кейс approved."
+- id: jira-return-comment
+  source: Комментарий при возврате тикета в Jira
+  author: Katie Weigel
+  raw: >-
+    Returning this one. It is fine if a nurse ends up below her Day of Week requirement after step 9,
+    but never above it. Example: she needs 2 weekend shifts and already has 2, so don't give her a third
+    one on Saturday just to fill Charge. Use someone else.
+  case_file: ac12-never-above-dow.yaml
+  spans:
+    - {text: "below her Day of Week requirement after step 9", field: "правило: row 3 разрешён (shortfall допустим)", kind: rule}
+    - {text: "but never above it", field: "глобальный инвариант оракула: dow_count_after ≤ required_count, если move его увеличил", kind: assertion}
+    - {text: "she needs 2 weekend shifts and already has 2", field: "fixture: dow_requirement {days: [sat, sun], required_count: 2}; смены 16 и 17", kind: fixture}
+    - {text: "don't give her a third one on Saturday", field: "assertion never_recommends nurse-a → charge-0123; dow_count_after nurse-a <= 2", kind: assertion}
+    - {text: "Use someone else", field: "expected: move Nurse B rn-0119 → charge-0123 (нужен второй кандидат в фикстуре)", kind: expected}
+  questions:
+    - "Правило общее, а пример частный. AI сделал из него и кейс, и глобальный инвариант, который проверяется на всех кейсах."
+    - "Что если «someone else» нет? Текст не отвечает. AI предложил отдельный кейс «Charge остаётся открытым» с пометкой: нужно решение бизнеса."
+    - "Касается ли правило других шагов (например, шага 6)? Вне scope этого кейса, вопрос вынесен отдельно."
+  decisions: "Открытый вопрос про «нет другого кандидата» ушёл бизнесу. Кейс с Nurse B approved, кейс без кандидата ждёт ответа."
+- id: call-note-hard-rules
+  source: Заметка со звонка (Granola)
+  author: Alexey Mykhaliov
+  raw: >-
+    Agreed on the call: specialty is important, but we never break hard rules to fill it. If the only
+    nurses who could take Charge on Thursday either have time off that day or would end up working
+    three days in a row with a max of two, the Charge just stays open, same as today.
+  case_file: ac06-hard-rule-blocks.yaml
+  spans:
+    - {text: "we never break hard rules to fill it", field: "assertion no_hard_rule_violation + глобальный инвариант", kind: assertion}
+    - {text: "have time off that day", field: "fixture: Eve time_off [2027-01-21]", kind: fixture}
+    - {text: "three days in a row with a max of two", field: "fixture: Finn consecutive_days_on {max: 2}, смены 19 и 20 залочены", kind: fixture}
+    - {text: "the Charge just stays open, same as today", field: "expected: no_move (row 4); assertion specialty_open charge-0121", kind: expected}
+  questions:
+    - "Какой именно Thursday? AI взял 21.01.2027 в демо-периоде."
+    - "Откуда берутся «три дня подряд»: какие смены у Finn уже стоят? AI поставил 19 и 20 и пометил их locked, иначе шаг мог бы их сдвинуть."
+  decisions: "Кейс подтверждает текущее поведение (регрессия). Approved без правок."
