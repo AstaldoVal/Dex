@@ -3,242 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Українські бізнеси в Португалії</title>
+<title>Українські бізнеси в Португалії · Каталог</title>
+<meta name="description" content="Каталог українських бізнесів і майстрів у Португалії: краса, їжа, освіта, діти, ремонт та інше. Лісабон, Порту, Кашкайш і онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
-  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0; --accent:#0057b7; --accent2:#ffd700; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  header { position:sticky; top:0; z-index:1000; background:var(--card); border-bottom:1px solid var(--line); padding:12px 16px; }
-  h1 { font-size:18px; margin:0 0 10px; display:flex; gap:8px; align-items:center; }
-  h1 .flag { width:18px; height:12px; background:linear-gradient(var(--accent) 50%, var(--accent2) 50%); border-radius:2px; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  input[type=search], select { height:36px; border:1px solid var(--line); border-radius:8px; padding:0 10px; font:inherit; background:#fff; }
-  input[type=search] { flex:1 1 260px; min-width:200px; }
-  .toggle { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .toggle button { height:34px; padding:0 14px; border:0; background:#fff; font:inherit; cursor:pointer; }
-  .toggle button.active { background:var(--accent); color:#fff; }
-  .meta { color:var(--muted); font-size:13px; margin-top:8px; }
-  .demo { background:#fff4cc; border:1px solid #f0d77a; padding:6px 10px; border-radius:8px; font-size:13px; margin-top:8px; }
-  main { padding:16px; }
-  #list { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-  .card h3 { margin:0; font-size:16px; }
-  .tags { display:flex; gap:6px; flex-wrap:wrap; }
-  .tag { font-size:12px; padding:2px 8px; border-radius:999px; background:#eef3fb; color:var(--accent); }
-  .tag.city { background:#f2f2ef; color:var(--ink); }
-  .card p { margin:0; color:var(--muted); font-size:14px; }
-  .contacts { display:flex; flex-wrap:wrap; gap:10px; font-size:14px; }
-  .contacts a { color:var(--accent); text-decoration:none; }
-  .src { font-size:12px; color:var(--muted); margin-top:auto; }
-  .src a { color:var(--muted); }
-  .showmap { font-size:13px; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-align:left; }
-  #map { height:calc(100vh - 150px); border-radius:10px; border:1px solid var(--line); display:none; }
-  .citypin { background:#fff; border:2px solid var(--accent); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.25); transform:translate(-50%,-50%); display:inline-block; }
-  .citypin b { color:var(--accent); }
-  .citypop h4 { margin:0 0 6px; font-size:14px; } .citypop ul { padding-left:16px; font-size:13px; }
-  .citypop button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
-  .chips { display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:thin; }
-  .chip { flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 10px; border-radius:999px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
-  .chip .dot { width:10px; height:10px; border-radius:50%; }
-  .chip .n { color:var(--muted); font-size:12px; }
-  .chip.active { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-weight:600; }
-  .chip.zero { opacity:.4; }
-  .catpin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
-  .catpin span { transform:rotate(45deg); font-size:15px; line-height:1; }
-  .clusterpin { display:inline-block; transform:translate(-50%,-50%); background:#fff; border:2px solid var(--ink); border-radius:12px; padding:3px 8px 4px; min-width:34px; text-align:center; font-size:13px; box-shadow:0 1px 4px rgba(0,0,0,.3); }
-  .catbar { display:flex; height:5px; border-radius:3px; overflow:hidden; margin-top:3px; }
-  .citypop .grp { margin:8px 0 2px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; }
-  .citypop .grp .dot { width:10px; height:10px; border-radius:50%; }
-  .citypop ul { margin:0 0 4px; }
-  .citypop .pick, .citypop .back { color:var(--accent); cursor:pointer; text-decoration:none; }
-  .citypop .scroll { max-height:260px; overflow:auto; margin-bottom:8px; }
-  .empty { color:var(--muted); padding:40px; text-align:center; }
-  body.mapmode #list { display:none; } body.mapmode #map { display:block; }
+  :root {
+    --paper:#f7f4ee; --paper-2:#efeae0; --card:#fffdf9; --ink:#1b1a17; --ink-2:#4a463f; --muted:#8a8478;
+    --line:#e4ddd0; --gold:#a8874a; --navy:#1f2f4a;
+    --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --r:14px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  button { font:inherit; color:inherit; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 28px; }
+
+  /* Top bar */
+  .top { position:sticky; top:0; z-index:1200; background:rgba(247,244,238,.88); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  .top.scrolled { border-bottom-color:var(--line); }
+  .top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+  .brand { font-family:var(--serif); font-size:22px; font-weight:600; letter-spacing:.01em; text-decoration:none; display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  .brand .mark { width:22px; height:22px; border-radius:50%; background:linear-gradient(180deg,#2f5ea8 50%,#e8c25a 50%); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .top .mini-search { flex:1; max-width:420px; margin-left:auto; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .top.scrolled .mini-search { opacity:1; pointer-events:auto; }
+  .seg { display:inline-flex; background:var(--paper-2); border-radius:999px; padding:4px; flex:0 0 auto; }
+  .seg button { border:0; background:transparent; padding:7px 18px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:500; color:var(--ink-2); }
+  .seg button.active { background:var(--ink); color:#fff; }
+
+  /* Hero */
+  .hero { padding-top:72px; padding-bottom:40px; }
+  .eyebrow { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  h1 { font-family:var(--serif); font-weight:500; font-size:clamp(40px,5.6vw,76px); line-height:1.05; letter-spacing:-.01em; margin:14px 0 18px; }
+  h1 em { font-style:italic; color:var(--navy); }
+  .lede { max-width:640px; color:var(--ink-2); font-size:17px; margin:0 0 34px; }
+  .stats { display:flex; gap:36px; margin:0 0 36px; flex-wrap:wrap; }
+  .stat b { display:block; font-family:var(--serif); font-size:34px; font-weight:500; line-height:1; }
+  .stat span { font-size:13px; color:var(--muted); }
+  .searchbar { display:flex; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 6px 6px 22px; box-shadow:0 10px 30px -18px rgba(40,30,10,.35); max-width:760px; }
+  .searchbar svg { flex:0 0 auto; color:var(--muted); }
+  .searchbar input { flex:1; border:0; outline:0; background:transparent; font:inherit; font-size:16px; padding:12px 12px; min-width:0; }
+  .searchbar select { border:0; border-left:1px solid var(--line); background:transparent; font:inherit; font-size:14px; padding:10px 14px; color:var(--ink-2); outline:0; cursor:pointer; max-width:180px; }
+  .mini-search .searchbar { padding:2px 2px 2px 14px; box-shadow:none; }
+  .mini-search input { padding:8px; font-size:14px; }
+
+  /* Categories */
+  .section-h { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:8px 0 18px; }
+  .section-h h2 { font-family:var(--serif); font-weight:500; font-size:30px; margin:0; }
+  .section-h .aside { color:var(--muted); font-size:14px; }
+  .cats { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:10px; margin-bottom:56px; }
+  .cat { text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 16px 14px; cursor:pointer; position:relative; overflow:hidden; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .cat::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--c); opacity:.85; }
+  .cat:hover { transform:translateY(-2px); box-shadow:0 12px 24px -18px rgba(40,30,10,.5); }
+  .cat .n { font-family:var(--serif); font-size:25px; line-height:1; display:block; margin-bottom:6px; }
+  .cat .t { font-size:13.5px; font-weight:500; color:var(--ink-2); }
+  .cat.active { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .cat.active .t { color:#e9e4da; }
+  .cat.zero { opacity:.35; }
+
+  /* Featured */
+  .featured { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:56px; }
+  .feat { background:var(--ink); color:#f3eee4; border-radius:18px; padding:26px 26px 22px; cursor:pointer; position:relative; overflow:hidden; min-height:220px; display:flex; flex-direction:column; transition:transform .15s; }
+  .feat:hover { transform:translateY(-3px); }
+  .feat::after { content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; background:var(--c); opacity:.22; }
+  .feat .kicker { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#cdb88a; }
+  .feat h3 { font-family:var(--serif); font-weight:500; font-size:27px; line-height:1.1; margin:12px 0 10px; }
+  .feat p { margin:0; color:#bfb8aa; font-size:14px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .feat .foot { margin-top:auto; padding-top:18px; font-size:13px; color:#cdb88a; }
+
+  /* Results */
+  .toolbar { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .toolbar .count { font-family:var(--serif); font-size:30px; margin-right:auto; }
+  .toolbar .count small { font-family:var(--sans); font-size:14px; color:var(--muted); margin-left:8px; }
+  .pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:7px 10px 7px 14px; font-size:13px; }
+  .pill button { border:0; background:var(--paper-2); border-radius:50%; width:20px; height:20px; cursor:pointer; line-height:1; }
+  .sort { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 14px; font:inherit; font-size:13px; color:var(--ink-2); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 18px; cursor:pointer; display:flex; flex-direction:column; gap:10px; transition:transform .15s, box-shadow .15s; min-height:210px; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 18px 34px -22px rgba(40,30,10,.55); }
+  .label { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--c); display:flex; align-items:center; gap:7px; }
+  .label::before { flex:0 0 6px; content:""; width:6px; height:6px; border-radius:50%; background:var(--c); }
+  .card h3 { font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.12; margin:0; }
+  .card p { margin:0; color:var(--ink-2); font-size:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .card .meta { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .icons { display:flex; gap:6px; }
+  .ic { width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); color:var(--ink-2); text-decoration:none; background:#fff; transition:background .15s, color .15s; }
+  .ic:hover { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .ic svg { width:15px; height:15px; }
+  .rec { color:var(--gold); font-size:12px; white-space:nowrap; }
+  .card .row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .more { display:block; margin:30px auto 0; border:1px solid var(--ink); background:transparent; border-radius:999px; padding:12px 28px; cursor:pointer; font-weight:500; }
+  .more:hover { background:var(--ink); color:#fff; }
+  .empty { padding:60px 0; text-align:center; color:var(--muted); font-family:var(--serif); font-size:24px; grid-column:1/-1; }
+
+  /* Map */
+  #mapView { display:none; padding-bottom:28px; }
+  body.mapmode #mapView { display:block; }
+  body.mapmode #listView, body.mapmode footer { display:none; }
+  #map { height:calc(100vh - 200px); min-height:480px; border-radius:18px; border:1px solid var(--line); background:var(--paper-2); }
+  .mapbar { padding:18px 0 12px; }
+  .mapbar .searchbar { max-width:none; box-shadow:none; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:12px; scrollbar-width:none; }
+  .chip { flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; color:var(--ink-2); }
+  .chip i { width:8px; height:8px; border-radius:50%; background:var(--c); }
+  .chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .pin { width:16px; height:16px; border-radius:50%; background:var(--c); border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.35); transform:translate(-50%,-50%); }
+  .bubble { transform:translate(-50%,-50%); display:inline-flex; flex-direction:column; align-items:center; background:var(--card); border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:5px 10px 6px; box-shadow:0 6px 16px -8px rgba(0,0,0,.45); font-size:12px; white-space:nowrap; color:var(--ink); }
+  .bubble b { font-family:var(--serif); font-size:17px; line-height:1; font-weight:600; }
+  .bubble.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .bubble .bar { display:flex; width:100%; min-width:36px; height:3px; border-radius:2px; overflow:hidden; margin-top:4px; }
+  .leaflet-popup-content-wrapper { border-radius:14px; box-shadow:0 18px 40px -20px rgba(0,0,0,.5); }
+  .leaflet-popup-content { margin:16px 18px; font:14px/1.5 var(--sans); }
+  .cpop h4 { font-family:var(--serif); font-size:22px; font-weight:500; margin:0 0 2px; }
+  .cpop .sub { color:var(--muted); font-size:12px; margin-bottom:10px; }
+  .cpop .grp { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--c); margin:10px 0 4px; }
+  .cpop .scroll { max-height:280px; overflow:auto; }
+  .cpop a { display:block; text-decoration:none; padding:3px 0; cursor:pointer; }
+  .cpop a:hover { color:var(--gold); }
+
+  /* Drawer */
+  .scrim { position:fixed; inset:0; background:rgba(20,16,10,.35); opacity:0; pointer-events:none; transition:opacity .2s; z-index:1300; }
+  .drawer { position:fixed; top:0; right:0; bottom:0; width:min(480px,100vw); background:var(--card); z-index:1301; transform:translateX(100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); overflow:auto; }
+  body.open .drawer { box-shadow:-30px 0 60px -40px rgba(0,0,0,.6); }
+  body.open .scrim { opacity:1; pointer-events:auto; }
+  body.open .drawer { transform:none; }
+  .drawer .head { padding:34px 34px 24px; background:var(--paper-2); position:relative; }
+  .drawer .x { position:absolute; right:18px; top:18px; border:0; background:var(--card); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:18px; }
+  .drawer h2 { font-family:var(--serif); font-weight:500; font-size:32px; line-height:1.05; margin:12px 0 8px; }
+  .drawer .where { color:var(--ink-2); font-size:14px; }
+  .drawer .body { padding:26px 34px 40px; }
+  .drawer .desc { font-size:16px; color:var(--ink-2); margin:0 0 22px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:26px; }
+  .tags span { font-size:12px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--ink-2); }
+  .actions { display:grid; gap:8px; margin-bottom:28px; }
+  .act { display:flex; align-items:center; gap:12px; text-decoration:none; border:1px solid var(--line); border-radius:12px; padding:12px 14px; transition:background .15s; }
+  .act:hover { background:var(--paper); }
+  .act svg { width:18px; height:18px; color:var(--gold); flex:0 0 auto; }
+  .act span { font-size:14px; } .act small { display:block; color:var(--muted); font-size:12px; }
+  .act.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .act.primary svg { color:#e8c25a; }
+  .act.primary small { color:#bfb8aa; }
+  .act.primary:hover { background:#000; }
+  .drawer h5 { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  .srcs { font-size:13px; color:var(--ink-2); padding:0; margin:0; list-style:none; }
+  .srcs li { padding:6px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }
+  .srcs a { text-decoration:none; color:var(--navy); }
+
+  footer { margin-top:80px; padding:36px 0 50px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+
+  @media (max-width:860px) {
+    .featured { grid-template-columns:1fr; }
+    .top .mini-search { display:none; }
+    .seg { margin-left:auto; }
+    .hero { padding:40px 0 24px; }
+    .wrap { padding:0 18px; }
+    .searchbar select { max-width:120px; }
+    .stats { gap:22px; }
+    .stat b { font-size:30px; }
+    .brand { font-size:17px; }
+    .brand .long { display:none; }
+    .seg button { padding:6px 12px; font-size:13px; }
+    .section-h .aside { display:none; }
+    .searchbar { padding-left:16px; }
+    .searchbar select { max-width:110px; padding:10px 8px; }
+    #map { height:calc(100vh - 230px); }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1><span class="flag"></span>Українські бізнеси в Португалії</h1>
-  <div class="controls">
-    <input id="q" type="search" placeholder="Пошук: назва, послуга, адреса, контакт…" autocomplete="off">
-    <select id="cat" hidden><option value="">Усі категорії</option></select>
-    <select id="city"><option value="">Усі міста</option></select>
-    <div class="toggle"><button id="btnList" class="active">Список</button><button id="btnMap">Карта</button></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="home"><span class="mark"></span><span>Українці<span class="long"> · Португалія</span></span></a>
+    <div class="mini-search"><label class="searchbar"><input id="q2" type="search" placeholder="Пошук" autocomplete="off"></label></div>
+    <div class="seg" role="tablist"><button id="btnList" class="active">Каталог</button><button id="btnMap">Карта</button></div>
   </div>
-  <div class="chips" id="chips"></div>
-  <div class="meta" id="meta"></div>
-  <div class="demo" id="demo" hidden>Зараз показані демо-записи. Реальні дані з Telegram з'являться після першого збору.</div>
 </header>
+
 <main>
-  <div id="list"></div>
-  <div id="map"></div>
+  <div id="listView">
+    <section class="hero wrap">
+      <div class="eyebrow">Каталог спільноти · <span id="year"></span></div>
+      <h1>Українські бізнеси<br><em>в Португалії</em></h1>
+      <p class="lede">Майстри, студії, школи та сервіси, яких рекомендують у 74 українських спільнотах Telegram. Тільки ті, хто має публічну сторінку.</p>
+      <div class="stats" id="stats"></div>
+      <label class="searchbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Манікюр, бухгалтер, торт на замовлення…" autocomplete="off">
+        <select id="city"><option value="">Уся Португалія</option></select>
+      </label>
+    </section>
+
+    <section class="wrap">
+      <div class="section-h"><h2>Категорії</h2><span class="aside" id="catAside"></span></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="wrap" id="featWrap">
+      <div class="section-h"><h2>Найчастіше рекомендують</h2><span class="aside">у найбільшій кількості спільнот</span></div>
+      <div class="featured" id="featured"></div>
+    </section>
+
+    <section class="wrap" id="results">
+      <div class="toolbar">
+        <div class="count" id="count"></div>
+        <span id="activeFilters"></span>
+        <select class="sort" id="sort"><option value="rec">Спершу рекомендовані</option><option value="az">За назвою</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button class="more" id="more" hidden>Показати ще</button>
+    </section>
+  </div>
+
+  <div id="mapView" class="wrap">
+    <div class="mapbar">
+      <label class="searchbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q3" type="search" placeholder="Пошук на карті" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="map"></div>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Дані зібрано з публічних оголошень в українських спільнотах Telegram. Показано лише бізнеси з власним сайтом, Instagram або публічним каналом.</span>
+    <span id="updated"></span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+// Muted, jewel-tone palette: one colour per category, used as a quiet accent only.
 const CATS = {
-  'Краса': ['💅', '#e64980'], 'Їжа': ['🍰', '#f76707'], 'Події': ['🎉', '#7048e8'], 'Освіта': ['📚', '#1c7ed6'],
-  'Діти': ['🧸', '#f59f00'], 'Медицина': ['🩺', '#e03131'], 'Фото і відео': ['📷', '#495057'], 'Ремонт і будівництво': ['🔨', '#8d5524'],
-  'Перевезення': ['🚚', '#0c8599'], 'Авто': ['🚗', '#364fc7'], 'IT і дизайн': ['💻', '#2b8a3e'], 'Бухгалтерія та документи': ['📄', '#5c940d'],
-  'Юристи': ['⚖️', '#862e9c'], 'Прибирання': ['🧹', '#15aabf'], 'Тварини': ['🐾', '#a0522d'], 'Нерухомість': ['🏠', '#c2255c'], 'Інше': ['✨', '#868e96'],
+  'Краса': '#b4537a', 'Їжа': '#c06a3b', 'Події': '#6f5aa8', 'Освіта': '#2f5e8f', 'Діти': '#c19a2e',
+  'Медицина': '#a8483f', 'Фото і відео': '#55595f', 'Ремонт і будівництво': '#7d5b3d', 'Перевезення': '#2f7a7a',
+  'Авто': '#3c4f8a', 'IT і дизайн': '#3f7a4f', 'Бухгалтерія та документи': '#6b7a3a', 'Юристи': '#7a3f6f',
+  'Прибирання': '#3a8197', 'Тварини': '#8b5a3c', 'Нерухомість': '#8f3f55', 'Інше': '#8a8478',
 };
-const cat = c => CATS[c] || CATS['Інше'];
 const ORDER = Object.keys(CATS);
-let all = [], map, cluster, cityLayer, markers = new Map(), cityOf = new Map();
+const col = c => CATS[c] || CATS['Інше'];
+const catOf = b => CATS[b.category] ? b.category : 'Інше';
 const hasCoords = b => b.coordinates && b.coordinates.lat != null;
-// Exact pin only when the point comes from a street address; city-centroid points are grouped per city.
 const isPrecise = b => hasCoords(b) && (b.coordinates_precision ? b.coordinates_precision === 'address' : !!b.address);
+// Recommendation weight: distinct communities matter more than repeated posts in one chat.
+const chans = b => new Set((b.sources || []).map(s => s.channel).filter(Boolean)).size;
+const posts = b => (b.sources || []).length;
+const score = b => chans(b) * 100 + posts(b);
+const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
+const recText = b => chans(b) > 1 ? `${chans(b)} ${plural(chans(b), 'спільнота', 'спільноти', 'спільнот')}` : posts(b) > 2 ? `${posts(b)} ${plural(posts(b), 'згадка', 'згадки', 'згадок')}` : '';
+const barHtml = cats => { const cnt = {}; cats.forEach(c => cnt[c] = (cnt[c] || 0) + 1); return ORDER.filter(k => cnt[k]).map(k => `<i style="flex:${cnt[k]};background:${col(k)}"></i>`).join(''); };
 
-function contactLinks(c = {}) {
+const ICON = {
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 3-20 8 7 2 2 7 3-5 5 4z"/><path d="m9 13 13-10"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
+  website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+};
+
+function links(c = {}) {
   const out = [];
-  if (c.phone) out.push(`<a href="tel:${esc(c.phone.replace(/\s/g,''))}">${esc(c.phone)}</a>`);
-  if (c.telegram) { const h = c.telegram.replace(/^@|https?:\/\/t\.me\//,''); out.push(`<a href="https://t.me/${esc(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`); }
-  if (c.instagram) { const h = c.instagram.replace(/^@|https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/$/,''); out.push(`<a href="https://instagram.com/${esc(h)}" target="_blank" rel="noopener">Instagram</a>`); }
-  if (c.website) out.push(`<a href="${esc(c.website)}" target="_blank" rel="noopener">Сайт</a>`);
-  if (c.email) out.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
-  return out.join('');
+  if (c.phone) out.push({ k: 'phone', href: `tel:${c.phone.replace(/\s/g, '')}`, label: 'Зателефонувати', sub: c.phone });
+  if (c.telegram) { const h = c.telegram.replace(/^@|https?:\/\/t\.me\//, ''); out.push({ k: 'telegram', href: `https://t.me/${h}`, label: 'Написати в Telegram', sub: '@' + h }); }
+  if (c.instagram) { const h = c.instagram.replace(/^@|https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, ''); out.push({ k: 'instagram', href: `https://instagram.com/${h}`, label: 'Instagram', sub: '@' + h }); }
+  if (c.website) out.push({ k: 'website', href: c.website, label: 'Сайт', sub: c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') });
+  if (c.email) out.push({ k: 'email', href: `mailto:${c.email}`, label: 'Email', sub: c.email });
+  return out;
+}
+const ext = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+
+let all = [], state = { q: '', city: '', cat: '', sort: 'rec', shown: 24 }, map, cluster, cityLayer, markers = new Map();
+
+function match(b, ignoreCat) {
+  const q = norm(state.q.trim());
+  return (ignoreCat || !state.cat || catOf(b) === state.cat) && (!state.city || b.city === state.city) &&
+    (!q || norm([b.name, b.category, b.city, b.address, b.description, (b.tags || []).join(' '), Object.values(b.contacts || {}).join(' ')].join(' ')).includes(q));
+}
+function sorted(list) {
+  return list.slice().sort(state.sort === 'az' ? (a, b) => a.name.localeCompare(b.name, 'uk') : (a, b) => score(b) - score(a) || a.name.localeCompare(b.name, 'uk'));
 }
 
-// One entry per channel: link to its latest post when public, plus how many posts mentioned the business.
-function sourcesHtml(sources = []) {
-  const by = new Map();
-  sources.filter(x => x && x.channel).forEach(x => {
-    const g = by.get(x.channel) || { n: 0, link: null, date: '' };
-    g.n++; if (x.link && (x.date || '') >= g.date) { g.link = x.link; g.date = x.date || ''; }
-    by.set(x.channel, g);
-  });
-  const parts = [...by].sort((a, b) => b[1].n - a[1].n).map(([ch, g]) => {
-    const name = g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ch)}</a>` : esc(ch);
-    return g.n > 1 ? `${name} (${g.n})` : name;
-  });
-  if (!parts.length) return '—';
-  return parts.slice(0, 3).join(', ') + (parts.length > 3 ? `, +ще ${parts.length - 3}` : '');
-}
-
-function card(b) {
-  const hasGeo = isPrecise(b);
-  return `<article class="card">
+function cardHtml(b) {
+  const l = links(b.contacts).slice(0, 3);
+  const where = !b.city ? 'Онлайн' : b.city;
+  return `<article class="card" data-id="${esc(b.id)}" style="--c:${col(catOf(b))}">
+    <div class="row"><div class="label">${esc(b.category || 'Інше')}</div>${recText(b) ? `<span class="rec">★ ${recText(b)}</span>` : ''}</div>
     <h3>${esc(b.name)}</h3>
-    <div class="tags">${b.category ? `<span class="tag" style="background:${cat(b.category)[1]}1f;color:${cat(b.category)[1]};font-weight:600">${cat(b.category)[0]} ${esc(b.category)}</span>` : ''}${(b.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${b.city ? `<span class="tag city">${esc(b.city)}</span>` : ''}</div>
     ${b.description ? `<p>${esc(b.description)}</p>` : ''}
-    ${b.address ? `<p>📍 ${esc(b.address)}</p>` : ''}
-    <div class="contacts">${contactLinks(b.contacts)}</div>
-    ${hasGeo ? `<button class="showmap" data-id="${esc(b.id)}">Показати на карті</button>` : ''}
-    <div class="src">Джерело: ${sourcesHtml(b.sources)}</div>
+    <div class="meta"><span>${esc(where)}</span>
+      <span class="icons">${l.map(x => `<a class="ic" href="${esc(x.href)}"${ext(x.href)} title="${esc(x.label)}" data-stop>${ICON[x.k]}</a>`).join('')}</span></div>
   </article>`;
 }
 
-function filtered() {
-  const q = norm($('#q').value.trim()), cat = $('#cat').value, city = $('#city').value;
-  return all.filter(b => (!cat || b.category === cat) && (!city || b.city === city) &&
-    (!q || norm([b.name, b.category, b.city, b.address, b.description, (b.tags||[]).join(' '), Object.values(b.contacts||{}).join(' ')].join(' ')).includes(q)));
+function renderStats() {
+  const cities = new Set(all.map(b => b.city).filter(c => c && c !== 'Онлайн'));
+  const cats = new Set(all.map(catOf));
+  $('#stats').innerHTML = [[all.length, 'бізнесів'], [cats.size, 'категорій'], [cities.size, 'міст'], [all.filter(isPrecise).length, 'з точною адресою']]
+    .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
 }
 
-function renderChips() {
-  const q = norm($('#q').value.trim()), city = $('#city').value, cur = $('#cat').value;
-  const base = all.filter(b => (!city || b.city === city) && (!q || norm([b.name, b.category, b.city, b.address, b.description, (b.tags||[]).join(' '), Object.values(b.contacts||{}).join(' ')].join(' ')).includes(q)));
-  const n = c => base.filter(b => b.category === c).length;
-  const cats = ORDER.filter(c => all.some(b => b.category === c));
-  $('#chips').innerHTML = `<button class="chip${cur ? '' : ' active'}" data-cat="">Усі <span class="n">${base.length}</span></button>` +
-    cats.map(c => `<button class="chip${cur === c ? ' active' : ''}${n(c) ? '' : ' zero'}" data-cat="${esc(c)}"><span class="dot" style="background:${cat(c)[1]}"></span>${cat(c)[0]} ${esc(c)} <span class="n">${n(c)}</span></button>`).join('');
+function renderCats() {
+  const base = all.filter(b => match(b, true));
+  const n = c => base.filter(b => catOf(b) === c).length;
+  const cats = ORDER.filter(c => all.some(b => catOf(b) === c)).sort((a, b) => n(b) - n(a));
+  $('#cats').innerHTML = cats.map(c => `<button class="cat${state.cat === c ? ' active' : ''}${n(c) ? '' : ' zero'}" data-cat="${esc(c)}" style="--c:${col(c)}"><span class="n">${n(c)}</span><span class="t">${esc(c)}</span></button>`).join('');
+  $('#catAside').innerHTML = state.cat ? `<a href="#" data-clearcat>Усі категорії</a>` : 'оберіть, щоб відфільтрувати';
+  $('#chips').innerHTML = `<button class="chip${state.cat ? '' : ' active'}" data-cat="">Усі</button>` +
+    cats.map(c => `<button class="chip${state.cat === c ? ' active' : ''}" data-cat="${esc(c)}" style="--c:${col(c)}"><i></i>${esc(c)} ${n(c)}</button>`).join('');
 }
 
-function render() {
-  const items = filtered();
-  $('#list').innerHTML = items.length ? items.map(card).join('') : '<div class="empty">Нічого не знайдено</div>';
-  renderChips();
-  const exact = items.filter(isPrecise);
-  const cityOnly = items.filter(b => hasCoords(b) && !isPrecise(b));
-  $('#meta').textContent = `Знайдено: ${items.length} з ${all.length} · на карті: ${exact.length} з точною адресою, ${cityOnly.length} лише з містом`;
-  if (map) {
-    cluster.clearLayers(); cityLayer.clearLayers(); markers.clear(); cityOf.clear();
-    exact.forEach(b => {
-      const [ic, col] = cat(b.category);
-      const m = L.marker([b.coordinates.lat, b.coordinates.lng], { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28],
-        html: `<div class="catpin" style="background:${col}"><span>${ic}</span></div>` }), cat: CATS[b.category] ? b.category : 'Інше' }).bindPopup(card(b), { maxWidth: 320 });
-      markers.set(b.id, m); cluster.addLayer(m);
-    });
-    const byCity = new Map();
-    cityOnly.forEach(b => { const k = b.city || '?'; if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(b); });
-    byCity.forEach((list, city) => {
-      const groups = ORDER.map(c => [c, list.filter(b => (CATS[b.category] ? b.category : 'Інше') === c)]).filter(g => g[1].length);
-      const bar = groups.map(([c, l]) => `<i style="flex:${l.length};background:${cat(c)[1]}"></i>`).join('');
-      const icon = L.divIcon({ className: '', iconSize: null, html: `<span class="citypin">${esc(city)} · <b>${list.length}</b><span class="catbar">${bar}</span></span>` });
-      const pop = `<div class="citypop"><h4>${esc(city)}: ${list.length} без точної адреси</h4><div class="scroll">${groups.map(([c, l]) =>
-        `<div class="grp"><span class="dot" style="background:${cat(c)[1]}"></span>${cat(c)[0]} ${esc(c)} (${l.length})</div><ul>${l.map(b => `<li><a class="pick" data-id="${esc(b.id)}">${esc(b.name)}</a></li>`).join('')}</ul>`).join('')}</div><button data-city="${esc(city)}" class="citylist">Показати списком</button></div>`;
-      const cm = L.marker([list[0].coordinates.lat, list[0].coordinates.lng], { icon, count: list.length, pop }).bindPopup(pop, { maxWidth: 340 });
-      list.forEach(b => cityOf.set(b.id, cm));
-      cityLayer.addLayer(cm);
-    });
-    const bounds = L.latLngBounds([]);
-    exact.concat(cityOnly).forEach(b => bounds.extend([b.coordinates.lat, b.coordinates.lng]));
-    if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
-  }
+function renderFeatured() {
+  const show = !state.q && !state.cat && !state.city;
+  $('#featWrap').hidden = !show;
+  if (!show) return;
+  // Top recommended, one per category so the row feels curated rather than repetitive.
+  const seen = new Set(), top = [];
+  for (const b of sorted(all)) { if (!seen.has(catOf(b))) { seen.add(catOf(b)); top.push(b); } if (top.length === 3) break; }
+  $('#featured').innerHTML = top.map(b => `<article class="feat" data-id="${esc(b.id)}" style="--c:${col(catOf(b))}">
+    <div class="kicker">${esc(b.category)} · ${esc(b.city || 'Онлайн')}</div><h3>${esc(b.name)}</h3><p>${esc(b.description || '')}</p>
+    <div class="foot">★ рекомендують у ${chans(b)} ${plural(chans(b), 'спільноті', 'спільнотах', 'спільнотах')} · ${posts(b)} ${plural(posts(b), 'згадка', 'згадки', 'згадок')}</div></article>`).join('');
 }
 
+function renderList() {
+  const items = sorted(all.filter(b => match(b)));
+  const label = state.cat || (state.q || state.city ? 'Результати' : 'Усі бізнеси');
+  $('#count').innerHTML = `${esc(label)}<small>${items.length}</small>`;
+  const f = [];
+  if (state.city) f.push(`<span class="pill">${esc(state.city)} <button data-clear="city">×</button></span>`);
+  if (state.q) f.push(`<span class="pill">«${esc(state.q)}» <button data-clear="q">×</button></span>`);
+  $('#activeFilters').innerHTML = f.join(' ');
+  $('#grid').innerHTML = items.length ? items.slice(0, state.shown).map(cardHtml).join('') : '<div class="empty">Нічого не знайдено. Спробуйте інше слово або місто.</div>';
+  $('#more').hidden = items.length <= state.shown;
+  if (map) renderMap();
+}
+
+function render() { renderCats(); renderFeatured(); renderList(); }
+
+/* Drawer: full details live here, so cards can stay calm. */
+function openDrawer(id) {
+  const b = all.find(x => x.id === id); if (!b) return;
+  const l = links(b.contacts);
+  const by = new Map();
+  (b.sources || []).forEach(s => { if (!s.channel) return; const g = by.get(s.channel) || { n: 0, link: null }; g.n++; if (s.link) g.link = s.link; by.set(s.channel, g); });
+  $('#drawer').innerHTML = `<div class="head" style="--c:${col(catOf(b))}">
+      <button class="x" data-close aria-label="Закрити">×</button>
+      <div class="label">${esc(b.category || 'Інше')}</div>
+      <h2>${esc(b.name)}</h2>
+      <div class="where">${esc(b.address || b.city || 'Онлайн')}${b.address && b.city && !b.address.includes(b.city) ? ', ' + esc(b.city) : ''}</div>
+    </div>
+    <div class="body">
+      ${b.description ? `<p class="desc">${esc(b.description)}</p>` : ''}
+      ${(b.tags || []).length ? `<div class="tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="actions">
+        ${l.map((x, i) => `<a class="act${i === 0 ? ' primary' : ''}" href="${esc(x.href)}"${ext(x.href)}>${ICON[x.k]}<span>${esc(x.label)}<small>${esc(x.sub)}</small></span></a>`).join('')}
+        ${hasCoords(b) ? `<a class="act" href="#" data-showmap="${esc(b.id)}">${ICON.pin}<span>Показати на карті<small>${isPrecise(b) ? 'точна адреса' : 'місто, без точної адреси'}</small></span></a>` : ''}
+      </div>
+      ${by.size ? `<h5>Рекомендували в спільнотах</h5><ul class="srcs">${[...by].sort((a, c) => c[1].n - a[1].n).map(([ch, g]) =>
+        `<li>${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ch)}</a>` : esc(ch)}<span>${g.n}</span></li>`).join('')}</ul>` : ''}
+    </div>`;
+  $('#drawer').scrollTop = 0;
+  document.body.classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
+}
+function closeDrawer() { document.body.classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); }
+
+/* Map */
 function initMap() {
   if (map) return;
-  map = L.map('map').setView([39.6, -8.2], 7);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
-  // Exact-pin clusters: count plus a bar showing the category mix inside.
-  cluster = L.markerClusterGroup({ showCoverageOnHover: false, iconCreateFunction: c => {
-    const cnt = {}; c.getAllChildMarkers().forEach(m => { cnt[m.options.cat] = (cnt[m.options.cat] || 0) + 1; });
-    const bar = ORDER.filter(k => cnt[k]).map(k => `<i style="flex:${cnt[k]};background:${cat(k)[1]}"></i>`).join('');
-    return L.divIcon({ className: '', iconSize: null, html: `<span class="clusterpin"><b>${c.getChildCount()}</b><span class="catbar">${bar}</span></span>` });
-  } }); map.addLayer(cluster);
-  // City-only businesses: one pill per city; nearby cities merge into a pill with the summed count.
-  cityLayer = L.markerClusterGroup({ maxClusterRadius: 40, showCoverageOnHover: false,
-    iconCreateFunction: c => L.divIcon({ className: '', iconSize: null,
-      html: `<span class="citypin">${c.getChildCount()} міст · <b>${c.getAllChildMarkers().reduce((n, m) => n + m.options.count, 0)}</b></span>` }) }).addTo(map);
+  map = L.map('map', { zoomControl: false }).setView([39.5, -8.3], 7);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+  // One cluster group for exact pins and city bubbles, so they merge instead of overlapping.
+  cluster = cityLayer = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, iconCreateFunction: c => {
+    const ms = c.getAllChildMarkers();
+    return L.divIcon({ className: '', iconSize: null,
+      html: `<span class="bubble dark"><b>${ms.reduce((n, m) => n + (m.options.count || 1), 0)}</b><span class="bar">${barHtml(ms.flatMap(m => m.options.cats || [m.options.cat]))}</span></span>` }); } });
+  map.addLayer(cluster);
+}
+
+function renderMap() {
+  const items = all.filter(b => match(b));
+  cluster.clearLayers(); markers.clear();
+  const exact = items.filter(isPrecise), cityOnly = items.filter(b => hasCoords(b) && !isPrecise(b));
+  exact.forEach(b => {
+    const m = L.marker([b.coordinates.lat, b.coordinates.lng], { cat: catOf(b), title: b.name,
+      icon: L.divIcon({ className: '', iconSize: null, html: `<div class="pin" style="--c:${col(catOf(b))}"></div>` }) });
+    m.on('click', () => openDrawer(b.id)); markers.set(b.id, m); cluster.addLayer(m);
+  });
+  const byCity = new Map();
+  cityOnly.forEach(b => { const k = b.city || '?'; if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(b); });
+  byCity.forEach((list, city) => {
+    const cats = list.map(catOf);
+    const groups = ORDER.map(c => [c, list.filter(b => catOf(b) === c)]).filter(g => g[1].length);
+    const pop = `<div class="cpop"><h4>${esc(city)}</h4><div class="sub">${list.length} без точної адреси</div><div class="scroll">${groups.map(([c, l]) =>
+      `<div class="grp" style="--c:${col(c)}">${esc(c)} · ${l.length}</div>${l.map(b => `<a data-open="${esc(b.id)}">${esc(b.name)}</a>`).join('')}`).join('')}</div></div>`;
+    const m = L.marker([list[0].coordinates.lat, list[0].coordinates.lng], { count: list.length, cats,
+      icon: L.divIcon({ className: '', iconSize: null, html: `<span class="bubble"><b>${list.length}</b>${esc(city)}<span class="bar">${barHtml(cats)}</span></span>` }) }).bindPopup(pop, { maxWidth: 300 });
+    list.forEach(b => markers.set(b.id, m));
+    cityLayer.addLayer(m);
+  });
+  const bounds = L.latLngBounds([]);
+  exact.concat(cityOnly).forEach(b => bounds.extend([b.coordinates.lat, b.coordinates.lng]));
+  if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
 }
 
 function setMode(mode) {
   document.body.classList.toggle('mapmode', mode === 'map');
   $('#btnList').classList.toggle('active', mode !== 'map');
   $('#btnMap').classList.toggle('active', mode === 'map');
-  if (mode === 'map') { initMap(); render(); setTimeout(() => map.invalidateSize(), 0); }
+  if (mode === 'map') { initMap(); renderMap(); setTimeout(() => map.invalidateSize(), 0); }
   history.replaceState(null, '', mode === 'map' ? '#map' : '#');
+  window.scrollTo(0, 0);
 }
 
-function fillSelect(sel, values) {
-  [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk')).forEach(v => sel.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`));
-}
+function syncQ(v, src) { state.q = v; state.shown = 24; ['#q', '#q2', '#q3'].forEach(s => { if (s !== src) $(s).value = v; }); render(); }
 
 fetch('data/businesses.json').then(r => r.json()).then(data => {
   all = data.businesses || [];
-  $('#demo').hidden = !all.some(b => b.demo);
-  fillSelect($('#cat'), all.map(b => b.category));
-  fillSelect($('#city'), all.map(b => b.city));
-  ['#q', '#cat', '#city'].forEach(s => $(s).addEventListener('input', render));
+  $('#year').textContent = new Date().getFullYear();
+  if (data.generated_at) $('#updated').textContent = 'Оновлено ' + new Date(data.generated_at).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+  const cities = {}; all.forEach(b => { if (b.city) cities[b.city] = (cities[b.city] || 0) + 1; });
+  Object.entries(cities).sort((a, b) => b[1] - a[1]).forEach(([c, n]) => $('#city').insertAdjacentHTML('beforeend', `<option value="${esc(c)}">${esc(c)} · ${n}</option>`));
+  renderStats(); render();
+  ['#q', '#q2', '#q3'].forEach(s => $(s).addEventListener('input', e => syncQ(e.target.value, s)));
+  $('#city').addEventListener('change', e => { state.city = e.target.value; state.shown = 24; render(); });
+  $('#sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
+  $('#more').onclick = () => { state.shown += 24; renderList(); };
   $('#btnList').onclick = () => setMode('list');
   $('#btnMap').onclick = () => setMode('map');
+  $('#home').onclick = e => { e.preventDefault(); state.city = ''; state.cat = ''; $('#city').value = ''; syncQ('', null); setMode('list'); };
+  $('#scrim').onclick = closeDrawer;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  window.addEventListener('scroll', () => $('#top').classList.toggle('scrolled', window.scrollY > 380), { passive: true });
   document.addEventListener('click', e => {
-    const chip = e.target.closest && e.target.closest('.chip');
-    if (chip) { $('#cat').value = chip.dataset.cat; render(); return; }
-    if (e.target.classList && e.target.classList.contains('pick')) {
-      const b = all.find(x => x.id === e.target.dataset.id), cm = cityOf.get(b.id);
-      if (cm) cm.setPopupContent(`<a data-back="1" style="color:#0057b7;cursor:pointer;font-size:13px;display:block;margin-bottom:6px">← до списку міста</a>` + card(b)); return;
-    }
-    if (e.target.dataset && e.target.dataset.back) {
-      for (const cm of new Set(cityOf.values())) if (cm.isPopupOpen()) cm.setPopupContent(cm.options.pop); return;
-    }
-    if (e.target.classList && e.target.classList.contains('citylist')) {
-      const sel = $('#city'); sel.value = e.target.dataset.city; setMode('list'); render(); return;
-    }
-    const id = e.target.dataset && e.target.dataset.id;
-    if (!id || !e.target.classList.contains('showmap')) return;
-    setMode('map'); const m = markers.get(id);
-    if (m) cluster.zoomToShowLayer(m, () => m.openPopup());
+    const t = e.target;
+    if (t.closest('[data-stop]')) return;
+    const cat = t.closest('[data-cat]');
+    if (cat) { const v = cat.dataset.cat; state.cat = v && state.cat === v ? '' : v; state.shown = 24; render(); if (!document.body.classList.contains('mapmode')) $('#results').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (t.closest('[data-clearcat]')) { e.preventDefault(); state.cat = ''; render(); return; }
+    const clr = t.closest('[data-clear]');
+    if (clr) { if (clr.dataset.clear === 'city') { state.city = ''; $('#city').value = ''; render(); } else syncQ('', null); return; }
+    if (t.closest('[data-close]')) { closeDrawer(); return; }
+    const sm = t.closest('[data-showmap]');
+    if (sm) { e.preventDefault(); const id = sm.dataset.showmap; closeDrawer(); setMode('map'); const m = markers.get(id);
+      if (m) cluster.zoomToShowLayer(m, () => { if (m.options.count) m.openPopup(); else map.setView(m.getLatLng(), 16); }); return; }
+    const op = t.closest('[data-open]');
+    if (op) { openDrawer(op.dataset.open); return; }
+    const card = t.closest('.card, .feat');
+    if (card) openDrawer(card.dataset.id);
   });
-  render();
   if (location.hash === '#map') setMode('map');
-}).catch(err => { $('#list').innerHTML = `<div class="empty">Не вдалося завантажити дані: ${esc(err.message)}</div>`; });
+}).catch(err => { $('#grid').innerHTML = `<div class="empty">Не вдалося завантажити дані: ${esc(err.message)}</div>`; });
 </script>
 </body>
 </html>
