@@ -113,6 +113,7 @@
   .chip { flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; color:var(--ink-2); }
   .chip i { width:8px; height:8px; border-radius:50%; background:var(--c); }
   .chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .listchips { position:sticky; top:64px; z-index:900; background:rgba(247,244,238,.94); backdrop-filter:blur(8px); margin:0 -4px 14px; padding:10px 4px 0; border-bottom:1px solid var(--line); }
   .pin { width:16px; height:16px; border-radius:50%; background:var(--c); border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.35); transform:translate(-50%,-50%); }
   .bubble { transform:translate(-50%,-50%); display:inline-flex; flex-direction:column; align-items:center; background:var(--card); border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:5px 10px 6px; box-shadow:0 6px 16px -8px rgba(0,0,0,.45); font-size:12px; white-space:nowrap; color:var(--ink); }
   .bubble b { font-family:var(--serif); font-size:17px; line-height:1; font-weight:600; }
@@ -216,6 +217,7 @@
         <span id="activeFilters"></span>
         <select class="sort" id="sort"><option value="rec">Спершу рекомендовані</option><option value="az">За назвою</option></select>
       </div>
+      <div class="chips listchips" id="listChips"></div>
       <div class="grid" id="grid"></div>
       <button class="more" id="more" hidden>Показати ще</button>
     </section>
@@ -326,7 +328,7 @@ function renderCats() {
   const cats = ORDER.filter(c => all.some(b => catOf(b) === c)).sort((a, b) => n(b) - n(a));
   $('#cats').innerHTML = cats.map(c => `<button class="cat${state.cat === c ? ' active' : ''}${n(c) ? '' : ' zero'}" data-cat="${esc(c)}" style="--c:${col(c)}"><span class="n">${n(c)}</span><span class="t">${esc(c)}</span></button>`).join('');
   $('#catAside').innerHTML = state.cat ? `<a href="#" data-clearcat>Усі категорії</a>` : 'оберіть, щоб відфільтрувати';
-  $('#chips').innerHTML = `<button class="chip${state.cat ? '' : ' active'}" data-cat="">Усі</button>` +
+  $('#chips').innerHTML = $('#listChips').innerHTML = `<button class="chip${state.cat ? '' : ' active'}" data-cat="">Усі</button>` +
     cats.map(c => `<button class="chip${state.cat === c ? ' active' : ''}" data-cat="${esc(c)}" style="--c:${col(c)}"><i></i>${esc(c)} ${n(c)}</button>`).join('');
 }
 
@@ -389,7 +391,9 @@ function initMap() {
   if (map) return;
   map = L.map('map', { zoomControl: false }).setView([39.5, -8.3], 7);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+  const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
+  L.tileLayer(esri('World_Light_Gray_Base'), { attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap', maxZoom: 16 }).addTo(map);
+  L.tileLayer(esri('World_Light_Gray_Reference'), { maxZoom: 16, pane: 'shadowPane' }).addTo(map);
   // One cluster group for exact pins and city bubbles, so they merge instead of overlapping.
   cluster = cityLayer = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, iconCreateFunction: c => {
     const ms = c.getAllChildMarkers();
@@ -456,7 +460,7 @@ fetch('data/businesses.json').then(r => r.json()).then(data => {
     const t = e.target;
     if (t.closest('[data-stop]')) return;
     const cat = t.closest('[data-cat]');
-    if (cat) { const v = cat.dataset.cat; state.cat = v && state.cat === v ? '' : v; state.shown = 24; render(); if (!document.body.classList.contains('mapmode')) $('#results').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (cat) { const v = cat.dataset.cat; state.cat = v && state.cat === v ? '' : v; state.shown = 24; render(); if (!document.body.classList.contains('mapmode') && !cat.closest('#listChips')) $('#results').scrollIntoView({ behavior: 'smooth' }); return; }
     if (t.closest('[data-clearcat]')) { e.preventDefault(); state.cat = ''; render(); return; }
     const clr = t.closest('[data-clear]');
     if (clr) { if (clr.dataset.clear === 'city') { state.city = ''; $('#city').value = ''; render(); } else syncQ('', null); return; }
