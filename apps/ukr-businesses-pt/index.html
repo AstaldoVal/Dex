@@ -156,6 +156,24 @@
   .srcs li { padding:6px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }
   .srcs a { text-decoration:none; color:var(--navy); }
 
+  /* Suggestion form (lives in the drawer) */
+  .addbtn { border:1px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; padding:7px 14px; font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
+  .addbtn:hover { background:var(--ink); color:#fff; }
+  .suggest { display:block; width:100%; margin:8px 0 26px; border:1px dashed var(--line); background:transparent; border-radius:12px; padding:11px 14px; font:14px var(--sans); color:var(--ink-2); cursor:pointer; text-align:left; }
+  .suggest:hover { background:var(--paper); }
+  .form { display:grid; gap:14px; }
+  .form label { display:grid; gap:5px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .form input, .form select, .form textarea { font:15px/1.4 var(--sans); color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:10px 12px; text-transform:none; letter-spacing:0; }
+  .form textarea { min-height:84px; resize:vertical; }
+  .form .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form .hint { font-size:13px; color:var(--muted); margin:0; text-transform:none; letter-spacing:0; font-weight:400; }
+  .form .hp { position:absolute; left:-9999px; }
+  .form button[type=submit] { background:var(--ink); color:#fff; border:0; border-radius:12px; padding:13px; font:600 15px var(--sans); cursor:pointer; }
+  .form button[disabled] { opacity:.5; cursor:default; }
+  .form .msg { font-size:14px; color:var(--ink-2); }
+  .form .msg.err { color:#a8483f; }
+
+  @media (max-width:640px) { .addbtn { padding:7px 11px; } .addbtn .t { display:none; } .form .two { grid-template-columns:1fr; } }
   footer { margin-top:80px; padding:36px 0 50px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
   footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
 
@@ -183,6 +201,7 @@
   <div class="wrap">
     <a class="brand" href="#" id="home"><span class="mark"></span><span>Українці<span class="long"> · Португалія</span></span></a>
     <div class="mini-search"><label class="searchbar"><input id="q2" type="search" placeholder="Пошук" autocomplete="off"></label></div>
+    <button class="addbtn" data-add hidden>+<span class="t"> Додати бізнес</span></button>
     <div class="seg" role="tablist"><button id="btnList" class="active">Каталог</button><button id="btnMap">Карта</button></div>
   </div>
 </header>
@@ -192,7 +211,7 @@
     <section class="hero wrap">
       <div class="eyebrow">Каталог спільноти · <span id="year"></span></div>
       <h1>Українські бізнеси<br><em>в Португалії</em></h1>
-      <p class="lede">Майстри, студії, школи та сервіси, яких рекомендують у 74 українських спільнотах Telegram. Тільки ті, хто має публічну сторінку.</p>
+      <p class="lede">Майстри, студії, школи та сервіси, яких рекомендують у 74 українських спільнотах Telegram. Знаєте бізнес, якого тут немає? Додайте його.</p>
       <div class="stats" id="stats"></div>
       <label class="searchbar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -237,7 +256,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Дані зібрано з публічних оголошень в українських спільнотах Telegram. Показано лише бізнеси з власним сайтом, Instagram або публічним каналом.</span>
+    <span>Дані зібрано з оголошень в українських спільнотах Telegram і доповнено спільнотою. Зміни проходять модерацію.</span>
     <span id="updated"></span>
   </div>
 </footer>
@@ -245,6 +264,7 @@
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
+<script src="config.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
@@ -378,6 +398,7 @@ function openDrawer(id) {
         ${l.map((x, i) => `<a class="act${i === 0 ? ' primary' : ''}" href="${esc(x.href)}"${ext(x.href)}>${ICON[x.k]}<span>${esc(x.label)}<small>${esc(x.sub)}</small></span></a>`).join('')}
         ${hasCoords(b) ? `<a class="act" href="#" data-showmap="${esc(b.id)}">${ICON.pin}<span>Показати на карті<small>${isPrecise(b) ? 'точна адреса' : 'місто, без точної адреси'}</small></span></a>` : ''}
       </div>
+      ${SB ? `<button class="suggest" data-edit="${esc(b.id)}">Знаєте більше? Запропонувати правку або додати контакт →</button>` : ''}
       ${by.size ? `<h5>Рекомендували в спільнотах</h5><ul class="srcs">${[...by].sort((a, c) => c[1].n - a[1].n).map(([ch, g]) =>
         `<li>${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ch)}</a>` : esc(ch)}<span>${g.n}</span></li>`).join('')}</ul>` : ''}
     </div>`;
@@ -385,6 +406,85 @@ function openDrawer(id) {
   document.body.classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
 }
 function closeDrawer() { document.body.classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); }
+
+/* Community suggestions (Supabase REST; row level security allows anonymous inserts only). */
+const CFG = window.CATALOG_CFG || {};
+const SB = CFG.supabaseUrl && CFG.supabaseAnonKey ? { url: CFG.supabaseUrl.replace(/\/$/, ''), key: CFG.supabaseAnonKey } : null;
+const sbHeaders = () => ({ apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' });
+const CFIELDS = [['phone', 'Телефон', '+351 9…'], ['telegram', 'Telegram', '@нік'], ['instagram', 'Instagram', '@акаунт'], ['website', 'Сайт або запис онлайн', 'https://…'], ['email', 'Email', 'name@…']];
+
+async function loadOverrides() {
+  if (!SB) return [];
+  try {
+    const r = await fetch(`${SB.url}/rest/v1/overrides?select=business_id,data,is_new,hidden`, { headers: sbHeaders() });
+    return r.ok ? await r.json() : [];
+  } catch (e) { return []; }
+}
+function applyOverrides(list, ovs) {
+  const byId = new Map(list.map(b => [b.id, b]));
+  const cityCoords = {}; list.forEach(b => { if (b.city && b.coordinates && !cityCoords[b.city]) cityCoords[b.city] = b.coordinates; });
+  ovs.forEach(o => {
+    if (o.hidden) { byId.delete(o.business_id); return; }
+    const d = o.data || {}, cur = byId.get(o.business_id);
+    if (cur) { const contacts = { ...(cur.contacts || {}), ...(d.contacts || {}) }; Object.assign(cur, d, { contacts }); return; }
+    if (!o.is_new) return;
+    const b = { id: o.business_id, sources: [], tags: [], contacts: {}, ...d };
+    if (!b.coordinates && b.city && cityCoords[b.city]) { b.coordinates = cityCoords[b.city]; b.coordinates_precision = 'city'; }
+    byId.set(b.id, b);
+  });
+  return [...byId.values()];
+}
+const cleanHandle = v => v.trim().replace(/^https?:\/\/(www\.)?(t\.me|instagram\.com)\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
+
+function openForm(id) {
+  const b = id ? all.find(x => x.id === id) : null;
+  const cats = ORDER.filter(c => c !== 'Інше').concat('Інше');
+  const cities = [...new Set(all.map(x => x.city).filter(Boolean))].sort();
+  const v = (k) => esc(b ? (k in (b.contacts || {}) ? b.contacts[k] : b[k]) || '' : '');
+  $('#drawer').innerHTML = `<div class="head">
+      <button class="x" data-close aria-label="Закрити">×</button>
+      <div class="label">${b ? 'Правка' : 'Новий бізнес'}</div>
+      <h2>${b ? esc(b.name) : 'Додати бізнес'}</h2>
+      <div class="where">${b ? 'Змініть те, що знаєте. Решту залиште як є.' : 'Український бізнес у Португалії. Після перевірки зʼявиться в каталозі.'}</div>
+    </div>
+    <div class="body"><form class="form" id="sform" data-stop>
+      <label>Назва<input name="name" required maxlength="120" value="${v('name')}"></label>
+      <div class="two">
+        <label>Категорія<select name="category">${cats.map(c => `<option${(b ? b.category : '') === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+        <label>Місто<input name="city" list="citylist" maxlength="60" value="${v('city')}"><datalist id="citylist">${cities.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+      </div>
+      <label>Адреса<input name="address" maxlength="200" value="${v('address')}" placeholder="вулиця, номер"></label>
+      <label>Опис<textarea name="description" maxlength="600">${v('description')}</textarea></label>
+      ${CFIELDS.map(([k, t, ph]) => `<label>${t}<input name="c_${k}" maxlength="200" value="${v(k)}" placeholder="${ph}"></label>`).join('')}
+      <label>Коментар для модератора<textarea name="note" maxlength="1000" placeholder="Звідки ви це знаєте, що змінилось"></textarea></label>
+      <label>Ваш контакт (необовʼязково)<input name="who" maxlength="200" placeholder="щоб уточнити, якщо буде питання"></label>
+      <input class="hp" name="website2" tabindex="-1" autocomplete="off">
+      <button type="submit">Надіслати на перевірку</button>
+      <div class="msg" id="smsg"></div>
+    </form></div>`;
+  $('#drawer').scrollTop = 0;
+  document.body.classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
+  $('#sform').onsubmit = e => { e.preventDefault(); submitSuggestion(e.target, b); };
+}
+
+async function submitSuggestion(f, b) {
+  const fd = new FormData(f), msg = $('#smsg'), btn = f.querySelector('button[type=submit]');
+  if (fd.get('website2')) return;  // bots fill the hidden field
+  const val = k => (fd.get(k) || '').toString().trim();
+  const payload = {}, contacts = {};
+  ['name', 'category', 'city', 'address', 'description'].forEach(k => { const x = val(k); if (x && (!b || x !== (b[k] || ''))) payload[k] = x; });
+  CFIELDS.forEach(([k]) => { let x = val('c_' + k); if (!x) return; if (k === 'telegram' || k === 'instagram') x = cleanHandle(x); if (!b || x !== ((b.contacts || {})[k] || '')) contacts[k] = x; });
+  if (Object.keys(contacts).length) payload.contacts = contacts;
+  if (!Object.keys(payload).length && !val('note')) { msg.className = 'msg err'; msg.textContent = 'Нічого не змінено.'; return; }
+  if (!b && !(payload.contacts)) { msg.className = 'msg err'; msg.textContent = 'Додайте хоча б один контакт.'; return; }
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Надсилаємо…';
+  try {
+    const r = await fetch(`${SB.url}/rest/v1/suggestions`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' },
+      body: JSON.stringify({ kind: b ? 'edit' : 'new', business_id: b ? b.id : null, payload, note: val('note') || null, submitter_contact: val('who') || null }) });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 120));
+    f.innerHTML = `<p class="desc">Дякуємо! Ми перевіримо зміни, і вони зʼявляться в каталозі.</p><button type="button" class="suggest" data-close>Закрити</button>`;
+  } catch (err) { btn.disabled = false; msg.className = 'msg err'; msg.textContent = 'Не вдалося надіслати: ' + err.message; }
+}
 
 /* Map */
 function initMap() {
@@ -439,8 +539,9 @@ function setMode(mode) {
 
 function syncQ(v, src) { state.q = v; state.shown = 24; ['#q', '#q2', '#q3'].forEach(s => { if (s !== src) $(s).value = v; }); render(); }
 
-fetch('data/businesses.json').then(r => r.json()).then(data => {
-  all = data.businesses || [];
+Promise.all([fetch('data/businesses.json').then(r => r.json()), loadOverrides()]).then(([data, ovs]) => {
+  all = applyOverrides(data.businesses || [], ovs);
+  if (SB) $('[data-add]').hidden = false;
   $('#year').textContent = new Date().getFullYear();
   if (data.generated_at) $('#updated').textContent = 'Оновлено ' + new Date(data.generated_at).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
   const cities = {}; all.forEach(b => { if (b.city) cities[b.city] = (cities[b.city] || 0) + 1; });
@@ -458,7 +559,10 @@ fetch('data/businesses.json').then(r => r.json()).then(data => {
   window.addEventListener('scroll', () => $('#top').classList.toggle('scrolled', window.scrollY > 380), { passive: true });
   document.addEventListener('click', e => {
     const t = e.target;
-    if (t.closest('[data-stop]')) return;
+    if (t.closest('[data-stop]') && !t.closest('[data-close]')) return;
+    if (t.closest('[data-add]')) { openForm(null); return; }
+    const ed = t.closest('[data-edit]');
+    if (ed) { openForm(ed.dataset.edit); return; }
     const cat = t.closest('[data-cat]');
     if (cat) { const v = cat.dataset.cat; state.cat = v && state.cat === v ? '' : v; state.shown = 24; render(); if (!document.body.classList.contains('mapmode') && !cat.closest('#listChips')) $('#results').scrollIntoView({ behavior: 'smooth' }); return; }
     if (t.closest('[data-clearcat]')) { e.preventDefault(); state.cat = ''; render(); return; }
