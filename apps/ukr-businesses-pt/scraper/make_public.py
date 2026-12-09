@@ -137,6 +137,20 @@ def main():
         out["contacts"] = contacts
         out["sources"] = sources
         public.append(out)
+    # Hand-added or owner-supplied cards (out_private/manual_cards.json, never committed):
+    # a card with an existing id replaces that card's fields, a new id is added.
+    man_path = os.path.join(APP, "out_private", "manual_cards.json")
+    if os.path.exists(man_path):
+        by_id = {b["id"]: b for b in public}
+        for m in json.load(open(man_path, encoding="utf-8")):
+            if m["id"] in by_id:
+                cur = by_id[m["id"]]
+                for k, v in m.items():
+                    cur[k] = {**cur.get(k, {}), **v} if k == "contacts" else v
+            else:
+                m.setdefault("sources", [])
+                public.append(m)
+        print(f"manual cards applied: {len(json.load(open(man_path)))}")
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     json.dump({"generated_at": now, "businesses": public},
               open(os.path.join(APP, "data", "businesses.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
