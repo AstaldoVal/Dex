@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Модерація · Українці в Португалії</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f7f4ee; --paper-2:#efeae0; --card:#fffdf9; --ink:#1b1a17; --ink-2:#4a463f; --muted:#8a8478; --line:#e4ddd0; --gold:#b08a3e; --red:#a8483f; --green:#3f7a4f;
+          --serif:'Playfair Display', Georgia, serif; --sans:'Inter', system-ui, sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 var(--sans); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  header { padding:28px 0 18px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+  header .wrap { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  h1 { font-family:var(--serif); font-weight:500; font-size:30px; margin:0; margin-right:auto; }
+  .tabs button, .btn { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:7px 14px; font:500 13px var(--sans); cursor:pointer; color:var(--ink-2); }
+  .tabs button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn.ok { background:var(--green); color:#fff; border-color:var(--green); }
+  .btn.no { color:var(--red); border-color:var(--red); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+  .meta { font-size:12px; color:var(--muted); letter-spacing:.04em; margin-bottom:6px; }
+  .card h3 { font-family:var(--serif); font-weight:500; font-size:22px; margin:0 0 10px; }
+  .kind { display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--gold); margin-right:8px; }
+  ul.diff { list-style:none; padding:0; margin:0 0 12px; font-size:14px; }
+  ul.diff li { padding:6px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:140px 1fr; gap:10px; }
+  ul.diff .k { color:var(--muted); }
+  ul.diff del { color:var(--red); } ul.diff ins { color:var(--green); text-decoration:none; font-weight:500; }
+  .note { background:var(--paper-2); border-radius:10px; padding:10px 12px; font-size:14px; margin-bottom:12px; white-space:pre-wrap; }
+  textarea { width:100%; min-height:140px; font:13px/1.4 ui-monospace, monospace; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--paper); }
+  details { margin-bottom:12px; font-size:13px; color:var(--ink-2); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .login { max-width:420px; margin:60px auto; }
+  .login input { width:100%; font:15px var(--sans); padding:11px 12px; border:1px solid var(--line); border-radius:10px; margin:10px 0; background:var(--card); }
+  .empty { color:var(--muted); padding:40px 0; text-align:center; }
+  .err { color:var(--red); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Модерація</h1>
+  <div class="tabs" id="tabs" hidden><button data-s="pending" class="active">Нові</button> <button data-s="approved">Прийняті</button> <button data-s="rejected">Відхилені</button></div>
+  <a class="btn" href="./">До каталогу</a>
+  <button class="btn" id="out" hidden>Вийти</button>
+</div></header>
+<main class="wrap" id="main"><p class="empty">Завантаження…</p></main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const CFG = window.CATALOG_CFG || {};
+const LABEL = { name: 'Назва', category: 'Категорія', city: 'Місто', address: 'Адреса', description: 'Опис', phone: 'Телефон', telegram: 'Telegram', instagram: 'Instagram', website: 'Сайт', email: 'Email' };
+let sb, base = new Map(), status = 'pending';
+
+function flat(o) { const r = {}; Object.entries(o || {}).forEach(([k, v]) => { if (k === 'contacts') Object.assign(r, v || {}); else if (typeof v !== 'object') r[k] = v; }); return r; }
+
+async function loadBase() {
+  const [data, ovs] = await Promise.all([fetch('data/businesses.json').then(r => r.json()), sb.from('overrides').select('*').then(r => r.data || [])]);
+  (data.businesses || []).forEach(b => base.set(b.id, b));
+  ovs.forEach(o => { const cur = base.get(o.business_id) || { id: o.business_id, contacts: {} }; base.set(o.business_id, { ...cur, ...o.data, contacts: { ...(cur.contacts || {}), ...((o.data || {}).contacts || {}) } }); });
+}
+
+function diffHtml(s) {
+  const cur = s.kind === 'edit' ? flat(base.get(s.business_id)) : {};
+  const next = flat(s.payload);
+  return `<ul class="diff">${Object.keys(next).map(k => `<li><span class="k">${esc(LABEL[k] || k)}</span><span>${cur[k] ? `<del>${esc(cur[k])}</del><br>` : ''}<ins>${esc(next[k])}</ins></span></li>`).join('')}</ul>`;
+}
+
+async function list() {
+  $('#main').innerHTML = '<p class="empty">Завантаження…</p>';
+  const { data, error } = await sb.from('suggestions').select('*').eq('status', status).order('created_at', { ascending: status !== 'pending' }).limit(200);
+  if (error) { $('#main').innerHTML = `<p class="empty err">${esc(error.message)}</p>`; return; }
+  if (!data.length) { $('#main').innerHTML = '<p class="empty">Порожньо.</p>'; return; }
+  $('#main').innerHTML = data.map(s => {
+    const b = s.kind === 'edit' ? base.get(s.business_id) : null;
+    return `<article class="card" data-id="${s.id}">
+      <div class="meta"><span class="kind">${s.kind === 'new' ? 'Новий бізнес' : 'Правка'}</span>${new Date(s.created_at).toLocaleString('uk-UA')}${s.submitter_contact ? ' · від ' + esc(s.submitter_contact) : ''}</div>
+      <h3>${esc(b ? b.name : (s.payload.name || 'Без назви'))}</h3>
+      ${diffHtml(s)}
+      ${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}
+      ${status === 'pending' ? `<details><summary>Виправити перед прийняттям</summary><textarea>${esc(JSON.stringify(s.payload, null, 2))}</textarea></details>
+      <div class="row"><button class="btn ok" data-ok>Прийняти</button><button class="btn no" data-no>Відхилити</button><span class="msg"></span></div>` : ''}
+    </article>`;
+  }).join('');
+}
+
+async function act(card, ok) {
+  const id = card.dataset.id, msg = card.querySelector('.msg');
+  card.querySelectorAll('button').forEach(b => b.disabled = true);
+  let res;
+  if (ok) {
+    const ta = card.querySelector('textarea'); let edited = null;
+    try { edited = JSON.parse(ta.value); } catch (e) { msg.textContent = 'JSON з помилкою'; msg.className = 'msg err'; card.querySelectorAll('button').forEach(b => b.disabled = false); return; }
+    res = await sb.rpc('approve_suggestion', { sid: id, edited });
+  } else res = await sb.rpc('reject_suggestion', { sid: id });
+  if (res.error) { msg.textContent = res.error.message; msg.className = 'msg err'; card.querySelectorAll('button').forEach(b => b.disabled = false); return; }
+  card.remove();
+  if (ok) await loadBase();
+  if (!document.querySelector('.card')) $('#main').innerHTML = '<p class="empty">Порожньо.</p>';
+}
+
+function loginForm(note) {
+  $('#main').innerHTML = `<div class="login card"><h3>Вхід для модератора</h3><p class="meta">Надішлемо посилання для входу на пошту.</p>
+    <form id="lf"><input type="email" name="email" required placeholder="email"><button class="btn ok">Надіслати посилання</button></form><p id="lm">${note || ''}</p></div>`;
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithOtp({ email: e.target.email.value.trim(), options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+    $('#lm').textContent = error ? error.message : 'Перевірте пошту і відкрийте посилання.';
+  };
+}
+
+async function start() {
+  if (!CFG.supabaseUrl) { $('#main').innerHTML = '<p class="empty">Supabase ще не налаштовано (config.js).</p>'; return; }
+  sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return loginForm();
+  $('#out').hidden = false; $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  const { data: adm } = await sb.from('admins').select('user_id').eq('user_id', session.user.id);
+  if (!adm || !adm.length) { $('#main').innerHTML = `<p class="empty">Акаунт ${esc(session.user.email)} не має прав модератора.</p>`; return; }
+  $('#tabs').hidden = false;
+  await loadBase(); await list();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-s]');
+  if (t) { status = t.dataset.s; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b === t)); list(); return; }
+  const card = e.target.closest('.card[data-id]');
+  if (card && e.target.closest('[data-ok]')) act(card, true);
+  if (card && e.target.closest('[data-no]')) act(card, false);
+});
+start().catch(err => { $('#main').innerHTML = `<p class="empty err">${esc(err.message)}</p>`; });
+</script>
+</body>
+</html>
